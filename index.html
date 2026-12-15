@@ -4,163 +4,351 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toolshelf</title>
+<meta name="description" content="A searchable directory of 66 plugins, skills and MCP servers for AI coding agents, with verified install commands for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and VS Code.">
 <meta name="claude:search" content="A searchable directory of plugins, skills and MCP servers for AI coding agents. Pick the agent you use, such as Claude Code, Codex, Antigravity, Cursor, Gemini CLI or VS Code, and every entry shows the exact install commands with copy buttons. Includes per-client setup guides. Like a package index or app store for agent add-ons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#10191e);--panel:light-dark(#e3ecf0,#17242b);--raised:light-dark(#f3f6f8,#1b2a32);
---ink:light-dark(#121212,#ecf0f2);--ink2:light-dark(#46525a,#a9b6bd);--mute:light-dark(#66727a,#8a989f);
---line:light-dark(rgba(18,18,18,.1),rgba(236,240,242,.1));--red:light-dark(#d10f08,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb4cf);
---term:light-dark(#121212,#0a1013);--tink:#e9ecee;--tmute:#8b969c;--tline:rgba(233,236,238,.1);
---ease:cubic-bezier(.22,1,.36,1);--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--serif:"Source Serif 4",Georgia,serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--bg:light-dark(#ffffff,#10191e);
+--panel:light-dark(#e6eef2,#17242b);
+--raised:light-dark(#f3f6f8,#1b2a32);
+--ink:light-dark(#121212,#ecf0f2);
+--ink2:light-dark(#46525a,#a9b6bd);
+--mute:light-dark(#5f6d75,#8a989f);
+--line:light-dark(rgba(18,18,18,.1),rgba(236,240,242,.1));
+--line2:light-dark(rgba(18,18,18,.22),rgba(236,240,242,.22));
+--red:light-dark(#c9140c,#ff5a4f);
+--slate:light-dark(#25607c,#7fb4cf);
+--ok:#4cc38a;--warn:#e9b949;
+--term:light-dark(#121518,#0a1013);
+--tink:#e9ecee;--tmute:#8b969c;--tline:rgba(233,236,238,.1);
+--ease:cubic-bezier(.22,1,.36,1);
+--sans:Inter,system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,monospace;
+--serif:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);overflow-x:clip}
 button,input{font:inherit;color:inherit}
 a{color:var(--slate)}
 :focus-visible{outline:2px solid var(--slate);outline-offset:2px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
 svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;font:12px/1 var(--mono);color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:4px}
 
-header{border-bottom:1px solid var(--line)}
-.top{max-width:1440px;margin:0 auto;padding:20px 32px 16px;display:grid;gap:16px}
-.brand{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.brand b{font:600 26px/1 var(--serif);letter-spacing:-.01em}
-.brand span{color:var(--ink2);font-size:15px}
-.brand nav{margin-left:auto;display:flex;gap:4px}
-.brand nav a{color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:8px;font-weight:500}
-.brand nav a[aria-current]{background:var(--panel);color:var(--ink)}
-.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:44px;color:var(--mute)}
-.search input{flex:1;border:0;background:none;outline:none;font-size:16px;color:var(--ink);height:100%}
-.search kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
-.clients{display:flex;gap:2px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:3px;overflow-x:auto}
-.clients button{border:0;background:none;padding:0 12px;height:36px;border-radius:7px;white-space:nowrap;color:var(--ink2);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
-.clients button:hover{color:var(--ink)}
-.clients button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.uselabel{color:var(--mute);font-size:13px}
+header{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+header .brand{font:600 22px/1 var(--serif);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+header .hmeta{font:12px/1 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+header nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+header nav a,header nav button{color:var(--ink2);text-decoration:none;border:0;background:none;height:36px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background-color .16s var(--ease),color .16s var(--ease)}
+header nav a:hover,header nav button:hover{background:var(--raised);color:var(--ink)}
+header nav a[aria-current=page]{background:var(--panel);color:var(--ink)}
+header nav button.theme-btn{width:36px;padding:0;justify-content:center}
 
-.cats{max-width:1440px;margin:0 auto;padding:12px 32px;display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line)}
-.clients,.ttabs{scrollbar-width:none}.clients::-webkit-scrollbar,.ttabs::-webkit-scrollbar,.cats::-webkit-scrollbar{display:none}
-.clients button,.ttabs button{flex:none}
-.cats button{flex:none;border:1px solid var(--line);background:none;border-radius:6px;height:32px;padding:0 10px;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease)}
-.cats button small{font:12px var(--mono);color:var(--mute);margin-left:6px}
-.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cats button[aria-pressed=true] small{color:inherit;opacity:.7}
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:64px 0 80px;min-height:calc(100svh - 64px)}
+.kicker{color:var(--ink2);font-size:14px;margin:0 0 16px}
+.kicker b{color:var(--ink);font-weight:500}
+h1{font:600 52px/1.06 var(--serif);letter-spacing:-.02em;margin:0 0 24px;max-width:19ch;text-wrap:balance}
+.ch{opacity:0}
+.ch.on{opacity:1}
+.ch.cur{box-shadow:2px 0 0 var(--red)}
+.mark{position:relative;white-space:nowrap}
+.mark svg{position:absolute;left:-3%;width:106%;overflow:visible;pointer-events:none}
+.mark.strike svg{top:34%;height:36%}
+.mark.under svg{bottom:-10%;height:20%}
+.mark path{fill:none;stroke:var(--red);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease)}
+.mark.drawn path{stroke-dashoffset:0}
+.mark.strike .ch{transition:color .35s var(--ease)}
+.mark.strike.drawn .ch{color:var(--mute)}
+.lede{font-size:18px;line-height:1.55;color:var(--ink2);margin:0 0 32px;max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;font-weight:500;transition:opacity .16s var(--ease),transform .12s var(--ease)}
+.btn-primary:hover{opacity:.88}
+.btn-primary:active{transform:scale(.98)}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;transition:background-color .16s var(--ease),border-color .16s var(--ease),transform .12s var(--ease)}
+.ghost:hover{background:var(--raised);border-color:var(--line2)}
+.ghost:active{transform:scale(.98)}
+.fine{display:flex;flex-wrap:wrap;gap:16px;align-items:center;color:var(--mute);font-size:13px;margin:20px 0 0}
+.fine span.leg{display:inline-flex;align-items:center;gap:8px}
 
-main{max-width:1440px;margin:0 auto;padding:0 32px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px}
-.list{padding-top:12px}
-.meta{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:13px;padding:4px 12px 8px}
-.meta button{border:0;background:none;color:var(--ink2);cursor:pointer;padding:4px 0;font-size:13px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;border:0;background:none;padding:12px;border-radius:10px;cursor:pointer;transition:background-color .15s var(--ease)}
-.row:hover{background:var(--raised)}
-.row[aria-selected=true]{background:var(--panel)}
-.row .t{font-weight:500;font-size:16px;line-height:22px}
-.row .t em{font-style:normal;font-weight:400;color:var(--mute);font-size:13px;margin-left:8px}
-.row .s{font:13px/22px var(--mono);color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
-.row p{grid-column:1/3;margin:0;color:var(--ink2);font-size:14px;line-height:20px}
-.row .k{grid-column:1/3;color:var(--mute);font-size:13px}
-.row + .row{margin-top:2px}
-.empty{padding:48px 12px;color:var(--ink2)}
-
-.detail{position:sticky;top:16px;align-self:start;padding-top:24px;max-height:calc(100vh - 16px);overflow-y:auto}
-.detail h2{font:600 36px/1.08 var(--serif);margin:0 0 8px;letter-spacing:-.015em}
-.facts{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--ink2);font-size:14px;margin-bottom:16px}
-.facts a{display:inline-flex;align-items:center;gap:4px}
-.lead{font-size:17px;line-height:1.55;margin:0 0 16px;max-width:60ch}
-.needs{display:flex;gap:8px;align-items:flex-start;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink2);margin-bottom:20px}
-.needs b{color:var(--ink);font-weight:500}
-.close{display:none}
-
-.term{background:var(--term);color:var(--tink);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.ttabs{display:flex;gap:2px;padding:8px;border-bottom:1px solid var(--tline);overflow-x:auto}
-.ttabs button{border:0;background:none;color:var(--tmute);height:32px;padding:0 10px;border-radius:8px;white-space:nowrap;cursor:pointer;font-size:13px;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.term{background:var(--term);color:var(--tink);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--tline);font:12px/16px var(--mono);color:var(--tmute)}
+.tbar i{width:8px;height:8px;border-radius:50%;background:rgba(233,236,238,.18)}
+.tbar .tname{margin-left:8px;color:var(--tink)}
+.tbar .ttool{margin-left:auto;display:flex;gap:4px}
+.tbar .ttool button{border:0;background:none;color:var(--tmute);font:12px/1 var(--mono);padding:4px 8px;border-radius:6px;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.tbar .ttool button:hover{color:var(--tink)}
+.tbar .ttool button[aria-pressed=true]{background:rgba(233,236,238,.12);color:var(--tink)}
+.ttabs{display:flex;gap:2px;padding:8px;border-bottom:1px solid var(--tline);overflow-x:auto;scrollbar-width:none}
+.ttabs::-webkit-scrollbar{display:none}
+.ttabs button{flex:none;border:0;background:none;color:var(--tmute);height:32px;padding:0 8px;border-radius:8px;white-space:nowrap;cursor:pointer;font-size:12px;font-weight:500;transition:background-color .15s var(--ease),color .15s var(--ease)}
 .ttabs button:hover{color:var(--tink)}
-.ttabs button[aria-pressed=true]{background:rgba(233,236,238,.1);color:var(--tink)}
+.ttabs button[aria-pressed=true]{background:rgba(233,236,238,.12);color:var(--tink)}
+.tbody{padding:20px;font:13px/22px var(--mono);min-height:240px}
+.tbody .ln{white-space:pre-wrap;overflow-wrap:anywhere;min-height:22px}
+.tbody .p{color:#ff6b61;user-select:none}
+.tbody .m{color:var(--tmute)}
+.tbody .out{opacity:0;transform:translateY(4px);transition:opacity .28s var(--ease),transform .28s var(--ease)}
+.tbody .out.on{opacity:1;transform:none}
+.caret{display:inline-block;width:8px;height:16px;background:var(--tink);vertical-align:-3px;margin-left:2px}
+.hero-cmd{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px solid var(--tline)}
+.hero-cmd pre{flex:1;margin:0;font:13px/20px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--tink)}
+
 .steps{padding:8px 0}
-.step{padding:10px 16px}
-.step .c{font:13px/20px var(--mono);color:var(--tmute)}
+.step{padding:12px 16px}
+.step .c{font:12px/20px var(--mono);color:var(--tmute)}
 .step .l{display:flex;gap:12px;align-items:flex-start;margin-top:4px}
-.step pre{flex:1;margin:0;font:13.5px/21px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.step pre{flex:1;margin:0;font:13px/20px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .step pre .p{color:#ff6b61;user-select:none}
-.step .txt{flex:1;font-size:14px;line-height:21px}
-.cp{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--tline);background:none;color:var(--tmute);height:32px;padding:0 10px;border-radius:8px;cursor:pointer;font-size:12px;transition:color .15s var(--ease),border-color .15s var(--ease)}
-.cp:hover{color:var(--tink);border-color:rgba(233,236,238,.25)}
+.step .txt{flex:1;font-size:14px;line-height:20px;color:var(--tink)}
+.cp{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--tline);background:none;color:var(--tmute);height:32px;padding:0 12px;border-radius:8px;cursor:pointer;font:12px/1 var(--sans);font-weight:500;transition:color .15s var(--ease),border-color .15s var(--ease),transform .12s var(--ease)}
+.cp:hover{color:var(--tink);border-color:rgba(233,236,238,.28)}
 .cp:active{transform:scale(.97)}
 .src{padding:12px 16px;border-top:1px solid var(--tline);font-size:13px;color:var(--tmute);display:flex;gap:8px;align-items:center}
-.dot{width:6px;height:6px;border-radius:50%;flex:none;background:#4cc38a}
-.dot.d{background:#e9b949}.dot.x{background:var(--tmute)}
+.dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--ok)}
+.dot.d{background:var(--warn)}
+.dot.x{background:var(--tmute)}
 
+.strip{border-top:1px solid var(--line);padding:48px 0}
+.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.does h3{font:500 15px/22px var(--sans);margin:0 0 8px;display:flex;gap:8px;align-items:center;color:var(--ink)}
+.does h3 svg{color:var(--mute)}
+.does p{margin:0;color:var(--ink2);font-size:14px;line-height:20px}
+
+section.sec{padding:64px 0 80px;border-top:1px solid var(--line);scroll-margin-top:64px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.sh h2{font:600 36px/1.1 var(--serif);letter-spacing:-.015em;margin:0 0 8px}
+.sh p{color:var(--ink2);font-size:16px;margin:0;max-width:58ch}
+
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:44px;color:var(--mute);transition:border-color .16s var(--ease)}
+.search:focus-within{border-color:var(--slate)}
+.search input{flex:1;border:0;background:none;outline:none;font-size:15px;color:var(--ink);height:100%}
+.search input::placeholder{color:var(--mute)}
+.clients{display:flex;gap:4px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.clients::-webkit-scrollbar{display:none}
+.clients button{flex:none;border:0;background:none;padding:0 12px;height:36px;border-radius:6px;white-space:nowrap;font-size:14px;color:var(--ink2);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.clients button:hover{color:var(--ink)}
+.clients button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+.catbar{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.cats{flex:1;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.cats.all{flex-wrap:wrap}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:1px solid var(--line);background:none;border-radius:8px;height:32px;padding:0 12px;font-size:13px;color:var(--ink2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.cats button:hover{background:var(--raised);color:var(--ink)}
+.cats button small{font:12px/1 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.cats button[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--line2);font-weight:500}
+.cats button[aria-pressed=true] small{color:var(--ink2)}
+.cat-toggle{flex:none;border:0;background:none;color:var(--ink2);font-size:13px;font-weight:500;height:32px;padding:0 8px;border-radius:8px;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.cat-toggle:hover{background:var(--raised);color:var(--ink)}
+
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;padding-top:16px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:13px;padding:4px 16px 12px}
+.meta .mright{display:flex;align-items:center;gap:16px}
+.meta .keys{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+.meta button{border:0;background:none;color:var(--ink2);cursor:pointer;padding:4px 0;font-size:13px;font-weight:500;transition:color .15s var(--ease)}
+.meta button:hover{color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;border:0;background:none;padding:12px 16px;border-radius:10px;cursor:pointer;transition:background-color .15s var(--ease)}
+.row:hover{background:var(--raised)}
+.row[aria-selected=true]{background:var(--panel);box-shadow:inset 2px 0 0 var(--red)}
+.row .t{font-weight:500;font-size:15px;line-height:22px;color:var(--ink)}
+.row .t em{font-style:normal;font-weight:400;color:var(--mute);font-size:13px;margin-left:8px}
+.row .s{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;font:12px/22px var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums}
+.row .s svg{color:var(--mute)}
+.row p{grid-column:1/3;margin:0;color:var(--ink2);font-size:14px;line-height:20px}
+.row .k{grid-column:1/3;color:var(--mute);font-size:12px;line-height:16px;margin-top:4px}
+.row + .row{margin-top:4px}
+.empty{padding:48px 16px;color:var(--ink2)}
+
+.detail{position:sticky;top:88px;align-self:start;padding-top:8px;max-height:calc(100vh - 104px);overflow-y:auto}
+.detail h2{font:600 32px/1.1 var(--serif);margin:0 0 12px;letter-spacing:-.015em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--ink2);font-size:13px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.facts .fstat{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:12px}
+.facts a{display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.facts a:hover{text-decoration:underline}
+.lead{font-size:16px;line-height:1.55;margin:0 0 20px;max-width:58ch;color:var(--ink)}
+.needs{display:flex;gap:8px;align-items:flex-start;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;line-height:20px;color:var(--ink2);margin-bottom:20px}
+.needs b{color:var(--ink);font-weight:500}
+.close{display:none}
 .use{margin-top:24px}
-.use h3,.guide h3{font:600 15px/1.3 var(--sans);margin:0 0 8px}
-.use p{margin:0;color:var(--ink2);max-width:62ch}
-.use code,.guide code{font:13px var(--mono);background:var(--raised);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.use h3{font:500 15px/20px var(--sans);margin:0 0 8px;color:var(--ink)}
+.use p{margin:0;color:var(--ink2);font-size:14px;line-height:22px;max-width:60ch}
+.use code,.guide code,footer code{font:12px/1 var(--mono);background:var(--raised);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
 
-.guides{max-width:1440px;margin:0 auto;padding:32px 32px 64px}
-.guides>h2{font:600 36px/1.08 var(--serif);margin:0 0 8px}
-.guides>p{color:var(--ink2);max-width:66ch;margin:0 0 32px}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:24px}
-.guide{border:1px solid var(--line);border-radius:16px;padding:24px}
-.guide h2{font:600 24px/1.1 var(--serif);margin:0 0 16px}
+.guide{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--bg)}
+.guide h3{font:600 22px/1.15 var(--serif);margin:0 0 16px;letter-spacing:-.01em}
 .guide dl{margin:0;display:grid;gap:16px}
-.guide dt{font-weight:500;margin-bottom:4px}
-.guide dd{margin:0;color:var(--ink2);font-size:14px}
-.guide pre{margin:8px 0 0;background:var(--term);color:var(--tink);border-radius:10px;padding:12px;font:12.5px/19px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-footer{max-width:1440px;margin:0 auto;padding:24px 32px 48px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.guide dt{font-weight:500;font-size:14px;margin-bottom:4px;color:var(--ink)}
+.guide dd{margin:0;color:var(--ink2);font-size:14px;line-height:20px}
+.gcode{position:relative;margin-top:8px;background:var(--term);color:var(--tink);border-radius:10px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start}
+.gcode pre{flex:1;margin:0;font:12px/20px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;line-height:20px}
+footer .wrap{padding-top:32px;padding-bottom:48px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+footer p{margin:0;max-width:72ch}
+footer .flinks{display:flex;gap:16px;flex:none}
+footer .flinks a{color:var(--ink2);text-decoration:none}
+footer .flinks a:hover{color:var(--ink)}
+
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
 [hidden]{display:none!important}
 
 @media(max-width:960px){
- .top,.cats{padding-left:16px;padding-right:16px}
- main{grid-template-columns:minmax(0,1fr);padding:0 8px 48px}
- .detail{position:fixed;top:0;left:0;right:0;bottom:0;height:100%;z-index:5;background:var(--bg);max-height:none;padding:16px;transform:translateY(12px);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .3s var(--ease)}
+ .wrap{padding:0 16px}
+ header .hmeta{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);padding:48px 0 56px;min-height:0;gap:32px}
+ h1{font-size:40px}
+ .tbody{min-height:180px}
+ .does{grid-template-columns:minmax(0,1fr);gap:24px}
+ section.sec{padding:48px 0 64px}
+ .sh h2{font-size:30px}
+ .bench{grid-template-columns:minmax(0,1fr)}
+ .meta .keys{display:none}
+ .detail{position:fixed;inset:0;height:100%;z-index:10;background:var(--bg);max-height:none;padding:16px;transform:translateY(12px);opacity:0;pointer-events:none;transition:transform .28s var(--ease),opacity .28s var(--ease)}
  .detail.open{transform:none;opacity:1;pointer-events:auto}
- .close{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--raised);border-radius:8px;height:40px;padding:0 12px;margin-bottom:16px;cursor:pointer}
- .detail h2{font-size:30px}
- .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .close{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--raised);border-radius:8px;height:40px;padding:0 12px;margin-bottom:16px;font-size:14px;font-weight:500;cursor:pointer}
+ .detail h2{font-size:28px}
  body.lock{overflow:hidden}
- .guides{padding:24px 16px 48px}
- .brand nav{margin-left:0;width:100%}
- .uselabel{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:520px){
+ h1{font-size:36px}
+ header nav a span{display:none}
+ .tbar .ttool{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{transition:none!important;animation:none!important}
+ .js .rv{opacity:1;transform:none}
+}
 </style>
 </head>
-<body>
+<body id="top">
 <header>
- <div class="top">
-  <div class="brand">
-   <b>Toolshelf</b>
-   <span>Plugins, skills and MCP servers for coding agents, with the install commands for the agent you use</span>
-   <nav><a href="#" id="tab-dir">Directory</a><a href="#guides" id="tab-guides">Setup guides</a></nav>
-  </div>
-  <div class="bar">
-   <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search tools"><kbd>/</kbd></label>
-   <span class="uselabel">I use</span>
-   <div class="clients" id="clients" role="group" aria-label="Your agent"></div>
-  </div>
+ <div class="wrap">
+  <a class="brand" href="#top">Toolshelf</a>
+  <span class="hmeta" id="hcount">66 tools</span>
+  <nav aria-label="Primary">
+   <a href="#directory" id="nav-dir"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Directory</span></a>
+   <a href="#guides" id="nav-guides"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg><span>Setup guides</span></a>
+   <a href="https://github.com/danny19862025/toolshelf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Repository</span></a>
+   <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch color theme" title="Switch color theme"></button>
+  </nav>
  </div>
 </header>
 
-<div id="dirview">
- <div class="cats" id="cats" role="group" aria-label="Categories"></div>
- <main>
-  <section class="list" aria-label="Tools">
-   <div class="meta"><span id="count"></span><button id="sort" type="button"></button></div>
-   <div id="rows" role="listbox" aria-label="Tools"></div>
-  </section>
-  <aside class="detail" id="detail" aria-live="polite"></aside>
- </main>
-</div>
+<main>
+ <div class="wrap hero">
+  <div>
+   <p class="kicker"><b>Toolshelf</b> · 66 plugins, skills and MCP servers for 7 coding agents</p>
+   <h1 id="h1" aria-label="Stop hunting READMEs for the exact install command">Stop hunting <span class="mark strike" id="m1">READMEs<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 6 C 20 3, 40 8, 60 5 S 90 4, 99 6"/></svg></span> for the <span class="mark under" id="m2">exact<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 25 9, 55 2, 98 5"/></svg></span> install command</h1>
+   <p class="lede rv">Choose Claude Code, Codex, Antigravity, Cursor, Gemini CLI, or VS Code. Every tool shows the copy-ready install command for the agent you use, checked against the maker's docs.</p>
+   <div class="acts rv" style="--d:.08s">
+    <a class="btn-primary" href="#directory">Browse directory</a>
+    <a class="ghost" href="#guides">Setup guides</a>
+   </div>
+   <div class="fine rv" style="--d:.12s">
+    <span class="leg"><span class="dot"></span>From maker's docs</span>
+    <span class="leg"><span class="dot d"></span>Adapted config</span>
+    <span class="leg">Press <kbd>/</kbd> to search</span>
+   </div>
+  </div>
+  <div class="term rv" style="--d:.1s" aria-label="Interactive install command preview">
+   <div class="tbar">
+    <i></i><i></i><i></i>
+    <span class="tname" id="hero-tname">toolshelf · supabase-mcp</span>
+    <div class="ttool" id="hero-tools" role="group" aria-label="Preview tool"></div>
+   </div>
+   <div class="ttabs" id="hero-tabs" role="group" aria-label="Preview agent"></div>
+   <div class="tbody" id="hero-body"></div>
+   <div class="src" id="hero-src"></div>
+  </div>
+ </div>
 
-<section class="guides" id="guideview" hidden>
- <h2>Setup guides</h2>
- <p>How each agent loads MCP servers, skills and plugins. Use these when a tool only gives a generic config, or you want to add something that isn't listed here. Paths and commands are from each vendor's docs, December 2026.</p>
- <div class="ggrid" id="ggrid"></div>
-</section>
+ <div class="strip">
+  <div class="wrap">
+   <div class="does">
+    <div class="rv">
+     <h3><svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Checked against maker docs</h3>
+     <p>Each command comes straight from the project's README or official guide, audited December 2026.</p>
+    </div>
+    <div class="rv" style="--d:.06s">
+     <h3><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/><path d="m17 14 3 3-3 3"/></svg>Rewritten for your agent</h3>
+     <p>Switch agents once and every MCP config, marketplace command, and skill path updates in place.</p>
+    </div>
+    <div class="rv" style="--d:.12s">
+     <h3><svg class="i" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>One HTML file, zero build</h3>
+     <p>Open index.html directly in a browser or drop a new entry into the array to extend the shelf.</p>
+    </div>
+   </div>
+  </div>
+ </div>
 
-<footer>Install commands checked against each maker's README or docs in December 2026. Star counts are from GitHub at that time. Green dot: the command is in the maker's docs. Amber dot: Toolshelf adapted the maker's standard config or used <code>npx skills</code> for an agent the maker doesn't cover, so check it against the README.</footer>
+ <section class="sec" id="directory" aria-labelledby="dir-title">
+  <div class="wrap">
+   <div class="sh rv">
+    <div>
+     <h2 id="dir-title">Directory</h2>
+     <p>Filter by agent, category, or keyword to copy verified install commands</p>
+    </div>
+   </div>
+   <div class="bar">
+    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search tools"><kbd>/</kbd></label>
+    <div class="clients" id="clients" role="group" aria-label="Your agent"></div>
+   </div>
+   <div class="catbar">
+    <div class="cats" id="cats" role="group" aria-label="Categories"></div>
+    <button type="button" class="cat-toggle" id="cat-toggle" aria-expanded="false">Show all</button>
+   </div>
+   <div class="bench">
+    <div class="list" aria-label="Tools">
+     <div class="meta">
+      <span id="count"></span>
+      <div class="mright">
+       <span class="keys"><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+       <button id="sort" type="button"></button>
+      </div>
+     </div>
+     <div id="rows" role="listbox" aria-label="Tools"></div>
+    </div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="guides" aria-labelledby="guides-title">
+  <div class="wrap">
+   <div class="sh rv">
+    <div>
+     <h2 id="guides-title">Setup guides</h2>
+     <p>How each agent loads MCP servers, skills and plugins. Paths and commands are from each vendor's docs, December 2026.</p>
+    </div>
+   </div>
+   <div class="ggrid" id="ggrid"></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p>Install commands checked against each maker's README or docs in December 2026. Star counts are from GitHub at that time. Green dot: command is in the maker's docs. Amber dot: Toolshelf adapted a standard config or <code>npx skills</code> command for an agent the maker does not cover.</p>
+  <div class="flinks">
+   <a href="#top">Top</a>
+   <a href="#directory">Directory</a>
+   <a href="#guides">Setup guides</a>
+   <a href="https://github.com/danny19862025/toolshelf" target="_blank" rel="noopener">GitHub</a>
+  </div>
+ </div>
+</footer>
 
 <script>
 {
@@ -244,7 +432,7 @@ const P=[
  codex:[['Add the marketplace','codex plugin marketplace add Leonxlnx/taste-skill'],['Install, then start a new session','codex plugin add taste-skill@taste-skill']],
  any:[['Install the main skill','npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"']]}},
 
-{id:'unslop',name:'Unslop',maker:'Damir Sokolovsky',lic:'CC BY 4.0',kind:'Skill',cat:'Anti AI slop',stars:30.3,page:'unslop/index.html',repo:'https://github.com/heydamir/unslop',
+{id:'unslop',name:'Unslop',maker:'Damir Sokolovsky',lic:'CC BY 4.0',kind:'Skill',cat:'Anti AI slop',stars:30.3,repo:'https://github.com/heydamir/unslop',
  desc:'Turns vibecoded, AI-looking UI into a designed interface, one pass at a time: spacing, color, icons, copy, type and more.',
  use:'/unslop this dashboard in Claude Code, $unslop in Codex. For snapshots and story videos also run: npm install -D playwright && npx playwright install chromium',
  sk:'heydamir/unslop',
@@ -743,16 +931,34 @@ const G=[
  ['Find and manage','','npx skills find\nnpx skills list\nnpx skills update']]}
 ];
 
+document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const ICON={copy:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+const ICON={
+ copy:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
  ok:'<svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>',
- ext:'<svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
- x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
+ ext:'<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+ x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ star:'<svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>',
+ sun:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg class="i" viewBox="0 0 24 24"><path d="M20 15.2A8 8 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2z"/></svg>'
+};
+const SHELL_RE=/^\/|^(npm|npx|pnpm|git|claude|codex|agy|gemini|code|copilot|python|mkdir|uipro|gh|omniroute|graphify|uv|uvx|bunx|pip|specify|serena|task-master|ccr|scrapling|docker|node|clean-review)( |$)/;
+const PREVIEW_IDS=['supabase-mcp','unslop','playwright-mcp'];
 
-let client=store.get('ts-client','claude'),cat='All',sortBy=store.get('ts-sort','stars'),sel=null,q='';
+let client=store.get('ts-client','claude'),cat='All',sortBy=store.get('ts-sort','stars'),sel=null,q='',previewId=PREVIEW_IDS[0],visibleList=[],heroRun=0;
 if(!CL.some(c=>c[0]===client))client='claude';
+
+function applyTheme(t){
+ if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;store.set('ts-theme',t)}
+ else{delete document.documentElement.dataset.theme}
+ const dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ $('#theme-btn').innerHTML=dark?ICON.sun:ICON.moon;
+}
+applyTheme(store.get('ts-theme',''));
 
 const J=o=>JSON.stringify(o,null,2);
 function gen(s,c){
@@ -775,27 +981,83 @@ function plan(p,c){
  if(p.all)return{s:p.all,src:'m',note:p.allNote};
  const pre=p.pre||[],I=p.i||{};
  if(I[c])return{s:pre.concat(I[c]),src:'m'};
- if(p.std)return{s:pre.concat(gen(p.std,c)),src:okFor(p,c)?'m':'d',note:okFor(p,c)?'':'Built from the server details in the maker’s docs, in this agent’s config format.'};
- if(p.sk)return{s:pre.concat(skill(p.sk,c)),src:'d',note:'The maker doesn’t list this agent. npx skills installs the same skill folder for it.'};
- if(I.any)return{s:pre.concat(I.any),src:'d',note:'The maker gives no command for this agent. This is their general install.'};
- if(pre.length)return{s:pre,src:'m',note:'Nothing agent-specific to install.'};
- return{s:[],src:'x',note:'The maker doesn’t document this agent yet.'};
+ if(p.std)return{s:pre.concat(gen(p.std,c)),src:okFor(p,c)?'m':'d',note:okFor(p,c)?'':'Built from the server details in the maker\u2019s docs, in this agent\u2019s config format'};
+ if(p.sk)return{s:pre.concat(skill(p.sk,c)),src:'d',note:'The maker doesn\u2019t list this agent. npx skills installs the same skill folder for it'};
+ if(I.any)return{s:pre.concat(I.any),src:'d',note:'The maker gives no command for this agent. This is their general install'};
+ if(pre.length)return{s:pre,src:'m',note:'Nothing agent-specific to install'};
+ return{s:[],src:'x',note:'The maker doesn\u2019t document this agent yet'};
 }
 const supports=(p,c)=>plan(p,c).src!=='x';
 const fmt=n=>n==null?'':n<1?String(Math.round(n*1000)):(n>=100?n.toFixed(0):n.toFixed(1).replace(/\.0$/,''))+'K';
 const match=p=>!q||(p.name+' '+p.maker+' '+p.cat+' '+p.desc+' '+p.kind).toLowerCase().includes(q);
+const srcMeta=k=>({m:['','From the maker\u2019s docs'],d:['d','Adapted by Toolshelf \u2014 check against the README'],x:['x','Not covered']}[k]);
+const fmtCmd=cmd=>SHELL_RE.test(cmd)?`<span class="p">$ </span>${esc(cmd)}`:esc(cmd);
+
+function renderHeroPreview(animate){
+ const p=P.find(x=>x.id===previewId)||P[0];
+ const pl=plan(p,client);
+ const clName=CL.find(c=>c[0]===client)[1];
+ $('#hero-tname').textContent=`toolshelf \u00b7 ${p.id}`;
+ $('#hero-tools').innerHTML=PREVIEW_IDS.map(id=>{
+  const item=P.find(x=>x.id===id);
+  return `<button type="button" aria-pressed="${id===previewId}" data-preview="${id}">${esc(item.name.replace(' MCP',''))}</button>`;
+ }).join('');
+ $('#hero-tabs').innerHTML=CL.map(([k,n])=>`<button type="button" aria-pressed="${k===client}" data-client="${k}">${esc(n)}</button>`).join('');
+ const sm=srcMeta(pl.src);
+ $('#hero-src').innerHTML=`<span class="dot ${sm[0]}"></span><span>${sm[1]}</span>`;
+ const body=$('#hero-body');
+ const first=pl.s.find(([,cmd])=>cmd!=null)||pl.s[0];
+ const runId=++heroRun;
+ if(!animate||still){
+  body.innerHTML=`<div class="ln"><span class="p">&gt; </span>toolshelf install ${esc(p.id)} --agent ${esc(client)}</div>
+   <div class="ln m" style="margin-top:8px"># ${esc(p.name)} by ${esc(p.maker)} \u00b7 ${esc(clName)}</div>
+   ${first&&first[0]?`<div class="ln m"># ${esc(first[0])}</div>`:''}
+   ${first&&first[1]!=null?`<div class="hero-cmd"><pre>${fmtCmd(first[1])}</pre><button type="button" class="cp" data-cmd="${esc(first[1])}">${ICON.copy}Copy</button></div>`:`<div class="ln" style="margin-top:8px">${esc(pl.note||'See repository for setup')}</div>`}`;
+  return;
+ }
+ body.innerHTML='';
+ (async()=>{
+  const ln=document.createElement('div');ln.className='ln';
+  ln.innerHTML='<span class="p">&gt; </span><span class="t"></span><span class="caret"></span>';
+  body.append(ln);
+  const t=ln.querySelector('.t');
+  const cmdStr=`toolshelf install ${p.id} --agent ${client}`;
+  for(const c of cmdStr){
+   if(runId!==heroRun)return;
+   t.textContent+=c;
+   await wait(16+Math.random()*12);
+  }
+  await wait(160);
+  if(runId!==heroRun)return;
+  ln.querySelector('.caret').remove();
+  const blocks=[
+   `<div class="ln out m" style="margin-top:8px"># ${esc(p.name)} by ${esc(p.maker)} \u00b7 ${esc(clName)}</div>`,
+   first&&first[0]?`<div class="ln out m"># ${esc(first[0])}</div>`:'',
+   first&&first[1]!=null?`<div class="hero-cmd out"><pre>${fmtCmd(first[1])}</pre><button type="button" class="cp" data-cmd="${esc(first[1])}">${ICON.copy}Copy</button></div>`:`<div class="ln out" style="margin-top:8px">${esc(pl.note||'See repository for setup')}</div>`
+  ].filter(Boolean);
+  for(const html of blocks){
+   if(runId!==heroRun)return;
+   body.insertAdjacentHTML('beforeend',html);
+   const el=body.lastElementChild;
+   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+   await wait(140);
+  }
+ })();
+}
 
 function list(){
  const cats=['All',...new Set(P.map(p=>p.cat))];
  $('#cats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}<small>${c==='All'?P.filter(match).length:P.filter(p=>p.cat===c&&match(p)).length}</small></button>`).join('');
  let r=P.filter(p=>(cat==='All'||p.cat===cat)&&match(p));
  r=sortBy==='name'?r.slice().sort((a,b)=>a.name.localeCompare(b.name)):r.slice().sort((a,b)=>(b.stars??-1)-(a.stars??-1));
+ visibleList=r;
+ $('#hcount').textContent=`${P.length} tools`;
  $('#count').textContent=`${r.length} ${r.length===1?'tool':'tools'}`;
  $('#sort').textContent=sortBy==='name'?'Sorted by name':'Sorted by GitHub stars';
- $('#rows').innerHTML=r.length?r.map((p,i)=>`<button type="button" class="row" role="option" aria-selected="${sel===p.id}" data-id="${p.id}">
-  <span class="t">${esc(p.name)}<em>${esc(p.maker)}</em></span><span class="s">${p.stars?'★ '+fmt(p.stars):''}</span>
-  <p>${esc(p.desc)}</p><span class="k">${esc(p.kind)} · ${esc(p.cat)}${supports(p,client)?'':' · no '+esc(CL.find(c=>c[0]===client)[1])+' install documented'}</span></button>`).join('')
-  :`<div class="empty">Nothing matches “${esc(q)}”. Try a maker, like Google, or a job, like animation.</div>`;
+ $('#rows').innerHTML=r.length?r.map(p=>`<button type="button" class="row" role="option" aria-selected="${sel===p.id}" data-id="${p.id}">
+  <span class="t">${esc(p.name)}<em>${esc(p.maker)}</em></span><span class="s">${p.stars?`${ICON.star}${fmt(p.stars)}`:''}</span>
+  <p>${esc(p.desc)}</p><span class="k">${esc(p.kind)} \u00b7 ${esc(p.cat)}${supports(p,client)?'':' \u00b7 no '+esc(CL.find(c=>c[0]===client)[1])+' install documented'}</span></button>`).join('')
+  :`<div class="empty">Nothing matches \u201c${esc(q)}\u201d. Try a maker like Google or a task like animation.</div>`;
  if(!sel||!r.some(p=>p.id===sel)){if(r[0]&&matchMedia('(min-width:961px)').matches){sel=r[0].id;mark();detail(false)}}
 }
 function mark(){document.querySelectorAll('.row').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===sel))}
@@ -804,17 +1066,17 @@ function detail(open){
  const p=P.find(x=>x.id===sel),d=$('#detail');
  if(!p){d.innerHTML='';return}
  const pl=plan(p,client);
- const steps=pl.s.map(([c,cmd])=>`<div class="step">${c?`<div class="c"># ${esc(c)}</div>`:''}${cmd==null?'':`<div class="l">${/^[\/$]|^(npm|npx|pnpm|git|claude|codex|agy|gemini|code|copilot|python|mkdir|uipro|gh|omniroute|graphify|uv|uvx|bunx|pip|specify|serena|task-master|ccr|scrapling|npx|docker|node|clean-review)( |$)/.test(cmd)?`<pre><span class="p">$ </span>${esc(cmd)}</pre>`:`<pre>${esc(cmd)}</pre>`}<button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}Copy</button></div>`}</div>`).join('');
- const src={m:['','From the maker’s docs'],d:['d','Adapted by Toolshelf, check against the README'],x:['x','Not covered']}[pl.src];
- d.innerHTML=`<button type="button" class="close" id="close">${ICON.x}Back to the list</button>
+ const steps=pl.s.map(([c,cmd])=>`<div class="step">${c?`<div class="c"># ${esc(c)}</div>`:''}${cmd==null?'':`<div class="l"><pre>${fmtCmd(cmd)}</pre><button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}Copy</button></div>`}</div>`).join('');
+ const sm=srcMeta(pl.src);
+ d.innerHTML=`<button type="button" class="close" id="close">${ICON.x}Back to list</button>
  <h2>${esc(p.name)}</h2>
- <div class="facts"><span>${esc(p.maker)}</span><span>${esc(p.kind)}</span>${p.lic?`<span>${esc(p.lic)}</span>`:''}${p.stars?`<span>★ ${fmt(p.stars)} on GitHub</span>`:''}<a href="${esc(p.repo)}" target="_blank" rel="noopener">${p.repo.includes('github.com')?'Repository':'Docs'}${ICON.ext}</a>${p.page?`<a href="${esc(p.page)}">Full page</a>`:''}</div>
+ <div class="facts"><span>${esc(p.maker)}</span><span>${esc(p.kind)}</span>${p.lic?`<span>${esc(p.lic)}</span>`:''}${p.stars?`<span class="fstat">${ICON.star}${fmt(p.stars)} on GitHub</span>`:''}<a href="${esc(p.repo)}" target="_blank" rel="noopener">${p.repo.includes('github.com')?'Repository':'Docs'}${ICON.ext}</a></div>
  <p class="lead">${esc(p.desc)}</p>
  ${p.needs?`<div class="needs"><span><b>You need</b> ${esc(p.needs)}</span></div>`:''}
  <div class="term">
   <div class="ttabs" role="group" aria-label="Install for">${CL.map(([k,n])=>`<button type="button" aria-pressed="${k===client}" data-client="${k}">${esc(n)}</button>`).join('')}</div>
-  <div class="steps">${steps||`<div class="step"><div class="txt">${esc(pl.note)} Try <b>Any agent</b>, or see the repository.</div></div>`}</div>
-  <div class="src"><span class="dot ${src[0]}"></span><span>${src[1]}${pl.note&&steps?'. '+esc(pl.note):''}</span></div>
+  <div class="steps">${steps||`<div class="step"><div class="txt">${esc(pl.note)}. Try <b>Any agent</b>, or check the repository.</div></div>`}</div>
+  <div class="src"><span class="dot ${sm[0]}"></span><span>${sm[1]}${pl.note&&steps?'. '+esc(pl.note):''}</span></div>
  </div>
  <div class="use"><h3>Using it</h3><p>${esc(p.use)}</p></div>`;
  if(open&&matchMedia('(max-width:960px)').matches){d.classList.add('open');document.body.classList.add('lock')}
@@ -822,24 +1084,62 @@ function detail(open){
 }
 
 function shut(){$('#detail').classList.remove('open');document.body.classList.remove('lock')}
-function setClient(c){client=c;store.set('ts-client',c);
+function setClient(c,animateHero){
+ client=c;store.set('ts-client',c);
  $('#clients').innerHTML=CL.map(([k,n])=>`<button type="button" aria-pressed="${k===client}" data-client="${k}">${esc(n)}</button>`).join('');
- list();detail(false)}
+ list();detail(false);renderHeroPreview(!!animateHero);
+}
 
 function guides(){
- $('#ggrid').innerHTML=G.map(g=>`<article class="guide"><h2>${esc(g.c)}</h2><dl>${g.d.map(([t,x,cmd])=>`<div><dt>${esc(t)}</dt>${x?`<dd>${esc(x)}</dd>`:''}${cmd?`<pre>${esc(cmd)}</pre>`:''}</div>`).join('')}</dl></article>`).join('');
+ $('#ggrid').innerHTML=G.map((g,i)=>`<article class="guide rv" style="--d:${(i%2)*0.06}s"><h3>${esc(g.c)}</h3><dl>${g.d.map(([t,x,cmd])=>`<div><dt>${esc(t)}</dt>${x?`<dd>${esc(x)}</dd>`:''}${cmd?`<div class="gcode"><pre>${esc(cmd)}</pre><button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}Copy</button></div>`:''}</div>`).join('')}</dl></article>`).join('');
 }
 
 function route(){
- const h=location.hash.slice(1),g=h==='guides';
- $('#dirview').hidden=g;$('#guideview').hidden=!g;
- $('#tab-guides').toggleAttribute('aria-current',g);$('#tab-dir').toggleAttribute('aria-current',!g);
- if(!g&&P.some(p=>p.id===h)&&sel!==h){sel=h;mark();detail(true)}
+ const h=location.hash.slice(1);
+ if(h&&P.some(p=>p.id===h)){
+  if(sel!==h){sel=h;mark();detail(true)}
+  const dir=$('#directory');if(dir)dir.scrollIntoView({behavior:still?'auto':'smooth'});
+ }
+}
+
+function splitChars(node){
+ [...node.childNodes].forEach(n=>{
+  if(n.nodeType===3){
+   const f=document.createDocumentFragment();
+   for(const c of n.textContent){const s=document.createElement('span');s.className='ch';s.textContent=c;s.setAttribute('aria-hidden','true');f.append(s)}
+   n.replaceWith(f);
+  }else if(n.nodeName!=='svg')splitChars(n);
+ });
+}
+const h1=$('#h1');
+splitChars(h1);
+async function writeHead(){
+ const chars=[...h1.querySelectorAll('.ch')];
+ if(still){chars.forEach(c=>c.classList.add('on'));document.querySelectorAll('.mark').forEach(m=>m.classList.add('drawn'));return}
+ for(let i=0;i<chars.length;i++){
+  chars[i].classList.add('on','cur');if(i)chars[i-1].classList.remove('cur');
+  await wait(chars[i].textContent===' '?36:20+Math.random()*14);
+ }
+ await wait(160);chars.at(-1).classList.remove('cur');
+ $('#m1').classList.add('drawn');
+ await wait(260);
+ $('#m2').classList.add('drawn');
 }
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
- if(t.dataset.client){setClient(t.dataset.client);return}
+ if(t.id==='theme-btn'){
+  const cur=document.documentElement.dataset.theme;
+  const dark=cur?cur==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(dark?'light':'dark');return;
+ }
+ if(t.id==='cat-toggle'){
+  const open=$('#cats').classList.toggle('all');
+  t.setAttribute('aria-expanded',String(open));
+  t.textContent=open?'Collapse':'Show all';return;
+ }
+ if(t.dataset.preview){previewId=t.dataset.preview;renderHeroPreview(false);return}
+ if(t.dataset.client){setClient(t.dataset.client,false);return}
  if(t.dataset.cat!=null){cat=t.dataset.cat;list();return}
  if(t.dataset.id){sel=t.dataset.id;mark();detail(true);history.replaceState(null,'','#'+sel);return}
  if(t.id==='sort'){sortBy=sortBy==='stars'?'name':'stars';store.set('ts-sort',sortBy);list();return}
@@ -852,12 +1152,42 @@ document.addEventListener('click',e=>{
 });
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();list()});
 document.addEventListener('keydown',e=>{
- if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}
+ if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();$('#directory').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}
  if(e.key==='Escape')shut();
+ if((e.key==='ArrowDown'||e.key==='ArrowUp')&&document.activeElement!==$('#q')&&visibleList.length){
+  const idx=visibleList.findIndex(p=>p.id===sel);
+  if(idx!==-1){
+   const next=visibleList[Math.max(0,Math.min(visibleList.length-1,idx+(e.key==='ArrowDown'?1:-1)))];
+   if(next&&next.id!==sel){
+    e.preventDefault();sel=next.id;mark();detail(false);
+    const row=document.querySelector(`.row[data-id="${sel}"]`);
+    if(row)row.scrollIntoView({block:'nearest'});
+   }
+  }
+ }
 });
 addEventListener('hashchange',route);
 
-guides();setClient(client);route();
+guides();
+setClient(client,false);
+route();
+
+const once=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;once.unobserve(e.target);e.target.classList.add('in');
+}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>once.observe(el));
+
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;
+ const id=e.target.id;
+ if(id==='directory')$('#nav-dir').setAttribute('aria-current','page');else $('#nav-dir').removeAttribute('aria-current');
+ if(id==='guides')$('#nav-guides').setAttribute('aria-current','page');else $('#nav-guides').removeAttribute('aria-current');
+}),{rootMargin:'-35% 0px -55% 0px'});
+secObs.observe(document.querySelector('.hero'));
+secObs.observe($('#directory'));
+secObs.observe($('#guides'));
+
+writeHead().then(()=>renderHeroPreview(true));
 }
 </script>
 </body>
