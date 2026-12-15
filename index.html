@@ -244,7 +244,7 @@ const P=[
  codex:[['Add the marketplace','codex plugin marketplace add Leonxlnx/taste-skill'],['Install, then start a new session','codex plugin add taste-skill@taste-skill']],
  any:[['Install the main skill','npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"']]}},
 
-{id:'unslop',name:'Unslop',maker:'Damir Sokolovsky',lic:'CC BY 4.0',kind:'Skill',cat:'Anti AI slop',stars:21.3,repo:'https://github.com/heydamir/unslop',
+{id:'unslop',name:'Unslop',maker:'Damir Sokolovsky',lic:'CC BY 4.0',kind:'Skill',cat:'Anti AI slop',stars:30.3,page:'unslop/index.html',repo:'https://github.com/heydamir/unslop',
  desc:'Turns vibecoded, AI-looking UI into a designed interface, one pass at a time: spacing, color, icons, copy, type and more.',
  use:'/unslop this dashboard in Claude Code, $unslop in Codex. For snapshots and story videos also run: npm install -D playwright && npx playwright install chromium',
  sk:'heydamir/unslop',
@@ -808,7 +808,7 @@ function detail(open){
  const src={m:['','From the maker’s docs'],d:['d','Adapted by Toolshelf, check against the README'],x:['x','Not covered']}[pl.src];
  d.innerHTML=`<button type="button" class="close" id="close">${ICON.x}Back to the list</button>
  <h2>${esc(p.name)}</h2>
- <div class="facts"><span>${esc(p.maker)}</span><span>${esc(p.kind)}</span>${p.lic?`<span>${esc(p.lic)}</span>`:''}${p.stars?`<span>★ ${fmt(p.stars)} on GitHub</span>`:''}<a href="${esc(p.repo)}" target="_blank" rel="noopener">${p.repo.includes('github.com')?'Repository':'Docs'}${ICON.ext}</a></div>
+ <div class="facts"><span>${esc(p.maker)}</span><span>${esc(p.kind)}</span>${p.lic?`<span>${esc(p.lic)}</span>`:''}${p.stars?`<span>★ ${fmt(p.stars)} on GitHub</span>`:''}<a href="${esc(p.repo)}" target="_blank" rel="noopener">${p.repo.includes('github.com')?'Repository':'Docs'}${ICON.ext}</a>${p.page?`<a href="${esc(p.page)}">Full page</a>`:''}</div>
  <p class="lead">${esc(p.desc)}</p>
  ${p.needs?`<div class="needs"><span><b>You need</b> ${esc(p.needs)}</span></div>`:''}
  <div class="term">
