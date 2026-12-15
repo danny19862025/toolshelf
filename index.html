@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toolshelf</title>
-<meta name="description" content="A searchable directory of 66 plugins, skills and MCP servers for AI coding agents, with verified install commands for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and VS Code.">
+<meta name="description" content="A searchable directory of 86 plugins, skills and MCP servers for AI coding agents, with verified install commands for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and VS Code.">
 <meta name="claude:search" content="A searchable directory of plugins, skills and MCP servers for AI coding agents. Pick the agent you use, such as Claude Code, Codex, Antigravity, Cursor, Gemini CLI or VS Code, and every entry shows the exact install commands with copy buttons. Includes per-client setup guides. Like a package index or app store for agent add-ons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,7 +236,7 @@ footer .flinks a:hover{color:var(--ink)}
 <header>
  <div class="wrap">
   <a class="brand" href="#top">Toolshelf</a>
-  <span class="hmeta" id="hcount">66 tools</span>
+  <span class="hmeta" id="hcount">86 tools</span>
   <nav aria-label="Primary">
    <a href="#directory" id="nav-dir"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Directory</span></a>
    <a href="#guides" id="nav-guides"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg><span>Setup guides</span></a>
@@ -249,7 +249,7 @@ footer .flinks a:hover{color:var(--ink)}
 <main>
  <div class="wrap hero">
   <div>
-   <p class="kicker"><b>Toolshelf</b> · 66 plugins, skills and MCP servers for 7 coding agents</p>
+   <p class="kicker"><b>Toolshelf</b> · 86 plugins, skills and MCP servers for 7 coding agents</p>
    <h1 id="h1" aria-label="Stop hunting READMEs for the exact install command">Stop hunting <span class="mark strike" id="m1">READMEs<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 6 C 20 3, 40 8, 60 5 S 90 4, 99 6"/></svg></span> for the <span class="mark under" id="m2">exact<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 25 9, 55 2, 98 5"/></svg></span> install command</h1>
    <p class="lede rv">Choose Claude Code, Codex, Antigravity, Cursor, Gemini CLI, or VS Code. Every tool shows the copy-ready install command for the agent you use, checked against the maker's docs.</p>
    <div class="acts rv" style="--d:.08s">
@@ -898,7 +898,171 @@ const P=[
  needs:'A Figma account. Starter and View or Collab seats get up to 20 tool calls a month. Code Connect needs Professional or higher.',
  use:'Select a frame in Figma, or paste its link, and ask the agent to build it.',
  std:{n:'figma',u:'https://mcp.figma.com/mcp'},stdOk:true,
- i:{claude:[['Install from the official Anthropic marketplace','/plugin install figma@claude-plugins-official'],['Or add the server directly','claude mcp add --transport http figma https://mcp.figma.com/mcp']]}}
+ i:{claude:[['Install from the official Anthropic marketplace','/plugin install figma@claude-plugins-official'],['Or add the server directly','claude mcp add --transport http figma https://mcp.figma.com/mcp']]}},
+
+{id:'andrej-karpathy-skills',name:'Karpathy Guidelines',maker:'Multica / Forrest Chang',kind:'Skill',cat:'Workflow',stars:241.3,repo:'https://github.com/multica-ai/andrej-karpathy-skills',
+ desc:'Four coding principles derived from Andrej Karpathy’s LLM pitfalls: think before coding, simplicity first, surgical changes and goal-driven execution.',
+ use:'Applies automatically once installed as a Claude Code plugin, CLAUDE.md, or Cursor project rule.',
+ i:{claude:[['Add the marketplace','/plugin marketplace add forrestchang/andrej-karpathy-skills'],['Install the plugin','/plugin install andrej-karpathy-skills@karpathy-skills'],['Or download CLAUDE.md into a project','curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md']],
+ cursor:[['Copy .cursor/rules/karpathy-guidelines.mdc from the repo into your project',null],['Or download the rule directly','curl -o .cursor/rules/karpathy-guidelines.mdc --create-dirs https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/.cursor/rules/karpathy-guidelines.mdc']],
+ any:[['Download the guidelines file into your project','curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md']]}},
+
+{id:'gstack',name:'gstack',maker:'Garry Tan',lic:'MIT',kind:'Skill',cat:'Workflow',stars:144.1,repo:'https://github.com/garrytan/gstack',
+ desc:'Startup-team slash-command roles for coding agents: /office-hours pushes back on ideas, /review catches production bugs, /qa tests in a browser, plus a destructive-command guard and /gstack-ship.',
+ needs:'Git and Bun 1.4.2+ (plus Node.js on Windows).',
+ use:'Run /review on a local diff, /office-hours before starting a feature, or /gstack-ship to open an evidence-backed PR. In Codex use $review and $gstack-ship.',
+ i:{claude:[['Or ask Claude Code directly: Install gstack from https://github.com/garrytan/gstack',null],['Manual shell install','git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup']],
+ codex:[['Or ask Codex directly: Install gstack from https://github.com/garrytan/gstack',null],['Manual shell install for Codex','git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/gstack && cd ~/gstack && ./setup --host codex']],
+ any:[['Paste this prompt into your coding agent','Install gstack from https://github.com/garrytan/gstack']]}},
+
+{id:'addy-agent-skills',name:'Addy Osmani Agent Skills',maker:'Addy Osmani',lic:'MIT',kind:'Skill',cat:'Workflow',stars:124.8,repo:'https://github.com/addyosmani/agent-skills',
+ desc:'26 engineering skills and 10 lifecycle commands (/spec, /plan, /build, /test, /review, /webperf, /a11y, /ship) encoding senior engineering quality gates.',
+ use:'Run /spec, /plan, /build, /test, /webperf or /a11y. Skills also activate automatically based on the task.',
+ sk:'addyosmani/agent-skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add addyosmani/agent-skills'],['Install the plugin','/plugin install agent-skills@addy-agent-skills']],
+ any:[['Install all 26 skills','npx skills add addyosmani/agent-skills'],['Browse available skills first','npx skills add addyosmani/agent-skills --list']]}},
+
+{id:'cloudflare-security-audit',name:'Cloudflare Security Audit',maker:'Cloudflare',lic:'MIT',kind:'Skill',cat:'Security',stars:87.8,repo:'https://github.com/cloudflare/security-audit-skill',
+ desc:'Multi-phase security auditor that scans a whole repository, reviews branches against main, writes threat models and verifies findings independently.',
+ needs:'An agent with sub-agents, Node.js 18+ and Git. Cloudflare recommends running it inside a container with the target repo mounted read-only.',
+ use:'Start your agent outside the target repo and ask: "security audit this codebase" or "write a threat model file for this repository".',
+ pre:[['Clone the repository','git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-audit-skill']],
+ i:{claude:[['Copy the skill with symlinks resolved','mkdir -p ~/.claude/skills && cp -rL ~/src/security-audit-skill/skills/security-audit ~/.claude/skills/security-audit']],
+ codex:[['Copy the skill with symlinks resolved','mkdir -p ~/.codex/skills && cp -rL ~/src/security-audit-skill/skills/security-audit ~/.codex/skills/security-audit']],
+ agy:[['Copy the skill with symlinks resolved','mkdir -p ~/.gemini/config/skills && cp -rL ~/src/security-audit-skill/skills/security-audit ~/.gemini/config/skills/security-audit']],
+ any:[['Copy skills/security-audit into your agent’s skills folder (with cp -rL to resolve symlinks)','cp -rL ~/src/security-audit-skill/skills/security-audit ~/.agents/skills/security-audit']]}},
+
+{id:'humanizer',name:'Humanizer',maker:'Siqi Chen (blader)',lic:'MIT',kind:'Skill',cat:'Writing and growth',stars:80.9,repo:'https://github.com/blader/humanizer',
+ desc:'Removes signs of AI-generated writing from English prose, checking 26 patterns drawn from Wikipedia’s Signs of AI writing and matching your own voice.',
+ use:'Ask "Humanize this:" followed by your draft, or include two paragraphs of your own writing to match your voice.',
+ sk:'blader/humanizer',
+ i:{claude:[['Add the marketplace','/plugin marketplace add blader/humanizer'],['Install the plugin (Claude Code 2.1.142+)','/plugin install humanizer@humanizer']],
+ codex:[['Install as a global skill','npx skills add blader/humanizer --global --agent codex'],['Or install as a Codex plugin','codex plugin marketplace add blader/humanizer\ncodex plugin add humanizer@humanizer']],
+ cursor:[['Install globally for Cursor','npx skills add blader/humanizer --global --agent cursor']],
+ any:[['Install for every supported agent','npx skills add blader/humanizer --global --agent \'*\''],['Or with GitHub CLI','gh skill install blader/humanizer humanizer']]}},
+
+{id:'marketingskills',name:'Marketing Skills',maker:'Corey Haines',lic:'MIT',kind:'Skill',cat:'Writing and growth',stars:66.4,repo:'https://github.com/coreyhaines31/marketingskills',
+ desc:'Skills for technical founders and marketers: SEO audits, programmatic SEO, copywriting, landing-page CRO, pricing, analytics and launch strategy.',
+ use:'Ask for an SEO audit, landing page CRO review, or copy rewrite, or install individual skills with --skill cro copywriting.',
+ sk:'coreyhaines31/marketingskills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add coreyhaines31/marketingskills'],['Install all marketing skills','/plugin install marketing-skills'],['Or via npx skills','npx skills add coreyhaines31/marketingskills -a claude-code']],
+ codex:[['Add the marketplace, then install marketing-skills from /plugins','codex plugin marketplace add coreyhaines31/marketingskills']],
+ any:[['Install all skills','npx skills add coreyhaines31/marketingskills --all'],['Or pick specific skills interactively','npx skills add coreyhaines31/marketingskills']]}},
+
+{id:'scientific-agent-skills',name:'Scientific Agent Skills',maker:'K-Dense',lic:'MIT',kind:'Skill',cat:'Science and ML',stars:60.6,repo:'https://github.com/K-Dense-AI/scientific-agent-skills',
+ desc:'177 scientific and research skills covering biology, chemistry, medicine, physics, engineering, Earth science, data analysis and 100+ databases.',
+ needs:'Some skills require Python packages (installable via uv pip install) or free API keys for external scientific databases.',
+ use:'Ask for bioinformatics, cheminformatics, statistical analysis or paper workflows; the agent loads the matching skill automatically.',
+ sk:'K-Dense-AI/scientific-agent-skills',
+ i:{claude:[['Install with npx skills','npx skills add K-Dense-AI/scientific-agent-skills'],['Or via GitHub CLI','gh skill install K-Dense-AI/scientific-agent-skills --agent claude-code']],
+ codex:[['Install with npx skills','npx skills add K-Dense-AI/scientific-agent-skills'],['Or via GitHub CLI','gh skill install K-Dense-AI/scientific-agent-skills --agent codex']],
+ cursor:[['Install with npx skills','npx skills add K-Dense-AI/scientific-agent-skills'],['Or via GitHub CLI','gh skill install K-Dense-AI/scientific-agent-skills --agent cursor']],
+ gemini:[['Install with npx skills','npx skills add K-Dense-AI/scientific-agent-skills'],['Or via GitHub CLI','gh skill install K-Dense-AI/scientific-agent-skills --agent gemini']],
+ any:[['Install with npx skills','npx skills add K-Dense-AI/scientific-agent-skills']]}},
+
+{id:'obsidian-skills',name:'Obsidian Skills',maker:'Obsidian',lic:'MIT',kind:'Skill',cat:'Documents',stars:58.9,repo:'https://github.com/obsidianmd/obsidian-skills',
+ desc:'Official skills from the Obsidian team teaching agents to work with Obsidian Flavored Markdown, Bases, JSON Canvas and the Obsidian CLI.',
+ use:'Ask your agent to create or edit vault notes, Bases views, or JSON Canvas files.',
+ sk:'https://github.com/obsidianmd/obsidian-skills',
+ i:{claude:[['Add the marketplace','claude plugin marketplace add obsidianmd/obsidian-skills'],['Install the plugin','claude plugin install obsidian@obsidian-skills']],
+ codex:[['Add the marketplace, then install Obsidian from /plugins','codex plugin marketplace add obsidianmd/obsidian-skills']],
+ agy:[['Install from the Antigravity Marketplace','agy plugin install obsidian@antigravity-plugins-partners']],
+ cursor:[['Install Obsidian from the Cursor Marketplace (cursor.com/marketplace/obsidian)',null]],
+ any:[['Install with npx skills','npx skills add https://github.com/obsidianmd/obsidian-skills']]}},
+
+{id:'agentic-awesome-skills',name:'Agentic Awesome Skills',maker:'sickn33',lic:'MIT',kind:'Skill',cat:'Workflow',stars:51.5,repo:'https://github.com/sickn33/agentic-awesome-skills',
+ desc:'3,810+ reusable SKILL.md playbooks across web, backend, security, DevOps and workflows, plus AAS Core for local catalog search and dry-run plans.',
+ needs:'GitHub CLI (gh) for pinned single-skill installs. Previously named Antigravity Awesome Skills.',
+ use:'Preview any skill from a release tag with gh skill preview, then install only the exact skills your project needs.',
+ i:{claude:[['Install a skill by path (replace brainstorming with any skill)','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent claude-code --scope user']],
+ codex:[['Install a skill by path (replace brainstorming with any skill)','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user']],
+ agy:[['Install a skill for Antigravity','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent antigravity-cli --scope user']],
+ cursor:[['Install a skill for Cursor','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent cursor --scope user']],
+ gemini:[['Install a skill for Gemini CLI','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent gemini-cli --scope user']],
+ vscode:[['Install a skill for GitHub Copilot','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent github-copilot --scope user']],
+ any:[['Preview and install a skill with GitHub CLI','gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md\ngh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md']]}},
+
+{id:'alireza-claude-skills',name:'Claude Skills Collection',maker:'Alireza Rezvani',lic:'MIT',kind:'Skill',cat:'Workflow',stars:31.3,repo:'https://github.com/alirezarezvani/claude-skills',
+ desc:'410+ modular role-based skills and plugins covering software engineering, architecture, DevOps, security, product, marketing, finance and compliance.',
+ use:'Pick a role bundle such as engineering-skills or product-skills, or try verified skills like agent-run-forensics and human-gate.',
+ sk:'alirezarezvani/claude-skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add alirezarezvani/claude-skills'],['Install the engineering bundle (or swap for product-skills, marketing-skills, etc.)','/plugin install engineering-skills@claude-code-skills']],
+ any:[['Install via npx skills','npx skills add alirezarezvani/claude-skills']]}},
+
+{id:'planning-with-files',name:'Planning with Files',maker:'OthmanAdi',lic:'MIT',kind:'Skill',cat:'Memory',stars:28.6,repo:'https://github.com/OthmanAdi/planning-with-files',
+ desc:'Persistent Markdown planning (task_plan.md, findings.md, progress.md) so coding agents survive /clear and resume long tasks after context resets.',
+ use:'Ask your agent to use Planning with Files for a multi-step task. In the Claude Code plugin, run /planning-with-files:plan and /planning-with-files:status.',
+ sk:'OthmanAdi/planning-with-files --skill planning-with-files',
+ i:{any:[['Install globally with npx skills','npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g']]}},
+
+{id:'playwright-cli',name:'Playwright CLI',maker:'Microsoft',lic:'Apache-2.0',kind:'CLI + skill',cat:'Browser testing',stars:16,repo:'https://github.com/microsoft/playwright-cli',
+ desc:'Token-efficient Playwright CLI paired with agent skills for browser automation, selector inspection, screenshots and code generation without flooding context.',
+ needs:'Node.js 20 or newer.',
+ use:'Ask your agent to test a flow with playwright-cli, or run playwright-cli open https://example.com --headed manually.',
+ pre:[['Install the CLI globally','npm install -g @playwright/cli@latest']],
+ i:{claude:[['Install the Playwright skill into .claude/skills','playwright-cli install --skills']],
+ any:[['Install the Playwright skill into .agents/skills (add --global for home dir)','playwright-cli install --skills=agents']]}},
+
+{id:'huggingface-skills',name:'Hugging Face Skills',maker:'Hugging Face',lic:'Apache-2.0',kind:'Skill',cat:'Science and ML',stars:11.5,repo:'https://github.com/huggingface/skills',
+ desc:'Official skills for the Hugging Face ecosystem: Hub CLI operations, dataset creation, model training, evaluations, Spaces and jobs.',
+ use:'Start with hf-cli, then add specific ML workflow skills on demand with hf skills add <skill-name>.',
+ sk:'huggingface/skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add huggingface/skills'],['Install the core Hub CLI skill','/plugin install hf-cli@huggingface-skills']],
+ gemini:[['Install the Gemini CLI extension','gemini extensions install https://github.com/huggingface/skills.git --consent']],
+ cursor:[['Install from the Cursor Marketplace (cursor.com/marketplace/huggingface), or add the repo via Cursor plugins',null]],
+ any:[['Install additional workflow skills with the hf CLI','hf skills add <skill-name>']]}},
+
+{id:'trailofbits-skills',name:'Trail of Bits Skills',maker:'Trail of Bits',lic:'CC-BY-SA-4.0',kind:'Skill',cat:'Security',stars:8.8,repo:'https://github.com/trailofbits/skills',
+ desc:'Security research and code auditing skills from Trail of Bits: differential review, insecure defaults, Semgrep rule creation, supply-chain risk and Rust/C++ audits.',
+ use:'Browse plugins with /plugin menu in Claude Code or codex plugin list in Codex, then install the audit plugins you need.',
+ i:{claude:[['Add the marketplace','/plugin marketplace add trailofbits/skills'],['Browse and install security plugins','/plugin menu']],
+ codex:[['Add the marketplace','codex plugin marketplace add trailofbits/skills'],['List available plugins, then add one','codex plugin list\ncodex plugin add <plugin-name>@trailofbits']]}},
+
+{id:'antfu-skills',name:'Anthony Fu Skills',maker:'Anthony Fu',lic:'MIT',kind:'Skill',cat:'Code quality',stars:6.2,repo:'https://github.com/antfu/skills',
+ desc:'Curated skills for Vite, Vue, Nuxt, Vitest, Pinia and TypeScript, plus PR creation, dependency upgrades, repo security audits and PR simplification.',
+ use:'Ask for Vue, Vite, Nuxt or Vitest work, or invoke antfu-create-pr, antfu-simplify or antfu-repo-security.',
+ sk:'antfu/skills --skill \'*\'',
+ i:{any:[['Install all skills with skills CLI (add -g for global)','pnpx skills add antfu/skills --skill=\'*\''],['Or install the synced npm pack in a project','pnpm i -D skills-npm @antfu/skills\npnpx skills-npm setup']]}},
+
+{id:'expo-skills',name:'Expo Skills',maker:'Expo',lic:'MIT',kind:'Skill',cat:'Mobile',stars:4.4,repo:'https://github.com/expo/skills',
+ desc:'Official Expo and React Native skills covering Expo Router, native UI, Reanimated gestures, SDK upgrades, project structure and EAS workflows.',
+ use:'Ask for Expo Router screens, Reanimated animations, or SDK upgrades; the agent loads the matching Expo skill automatically.',
+ sk:'expo/skills --skill \'*\'',
+ i:{claude:[['Install from the official Anthropic marketplace','claude plugin install expo@claude-plugins-official']],
+ codex:[['Install from the OpenAI-curated marketplace','codex plugin add expo@openai-curated']],
+ agy:[['Install the Antigravity plugin','agy plugin install https://github.com/expo/skills/tree/main/plugins/expo']],
+ any:[['Install every Expo skill','npx skills@latest add expo/skills --skill \'*\'']]}},
+
+{id:'cloudflare-skills',name:'Cloudflare Skills',maker:'Cloudflare',lic:'Apache-2.0',kind:'Skill',cat:'Dev tools',stars:3.7,repo:'https://github.com/cloudflare/skills',
+ desc:'Official skills for building on Cloudflare Workers, Durable Objects, D1, R2, KV, Wrangler, Cloudflare CLI, Sandboxes and the Agents SDK.',
+ use:'Ask to build or review a Worker, Durable Object or framework deployment on Cloudflare; skills auto-load by context.',
+ sk:'https://github.com/cloudflare/skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add cloudflare/skills'],['Install the Cloudflare plugin','/plugin install cloudflare@cloudflare']],
+ codex:[['Add the marketplace','codex plugin marketplace add cloudflare/skills'],['Install the plugin','codex plugin add cloudflare@cloudflare']],
+ cursor:[['Install from Cursor Marketplace, or Settings → Rules → Add Rule → Remote Rule (GitHub) with',null],['','cloudflare/skills']],
+ vscode:[['Command Palette: Chat: Install Plugin From Source, then enter',null],['','https://github.com/cloudflare/skills']],
+ any:[['Install with npx skills','npx skills add https://github.com/cloudflare/skills'],['Or with GitHub CLI','gh skill install cloudflare/skills']]}},
+
+{id:'supabase-agent-skills',name:'Supabase Agent Skills',maker:'Supabase',lic:'MIT',kind:'Skill',cat:'Backend and data',stars:3.2,repo:'https://github.com/supabase/agent-skills',
+ desc:'Official Supabase development and Postgres performance skills covering schema design, indexes, connection pooling, Row-Level Security (RLS) and Auth SSR.',
+ use:'Ask to optimize a Postgres query, review schema performance, or wire Supabase Auth with Next.js.',
+ sk:'supabase/agent-skills',
+ i:{claude:[['Add the marketplace','claude plugin marketplace add supabase/agent-skills'],['Install the Supabase and Postgres best-practices plugins','claude plugin install supabase@supabase-agent-skills\nclaude plugin install postgres-best-practices@supabase-agent-skills']],
+ any:[['Install all Supabase skills','npx skills add supabase/agent-skills']]}},
+
+{id:'callstack-rn-skills',name:'Callstack React Native Skills',maker:'Callstack',lic:'MIT',kind:'Skill',cat:'Mobile',stars:1.7,repo:'https://github.com/callstackincubator/agent-skills',
+ desc:'Production React Native skills from Callstack: FPS and startup optimization, React Navigation 7, upgrades, native libraries, testing and brownfield migration.',
+ use:'Ask to profile a React Native screen for performance, plan a React Native upgrade, or review mobile navigation.',
+ sk:'callstackincubator/agent-skills --skill \'*\'',
+ i:{codex:[['Open /plugins in Codex, search for "react native" and install the bundle you need',null]],
+ any:[['Install all Callstack skills','npx skills@latest add callstackincubator/agent-skills --skill \'*\'']]}},
+
+{id:'sentry-skills',name:'Sentry Skills',maker:'Sentry',lic:'Apache-2.0',kind:'Skill',cat:'Code quality',stars:1.2,repo:'https://github.com/getsentry/skills',
+ desc:'Internal engineering skills published by the Sentry team: code review, bug hunting, adversarial review loops, PR writing, GitHub Actions security and AGENTS.md authoring.',
+ use:'Skills activate automatically after installation when reviewing diffs, writing PRs, or auditing GitHub Actions workflows.',
+ sk:'getsentry/skills',
+ i:{claude:[['Add the marketplace','claude plugin marketplace add getsentry/skills'],['Install the plugin','claude plugin install sentry-skills@sentry-skills']],
+ any:[['Install with npx skills','npx skills add getsentry/skills']]}}
 ];
 
 const G=[
@@ -946,7 +1110,7 @@ const ICON={
  sun:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
  moon:'<svg class="i" viewBox="0 0 24 24"><path d="M20 15.2A8 8 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2z"/></svg>'
 };
-const SHELL_RE=/^\/|^(npm|npx|pnpm|git|claude|codex|agy|gemini|code|copilot|python|mkdir|uipro|gh|omniroute|graphify|uv|uvx|bunx|pip|specify|serena|task-master|ccr|scrapling|docker|node|clean-review)( |$)/;
+const SHELL_RE=/^\/|^(npm|npx|pnpm|pnpx|git|claude|codex|agy|gemini|code|copilot|python|mkdir|cp|rm|curl|echo|uipro|gh|hf|omniroute|graphify|uv|uvx|bunx|pip|specify|serena|task-master|ccr|scrapling|docker|node|clean-review|playwright-cli)( |$)/;
 const PREVIEW_IDS=['supabase-mcp','unslop','playwright-mcp'];
 
 let client=store.get('ts-client','claude'),cat='All',sortBy=store.get('ts-sort','stars'),sel=null,q='',previewId=PREVIEW_IDS[0],visibleList=[],heroRun=0;
