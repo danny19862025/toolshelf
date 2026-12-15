@@ -405,6 +405,19 @@ const P=[
  sk:'anthropics/skills',
  i:{claude:[['Add the marketplace','/plugin marketplace add anthropics/skills'],['Install the document skills','/plugin install document-skills@anthropic-agent-skills']]}},
 
+{id:'clean-review',name:'CleanReview',maker:'danny19862025',lic:'MIT',kind:'Skill + CLI',cat:'Code quality',stars:0.001,repo:'https://github.com/danny19862025/clean-review',
+ desc:'A CodeRabbit-style bug finder and anti-vibe-code scanner. It scans your repo or diff, runs your real typecheck, lint, build and tests, fixes what it finds and re-runs until green.',
+ needs:'Node.js 18+, with no npm install needed. Git for --diff and --staged. No extra AI API keys.',
+ use:'/review in Claude Code. In Antigravity ask “run clean-review”. In the terminal: clean-review check --diff --strict',
+ pre:[['Clone the repo','git clone https://github.com/danny19862025/clean-review.git\ncd clean-review']],
+ i:{claude:[['Install for Claude Code (rules, skill and /review)','node bin/clean-review.mjs install --claude']],
+ agy:[['Install for Antigravity, then turn it on in Plugins settings','node bin/clean-review.mjs install --antigravity']],
+ codex:[['Only Claude Code and Antigravity get the rules and skill. The terminal scanner works anywhere','node bin/clean-review.mjs install'],['Then, in any project','clean-review check --strict']],
+ cursor:[['Only Claude Code and Antigravity get the rules and skill. The terminal scanner works anywhere','node bin/clean-review.mjs install'],['Then, in any project','clean-review check --strict']],
+ gemini:[['Only Claude Code and Antigravity get the rules and skill. The terminal scanner works anywhere','node bin/clean-review.mjs install'],['Then, in any project','clean-review check --strict']],
+ vscode:[['Only Claude Code and Antigravity get the rules and skill. The terminal scanner works anywhere','node bin/clean-review.mjs install'],['Then, in any project','clean-review check --strict']],
+ any:[['Install for both Claude Code and Antigravity, plus the CLI','node bin/clean-review.mjs install'],['Or copy it into one repo for your team','node bin/clean-review.mjs install --project /path/to/your-repo']]}},
+
 {id:'vercel-agent-skills',name:'Vercel Agent Skills',maker:'Vercel',lic:'MIT',kind:'Skill',cat:'Code quality',stars:36,repo:'https://github.com/vercel-labs/agent-skills',
  desc:'React and Next.js performance rules, 100+ web design guidelines for accessibility and UX, writing guidelines and deploy skills.',
  use:'Ask “Review my UI” or “Review this React component for performance issues”.',
@@ -769,7 +782,7 @@ function plan(p,c){
  return{s:[],src:'x',note:'The maker doesn’t document this agent yet.'};
 }
 const supports=(p,c)=>plan(p,c).src!=='x';
-const fmt=n=>n==null?'':(n>=100?n.toFixed(0):n.toFixed(1).replace(/\.0$/,''))+'K';
+const fmt=n=>n==null?'':n<1?String(Math.round(n*1000)):(n>=100?n.toFixed(0):n.toFixed(1).replace(/\.0$/,''))+'K';
 const match=p=>!q||(p.name+' '+p.maker+' '+p.cat+' '+p.desc+' '+p.kind).toLowerCase().includes(q);
 
 function list(){
@@ -791,7 +804,7 @@ function detail(open){
  const p=P.find(x=>x.id===sel),d=$('#detail');
  if(!p){d.innerHTML='';return}
  const pl=plan(p,client);
- const steps=pl.s.map(([c,cmd])=>`<div class="step">${c?`<div class="c"># ${esc(c)}</div>`:''}${cmd==null?'':`<div class="l">${/^[\/$]|^(npm|npx|pnpm|git|claude|codex|agy|gemini|code|copilot|python|mkdir|uipro|gh|omniroute|graphify|uv|uvx|bunx|pip|specify|serena|task-master|ccr|scrapling|npx|docker)( |$)/.test(cmd)?`<pre><span class="p">$ </span>${esc(cmd)}</pre>`:`<pre>${esc(cmd)}</pre>`}<button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}Copy</button></div>`}</div>`).join('');
+ const steps=pl.s.map(([c,cmd])=>`<div class="step">${c?`<div class="c"># ${esc(c)}</div>`:''}${cmd==null?'':`<div class="l">${/^[\/$]|^(npm|npx|pnpm|git|claude|codex|agy|gemini|code|copilot|python|mkdir|uipro|gh|omniroute|graphify|uv|uvx|bunx|pip|specify|serena|task-master|ccr|scrapling|npx|docker|node|clean-review)( |$)/.test(cmd)?`<pre><span class="p">$ </span>${esc(cmd)}</pre>`:`<pre>${esc(cmd)}</pre>`}<button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}Copy</button></div>`}</div>`).join('');
  const src={m:['','From the maker’s docs'],d:['d','Adapted by Toolshelf, check against the README'],x:['x','Not covered']}[pl.src];
  d.innerHTML=`<button type="button" class="close" id="close">${ICON.x}Back to the list</button>
  <h2>${esc(p.name)}</h2>
