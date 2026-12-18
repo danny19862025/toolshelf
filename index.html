@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toolshelf</title>
-<meta name="description" content="A searchable directory of 89 plugins, skills and MCP servers for AI coding agents, with verified install commands for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and VS Code.">
+<meta name="description" content="A searchable directory of 90 plugins, skills and MCP servers for AI coding agents, with verified install commands for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and VS Code.">
 <meta name="claude:search" content="A searchable directory of plugins, skills and MCP servers for AI coding agents. Pick the agent you use, such as Claude Code, Codex, Antigravity, Cursor, Gemini CLI or VS Code, and every entry shows the exact install commands with copy buttons. Includes per-client setup guides. Like a package index or app store for agent add-ons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -306,7 +306,7 @@ footer .flinks a:hover{color:var(--ink)}
 <header>
  <div class="wrap">
   <a class="brand" href="#top">Toolshelf</a>
-  <span class="hmeta" id="hcount">89 tools</span>
+  <span class="hmeta" id="hcount">90 tools</span>
   <nav aria-label="Primary">
    <a href="#directory" id="nav-dir"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Directory</span></a>
    <a href="#guides" id="nav-guides"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg><span>Setup guides</span></a>
@@ -320,7 +320,7 @@ footer .flinks a:hover{color:var(--ink)}
  <div class="hero-band">
  <div class="wrap hero">
   <div>
-   <p class="kicker"><b>Toolshelf</b> · 89 plugins, skills and MCP servers for 7 coding agents</p>
+   <p class="kicker"><b>Toolshelf</b> · 90 plugins, skills and MCP servers for 7 coding agents</p>
    <h1 id="h1" aria-label="Stop hunting READMEs for the exact install command">Stop hunting <span class="mark strike" id="m1">READMEs<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 6 C 20 3, 40 8, 60 5 S 90 4, 99 6"/></svg></span> for the <span class="mark under" id="m2">exact<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 25 9, 55 2, 98 5"/></svg></span> install command</h1>
    <p class="lede rv">Choose Claude Code, Codex, Antigravity, Cursor, Gemini CLI, or VS Code. Every tool shows the copy-ready install command for the agent you use, checked against the maker's docs.</p>
    <div class="acts rv" style="--d:.08s">
@@ -1215,7 +1215,13 @@ const P=[
  sk:'aivsomkar/advisor-strategy-skill',
  i:{claude:[['Add the marketplace','/plugin marketplace add aivsomkar/advisor-strategy-skill'],['Install the plugin','/plugin install advisor-strategy@advisor-strategy']],
  gemini:[['Install the extension','gemini extensions install https://github.com/aivsomkar/advisor-strategy-skill']],
- cursor:[['Clone the repo and copy the skill into your rules','git clone https://github.com/aivsomkar/advisor-strategy-skill.git\ncp advisor-strategy-skill/skills/advisor-strategy/SKILL.md .cursor/rules/advisor-strategy.md']]}}
+ cursor:[['Clone the repo and copy the skill into your rules','git clone https://github.com/aivsomkar/advisor-strategy-skill.git\ncp advisor-strategy-skill/skills/advisor-strategy/SKILL.md .cursor/rules/advisor-strategy.md']]}},
+
+{id:'gsd-antigravity',name:'Get Shit Done for Antigravity',maker:'toonight',lic:'MIT',kind:'Project template',cat:'Workflow',stars:1,repo:'https://github.com/toonight/get-shit-done-for-antigravity',
+ desc:'A port of the GSD spec-driven workflow to Antigravity: spec, discuss, plan, execute in waves, verify. Planner, executor, verifier and debugger each run as subagents on a clean context.',
+ needs:'Antigravity 2.0 or newer for subagents. On 1.x every command still works, but in one shared context.',
+ use:'Run /new-project and answer its questions, then /plan 1, /execute 1 and /verify 1 for each phase.',
+ i:{agy:[['From your project folder, clone the template','git clone https://github.com/toonight/get-shit-done-for-antigravity.git gsd-template'],['Copy its files into the project, then remove the clone','cp -r gsd-template/.agent gsd-template/.agents gsd-template/.gemini gsd-template/.gsd gsd-template/adapters gsd-template/docs gsd-template/scripts ./\ncp gsd-template/PROJECT_RULES.md gsd-template/GSD-STYLE.md gsd-template/model_capabilities.yaml ./\nrm -rf gsd-template']]}}
 ];
 
 const G=[
