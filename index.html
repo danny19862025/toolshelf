@@ -819,6 +819,13 @@ const P=[
  all:[['Install with the AI extras','pip install "scrapling[ai]"'],['Download the browsers','scrapling install'],['Then register scrapling-mcp by its full path in your agent’s MCP settings. The README has a prompt you can paste so the agent does it for you',null]],
  allNote:'The maker gives one setup for every agent.'},
 
+{id:'improvado-mcp',name:'Improvado MCP',maker:'Improvado',kind:'MCP server',cat:'Backend and data',repo:'https://github.com/tekliner/improvado-mcp',
+ desc:'Query connected advertising, web analytics and CRM data in Improvado.',
+ needs:'An Improvado account. Sign in via OAuth and use the domain where your account is registered.',
+ use:'Ask which channels drove last week’s spend and how their return on ad spend changed.',
+ i:{claude:[['Add the MCP server','claude mcp add --transport http improvado https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/'],['Then run /mcp and choose Authenticate','/mcp']],
+ gemini:[['Install the extension','gemini extensions install https://github.com/tekliner/improvado-mcp'],['Sign in, inside Gemini CLI','/mcp auth improvado']]},
+},
 {id:'supabase-mcp',name:'Supabase MCP',maker:'Supabase',kind:'MCP server',cat:'Backend and data',repo:'https://supabase.com/docs/guides/getting-started/mcp',
  desc:'Lets the agent query and manage your Supabase projects: tables, migrations, logs, edge functions and docs.',
  needs:'A Supabase account. Sign-in is OAuth. Add ?read_only=true to the URL to keep it read-only, or ?project_ref=<id> for one project.',
