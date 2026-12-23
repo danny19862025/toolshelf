@@ -763,6 +763,13 @@ const P=[
  all:[['Search skills.sh','npx skills find'],['Install skills from a repo','npx skills add vercel-labs/agent-skills'],['Keep them current','npx skills update']],
  allNote:'One tool for every agent. Pass -a <agent> to pick one.'},
 
+{id:'orkas-video-studio',name:'OrkasVideoStudio',maker:'Orkas',lic:'MIT',kind:'CLI + skill + MCP',cat:'Motion graphics',repo:'https://github.com/Orkas-AI/Orkas-VideoStudio',
+ desc:'Trim source footage, add captions, preview edits and render a local MP4 with a coding agent.',
+ needs:'Install the ovs CLI using the upstream setup guide. Local editing uses Node.js 22+ and FFmpeg. Optional generated media uses separately configured providers.',
+ use:'Give the agent source footage and a brief, such as “Make a 30-second cut with readable captions and export an MP4.”',
+ i:{claude:[['Install the skill pack after installing ovs','ovs skills --install --target claude']],
+ codex:[['Install the skill pack after installing ovs','ovs skills --install --target codex']]}},
+
 {id:'remotion-skills',name:'Remotion Skills',maker:'Remotion',kind:'Skill',cat:'Motion graphics',stars:9.4,repo:'https://github.com/remotion-dev/skills',
  desc:'Skills for making videos in React with Remotion: create, render, captions and best practices.',
  use:'/remotion-create Make a promo video for a record store',
