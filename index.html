@@ -23,6 +23,10 @@
 --slate:light-dark(#1f2328,#e6e9ed);
 --dotgrid:light-dark(rgba(18,19,21,.09),rgba(255,255,255,.07));
 --ok:#4cc38a;--warn:#e9b949;
+--hl:light-dark(#9a6700,#f0c44d);
+--hl-bg:light-dark(rgba(234,179,8,.12),rgba(240,196,77,.09));
+--hl-bg-hover:light-dark(rgba(234,179,8,.2),rgba(240,196,77,.15));
+--hl-line:light-dark(rgba(180,120,0,.35),rgba(240,196,77,.3));
 --term:#0e0f12;
 --tink:#e9ecee;--tmute:#8b969c;--tline:rgba(233,236,238,.1);
 --ease:cubic-bezier(.2,.85,.25,1);
@@ -220,13 +224,20 @@ section.sec{padding:72px 0 88px;border-top:1px solid var(--line);scroll-margin-t
 .meta .keys{display:inline-flex;align-items:center;gap:4px;font-size:12px}
 .meta button{border:0;background:none;color:var(--ink2);cursor:pointer;padding:4px 0;font-size:12.5px;transition:color .2s var(--ease)}
 .meta button:hover{color:var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;border:0;background:none;padding:14px 16px;border-radius:12px;cursor:pointer;transition:background-color .2s var(--ease)}
+.meta button.hl-filter{padding:3px 10px;border-radius:999px;border:1px solid var(--hl-line);color:var(--hl);background:var(--hl-bg)}
+.meta button.hl-filter:hover{background:var(--hl-bg-hover)}
+.meta button.hl-filter[aria-pressed=true]{background:var(--hl);color:#131417;border-color:var(--hl);font-weight:500}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;border:1px solid transparent;background:none;padding:14px 16px;border-radius:12px;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease)}
 .row:hover{background:var(--raised)}
+.row.hl{background:var(--hl-bg);border-color:var(--hl-line);box-shadow:inset 3px 0 0 var(--hl)}
+.row.hl:hover{background:var(--hl-bg-hover)}
 .row[aria-selected=true]{background:var(--panel);box-shadow:inset 2px 0 0 var(--red)}
+.row.hl[aria-selected=true]{background:var(--hl-bg-hover);border-color:var(--hl);box-shadow:inset 3px 0 0 var(--red)}
 .row .t{font-weight:500;font-size:14.5px;line-height:22px;color:var(--ink)}
 .row .t em{font-style:normal;font-weight:400;color:var(--mute);font-size:12.5px;margin-left:8px}
 .pin-tag{display:inline-flex;align-items:center;gap:4px;font:12px/1 var(--mono);color:var(--red);margin-left:8px;vertical-align:1px}
-.facts .pin-tag{margin-left:0}
+.hl-tag{display:inline-flex;align-items:center;gap:4px;font:11.5px/1 var(--mono);color:var(--hl);background:var(--hl-bg);border:1px solid var(--hl-line);padding:2px 7px;border-radius:999px;margin-left:8px;vertical-align:1px}
+.facts .pin-tag,.facts .hl-tag{margin-left:0}
 .row .s{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;font:12px/22px var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums}
 .row .s svg{color:var(--mute)}
 .row p{grid-column:1/3;margin:0;color:var(--ink2);font-size:13px;line-height:20px}
@@ -330,6 +341,7 @@ footer .flinks a:hover{color:var(--ink)}
    <div class="fine rv" style="--d:.12s">
     <span class="leg"><span class="dot"></span>From maker's docs</span>
     <span class="leg"><span class="dot d"></span>Adapted config</span>
+    <span class="leg"><span class="hl-tag" style="margin-left:0">Essential</span>High-use repos</span>
     <span class="leg">Press <kbd>/</kbd> to search</span>
    </div>
   </div>
@@ -432,6 +444,7 @@ footer .flinks a:hover{color:var(--ink)}
      <div class="meta">
       <span id="count"></span>
       <div class="mright">
+       <button id="hl-only" type="button" class="hl-filter" aria-pressed="false">Essential only</button>
        <span class="keys"><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
        <button id="sort" type="button"></button>
       </div>
@@ -474,13 +487,13 @@ const CL=[['claude','Claude Code'],['codex','Codex'],['agy','Antigravity'],['cur
 const AGENT={claude:'claude-code',codex:'codex',agy:'antigravity',cursor:'cursor',gemini:'gemini-cli',vscode:'github-copilot'};
 
 const P=[
-{id:'frontend-design',name:'frontend-design',maker:'Anthropic',kind:'Skill',cat:'AI UI design',stars:199.9,repo:'https://github.com/anthropics/skills/tree/main/skills/frontend-design',
+{id:'frontend-design',hl:true,name:'frontend-design',maker:'Anthropic',kind:'Skill',cat:'AI UI design',stars:199.9,repo:'https://github.com/anthropics/skills/tree/main/skills/frontend-design',
  desc:"Anthropic's skill that steers the agent away from generic layouts toward distinct, polished frontends.",
  use:'It loads on its own when you ask the agent to build a page, component or app screen.',
  sk:'anthropics/skills --skill frontend-design',
  i:{claude:[['Install from the official Anthropic marketplace','/plugin install frontend-design@claude-plugins-official']]}},
 
-{id:'ui-ux-pro-max',name:'UI UX Pro Max',maker:'nextlevelbuilder',lic:'MIT',kind:'Skill',cat:'Design rules',stars:163.8,repo:'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
+{id:'ui-ux-pro-max',hl:true,name:'UI UX Pro Max',maker:'nextlevelbuilder',lic:'MIT',kind:'Skill',cat:'Design rules',stars:163.8,repo:'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
  desc:'Design rules for styles, colors, fonts and layouts across web and mobile, so the agent makes deliberate choices.',
  use:'Ask for a UI as usual. The skill supplies style, palette and type rules while the agent works.',
  i:{claude:[['Add the marketplace','/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill'],['Install the skill','/plugin install ui-ux-pro-max@ui-ux-pro-max-skill']],
@@ -509,13 +522,13 @@ const P=[
  all:[['Install the packages','npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex'],['Add the CLI','npm install -D @astryxdesign/cli'],['Set up the project','npx @astryxdesign/cli init']],
  allNote:'Astryx is a package in your project, so every agent uses it the same way.'},
 
-{id:'agent-browser',name:'Agent Browser',maker:'Vercel Labs',lic:'Apache-2.0',kind:'CLI + skill',cat:'Browser testing',stars:56.3,repo:'https://github.com/vercel-labs/agent-browser',
+{id:'agent-browser',hl:true,name:'Agent Browser',maker:'Vercel Labs',lic:'Apache-2.0',kind:'CLI + skill',cat:'Browser testing',stars:56.3,repo:'https://github.com/vercel-labs/agent-browser',
  desc:'A browser CLI for agents: it opens your site, takes screenshots and clicks through it to check the design.',
  use:'Ask the agent to open your dev server and check the page. Linux may need: agent-browser install --with-deps',
  pre:[['Install the CLI','npm install -g agent-browser'],['Download the browser','agent-browser install']],
  sk:'vercel-labs/agent-browser'},
 
-{id:'impeccable',name:'Impeccable',maker:'Paul Bakaus',lic:'Apache-2.0',kind:'Skill',cat:'Design polish',stars:126.6,repo:'https://github.com/pbakaus/impeccable',
+{id:'impeccable',hl:true,name:'Impeccable',maker:'Paul Bakaus',lic:'Apache-2.0',kind:'Skill',cat:'Design polish',stars:126.6,repo:'https://github.com/pbakaus/impeccable',
  desc:'Design commands like audit, critique and polish that fix spacing, fonts and AI slop before it ships.',
  use:'Start with /impeccable init, then try /impeccable polish settings. In Codex use $impeccable. /impeccable pin audit gives you a plain /audit shortcut.',
  i:{claude:[['Add the marketplace','/plugin marketplace add pbakaus/impeccable'],['Open the plugin menu and install Impeccable','/plugin']],
@@ -531,7 +544,7 @@ const P=[
  std:{n:'firecrawl',c:'npx',a:['-y','firecrawl-mcp@latest'],e:{FIRECRAWL_API_KEY:'fc-YOUR_API_KEY'}},stdOk:['cursor','vscode','any'],
  i:{claude:[['Install from the official Anthropic marketplace','/plugin install firecrawl@claude-plugins-official']]}},
 
-{id:'hallmark',name:'Hallmark',maker:'Together AI',lic:'MIT',kind:'Skill',cat:'Anti AI slop',stars:60.5,repo:'https://github.com/Nutlope/hallmark',
+{id:'hallmark',hl:true,name:'Hallmark',maker:'Together AI',lic:'MIT',kind:'Skill',cat:'Anti AI slop',stars:60.5,repo:'https://github.com/Nutlope/hallmark',
  desc:'Builds pages without the giveaways that make a website look AI-made. Ships 50 themes, browser linting and audit commands.',
  use:'/hallmark followed by what you want in Claude Code, $hallmark in Codex.',
  sk:'nutlope/hallmark',
@@ -541,7 +554,7 @@ const P=[
  vscode:[['Install globally for Copilot','npx skills add nutlope/hallmark -g --agent github-copilot']],
  any:[['Install for every agent (drop -g for this project only)','npx skills add nutlope/hallmark -g']]}},
 
-{id:'taste-skill',name:'Taste Skill',maker:'Leonxlnx',lic:'MIT',kind:'Skill',cat:'Design rules',stars:129.4,repo:'https://github.com/Leonxlnx/taste-skill',
+{id:'taste-skill',hl:true,name:'Taste Skill',maker:'Leonxlnx',lic:'MIT',kind:'Skill',cat:'Design rules',stars:129.4,repo:'https://github.com/Leonxlnx/taste-skill',
  desc:'Art direction, reference images and a browser check, so pages stop looking generic.',
  needs:'Node 22 or newer, and Chrome, Edge or Chromium.',
  use:'Ask for a page or a redesign. The skill picks a visual direction first, then checks the result in a browser.',
@@ -550,7 +563,7 @@ const P=[
  codex:[['Add the marketplace','codex plugin marketplace add Leonxlnx/taste-skill'],['Install, then start a new session','codex plugin add taste-skill@taste-skill']],
  any:[['Install the main skill','npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"']]}},
 
-{id:'unslop',name:'Unslop',maker:'Damir Sokolovsky',lic:'CC BY 4.0',kind:'Skill',cat:'Anti AI slop',stars:30.3,repo:'https://github.com/heydamir/unslop',
+{id:'unslop',hl:true,name:'Unslop',maker:'Damir Sokolovsky',lic:'CC BY 4.0',kind:'Skill',cat:'Anti AI slop',stars:30.3,repo:'https://github.com/heydamir/unslop',
  desc:'Turns vibecoded, AI-looking UI into a designed interface, one pass at a time: spacing, color, icons, copy, type and more.',
  use:'/unslop this dashboard in Claude Code, $unslop in Codex. For snapshots and story videos also run: npm install -D playwright && npx playwright install chromium',
  sk:'heydamir/unslop',
@@ -558,7 +571,7 @@ const P=[
  codex:[['With the skill installer, inside Codex','$skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop'],['Or copy it in by hand','git clone https://github.com/heydamir/unslop\nmkdir -p ~/.agents/skills && cp -r unslop/skills/unslop ~/.agents/skills/']],
  agy:[['Copy the skill into Antigravity','git clone https://github.com/heydamir/unslop\nmkdir -p ~/.gemini/config/skills && cp -r unslop/skills/unslop ~/.gemini/config/skills/']]}},
 
-{id:'emil-skills',name:'Emil Kowalski Skills',maker:'Emil Kowalski',lic:'MIT',kind:'Skill',cat:'Animation',stars:65.4,repo:'https://github.com/emilkowalski/skills',
+{id:'emil-skills',hl:true,name:'Emil Kowalski Skills',maker:'Emil Kowalski',lic:'MIT',kind:'Skill',cat:'Animation',stars:65.4,repo:'https://github.com/emilkowalski/skills',
  desc:'Design engineering skills that teach the agent when and how to animate an interface.',
  use:'In Claude Code the skills are namespaced, for example /emil:animate.',
  sk:'emilkowalski/skills',
@@ -575,7 +588,7 @@ const P=[
  vscode:[['Copy the Copilot instructions file from the repo into your project','.github/copilot-instructions.md']],
  any:[['Install for any agent','npx skills add https://github.com/greensock/gsap-skills']]}},
 
-{id:'shadcn',name:'shadcn/ui',maker:'shadcn (Vercel)',lic:'MIT',kind:'Components + MCP',cat:'UI components',stars:130,repo:'https://github.com/shadcn-ui/ui',
+{id:'shadcn',hl:true,name:'shadcn/ui',maker:'shadcn (Vercel)',lic:'MIT',kind:'Components + MCP',cat:'UI components',stars:130,repo:'https://github.com/shadcn-ui/ui',
  desc:'Ready-made, editable components the agent drops into your app. The MCP server lets it browse and install from any registry.',
  use:'Ask the agent to add a component, for example a data table or a login form, from the shadcn registry.',
  std:{n:'shadcn',c:'npx',a:['shadcn@latest','mcp']},stdOk:['cursor','vscode','codex','any'],
@@ -656,7 +669,7 @@ const P=[
  vscode:[['Install the OmniCopilot extension: search “OmniRoute” in Extensions, then Copilot Chat → model picker → Manage Models… → OmniRoute',null]],
  any:[['Point any OpenAI-compatible tool at','http://localhost:20128/v1']]}},
 
-{id:'graphify',name:'Graphify',maker:'Graphify Labs',lic:'Apache-2.0 / MIT',kind:'Skill + CLI',cat:'Docs and context',stars:161.1,repo:'https://github.com/Graphify-Labs/graphify',
+{id:'graphify',hl:true,name:'Graphify',maker:'Graphify Labs',lic:'Apache-2.0 / MIT',kind:'Skill + CLI',cat:'Docs and context',stars:161.1,repo:'https://github.com/Graphify-Labs/graphify',
  desc:'Maps your project, code, docs, PDFs and images, into a knowledge graph the agent queries instead of grepping through files.',
  needs:'Python 3.11.5 to 3.14 and uv (or pipx). The package is graphifyy, with two y’s; other graphify packages aren’t theirs. Docs, PDFs and images need an LLM key, code alone doesn’t.',
  use:'/graphify . maps the current project. In Codex use $graphify. Add --project to an install command to keep it inside one repo.',
@@ -669,7 +682,7 @@ const P=[
  vscode:[['For VS Code Copilot Chat','graphify vscode install'],['For GitHub Copilot CLI','graphify install --platform copilot']],
  any:[['Install to ~/.agents/skills, read by npx skills and most agents','graphify install --platform agents']]}},
 
-{id:'mattpocock-skills',name:'Matt Pocock Skills',maker:'Matt Pocock',lic:'MIT',kind:'Skill',cat:'Workflow',stars:347.4,repo:'https://github.com/mattpocock/skills',
+{id:'mattpocock-skills',hl:true,name:'Matt Pocock Skills',maker:'Matt Pocock',lic:'MIT',kind:'Skill',cat:'Workflow',stars:347.4,repo:'https://github.com/mattpocock/skills',
  desc:'Small, composable skills for real engineering work: grilling sessions, test-first development, bug diagnosis, specs and tickets.',
  use:'Run /setup-matt-pocock-skills once per repo, then try /grill-me, /tdd or /triage.',
  sk:'mattpocock/skills',
@@ -688,7 +701,7 @@ const P=[
  codex:[['Add the marketplace','codex plugin marketplace add DietrichGebert/ponytail'],['Install, then open /hooks, trust its two hooks and start a new thread','codex plugin add ponytail@ponytail']],
  any:[['Copy AGENTS.md from the repo into your project, or install skills/ponytail/SKILL.md as a skill. INSTALL.md in the repo has steps for Cursor, Copilot, Gemini and others',null]]}},
 
-{id:'caveman',name:'Caveman',maker:'Julius Brussee',lic:'Apache-2.0',kind:'Skill + proxy',cat:'Cost control',stars:126.8,repo:'https://github.com/JuliusBrussee/caveman',
+{id:'caveman',hl:true,name:'Caveman',maker:'Julius Brussee',lic:'Apache-2.0',kind:'Skill + proxy',cat:'Cost control',stars:126.8,repo:'https://github.com/JuliusBrussee/caveman',
  desc:'Why use many token when few token do trick. Shorter answers and smaller tool output, with every original recoverable.',
  needs:'Nothing extra. The maker’s own numbers say it saves a few percent over a plain “be concise” instruction at the median, more with /ultracave.',
  use:'Type /caveman ($caveman in Codex) if it doesn’t start on its own. Say “stop caveman” to go back.',
@@ -697,7 +710,7 @@ const P=[
  gemini:[['Install the extension','gemini extensions install https://github.com/JuliusBrussee/caveman']],
  any:[['Install the skill for every agent','npx skills add JuliusBrussee/caveman -g']]}},
 
-{id:'claude-mem',name:'claude-mem',maker:'Alex Newman',lic:'Apache-2.0',kind:'Plugin + MCP',cat:'Memory',stars:122.9,repo:'https://github.com/thedotmack/claude-mem',
+{id:'claude-mem',hl:true,name:'claude-mem',maker:'Alex Newman',lic:'Apache-2.0',kind:'Plugin + MCP',cat:'Memory',stars:122.9,repo:'https://github.com/thedotmack/claude-mem',
  desc:'Memory across sessions. It records what the agent did and starts each new session with a compact index of past work, stored in ~/.claude-mem.',
  needs:'Node.js 20.19+ or 22.12+. The installer offers an optional paid cloud sync. Set CLAUDE_MEM_ONLINE_OPTIN=false to skip sign-in.',
  use:'Restart after installing. Past context appears on its own, and the mem-search skill searches it.',
@@ -705,7 +718,7 @@ const P=[
  agy:[['Install for Antigravity','npx claude-mem install --ide antigravity']],
  any:[['Install for every supported agent','npx claude-mem install']]}},
 
-{id:'document-skills',name:'Document Skills',maker:'Anthropic',lic:'Apache-2.0',kind:'Skill',cat:'Documents',stars:208.2,repo:'https://github.com/anthropics/skills',
+{id:'document-skills',hl:true,name:'Document Skills',maker:'Anthropic',lic:'Apache-2.0',kind:'Skill',cat:'Documents',stars:208.2,repo:'https://github.com/anthropics/skills',
  desc:'Anthropic’s skills for Word, PDF, PowerPoint and Excel files: create, read, edit and fill them.',
  use:'Name the skill in your prompt, for example “Use the PDF skill to extract the form fields from this file”.',
  sk:'anthropics/skills',
@@ -737,13 +750,13 @@ const P=[
  vscode:[['Install for GitHub Copilot / VS Code','node bin/design-scout.mjs install --copilot']],
  any:[['Install globally across all 11 platforms at once','node bin/design-scout.mjs install'],['Or install inside one repo for your team','node bin/design-scout.mjs install --project /path/to/your-repo']]}},
 
-{id:'vercel-agent-skills',name:'Vercel Agent Skills',maker:'Vercel',lic:'MIT',kind:'Skill',cat:'Code quality',stars:36,repo:'https://github.com/vercel-labs/agent-skills',
+{id:'vercel-agent-skills',hl:true,name:'Vercel Agent Skills',maker:'Vercel',lic:'MIT',kind:'Skill',cat:'Code quality',stars:36,repo:'https://github.com/vercel-labs/agent-skills',
  desc:'React and Next.js performance rules, 100+ web design guidelines for accessibility and UX, writing guidelines and deploy skills.',
  use:'Ask “Review my UI” or “Review this React component for performance issues”.',
  sk:'vercel-labs/agent-skills',
  i:{any:[['Install the skills','npx skills add vercel-labs/agent-skills']]}},
 
-{id:'npx-skills',name:'npx skills (find-skills)',maker:'Vercel Labs',lic:'MIT',kind:'CLI',cat:'Workflow',stars:43.7,repo:'https://github.com/vercel-labs/skills',
+{id:'npx-skills',hl:true,name:'npx skills (find-skills)',maker:'Vercel Labs',lic:'MIT',kind:'CLI',cat:'Workflow',stars:43.7,repo:'https://github.com/vercel-labs/skills',
  desc:'The open installer for agent skills. It searches skills.sh and installs skills into Claude Code, Codex, Cursor, Antigravity and 75+ more agents.',
  needs:'Node.js 22.20 or newer. Check a skill before you install it, since anyone can publish one.',
  use:'npx skills find, then npx skills add owner/repo. See Setup guides for the flags.',
@@ -773,7 +786,7 @@ const P=[
  i:{claude:[['Add the MCP server','claude mcp add taskmaster-ai -- npx -y task-master-ai']],
  any:[['Install the CLI','npm install -g task-master-ai'],['Set up the project','task-master init']]}},
 
-{id:'spec-kit',name:'Spec Kit',maker:'GitHub',lic:'MIT',kind:'CLI + skills',cat:'Workflow',stars:155.6,repo:'https://github.com/github/spec-kit',
+{id:'spec-kit',hl:true,name:'Spec Kit',maker:'GitHub',lic:'MIT',kind:'CLI + skills',cat:'Workflow',stars:155.6,repo:'https://github.com/github/spec-kit',
  desc:'Spec-driven development: the agent writes a spec, a plan and tasks before it builds, with templates for each step.',
  needs:'Python 3.11+ and uv. PowerShell 7+ on Windows.',
  use:'In the agent: /speckit-constitution, /speckit-specify, /speckit-plan, /speckit-tasks, then /speckit-implement.',
@@ -799,14 +812,14 @@ const P=[
  all:[['Install','uv tool install -p 3.13 serena-agent'],['Set it up','serena init']],
  allNote:'Each agent’s launch command is in the clients guide on the Serena docs site.'},
 
-{id:'sequential-thinking',name:'Sequential Thinking',maker:'Model Context Protocol',lic:'MIT / Apache-2.0',kind:'MCP server',cat:'Workflow',stars:92.9,repo:'https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking',
+{id:'sequential-thinking',hl:true,name:'Sequential Thinking',maker:'Model Context Protocol',lic:'MIT / Apache-2.0',kind:'MCP server',cat:'Workflow',stars:92.9,repo:'https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking',
  desc:'A reference MCP server that lets the model break a problem into steps, revise them and branch. The star count is for the whole servers repo.',
  needs:'Node.js 24+, or Docker. No keys.',
  use:'Ask the agent to think through a hard problem step by step.',
  std:{n:'sequential-thinking',c:'npx',a:['-y','@modelcontextprotocol/server-sequential-thinking']},stdOk:['vscode','any'],
  i:{codex:[['Add the MCP server','codex mcp add sequential-thinking npx -y @modelcontextprotocol/server-sequential-thinking']]}},
 
-{id:'memory-mcp',name:'Memory (knowledge graph)',maker:'Model Context Protocol',lic:'MIT / Apache-2.0',kind:'MCP server',cat:'Memory',stars:92.9,repo:'https://github.com/modelcontextprotocol/servers/tree/main/src/memory',
+{id:'memory-mcp',hl:true,name:'Memory (knowledge graph)',maker:'Model Context Protocol',lic:'MIT / Apache-2.0',kind:'MCP server',cat:'Memory',stars:92.9,repo:'https://github.com/modelcontextprotocol/servers/tree/main/src/memory',
  desc:'A reference MCP server that keeps people, projects and facts in a local knowledge graph across chats. The star count is for the whole servers repo.',
  needs:'Node.js 24+, or Docker. Set MEMORY_FILE_PATH to a file you own, or the memory lands inside the npx cache.',
  use:'Tell the agent to remember something, then ask about it in a later session.',
@@ -819,7 +832,7 @@ const P=[
  all:[['Install with the AI extras','pip install "scrapling[ai]"'],['Download the browsers','scrapling install'],['Then register scrapling-mcp by its full path in your agent’s MCP settings. The README has a prompt you can paste so the agent does it for you',null]],
  allNote:'The maker gives one setup for every agent.'},
 
-{id:'supabase-mcp',name:'Supabase MCP',maker:'Supabase',kind:'MCP server',cat:'Backend and data',repo:'https://supabase.com/docs/guides/getting-started/mcp',
+{id:'supabase-mcp',hl:true,name:'Supabase MCP',maker:'Supabase',kind:'MCP server',cat:'Backend and data',repo:'https://supabase.com/docs/guides/getting-started/mcp',
  desc:'Lets the agent query and manage your Supabase projects: tables, migrations, logs, edge functions and docs.',
  needs:'A Supabase account. Sign-in is OAuth. Add ?read_only=true to the URL to keep it read-only, or ?project_ref=<id> for one project.',
  use:'“What tables are there in the database? Use MCP tools.”',
@@ -836,7 +849,7 @@ const P=[
  std:{n:'Neon',u:'https://mcp.neon.tech/mcp'},stdOk:['any'],
  i:{claude:[['Quick setup with an API key, also covers Cursor and VS Code','npx neon@latest init']],cursor:[['Quick setup','npx neon@latest init']],vscode:[['Quick setup','npx neon@latest init']]}},
 
-{id:'stripe-mcp',name:'Stripe MCP',maker:'Stripe',kind:'MCP server',cat:'Backend and data',repo:'https://docs.stripe.com/mcp',
+{id:'stripe-mcp',hl:true,name:'Stripe MCP',maker:'Stripe',kind:'MCP server',cat:'Backend and data',repo:'https://docs.stripe.com/mcp',
  desc:'Lets the agent use the Stripe API and search Stripe docs. Refunds and other risky actions ask for your confirmation.',
  needs:'OAuth sign-in, or an agent API key. Full-access secret keys stop working with it on 11 January 2027.',
  use:'Ask it to look up a customer or plan a Stripe integration.',
@@ -844,7 +857,7 @@ const P=[
  i:{claude:[['Add the MCP server, then run /mcp to sign in','claude mcp add --transport http stripe https://mcp.stripe.com/']],
  codex:[['Add the MCP server','codex mcp add stripe --url https://mcp.stripe.com'],['Sign in','codex mcp login stripe']]}},
 
-{id:'sentry-mcp',name:'Sentry MCP',maker:'Sentry',kind:'MCP server',cat:'Dev tools',repo:'https://mcp.sentry.dev/',
+{id:'sentry-mcp',hl:true,name:'Sentry MCP',maker:'Sentry',kind:'MCP server',cat:'Dev tools',repo:'https://mcp.sentry.dev/',
  desc:'Search errors, traces and logs, triage issues and read Sentry docs from your agent.',
  needs:'A Sentry account. Sign-in is OAuth. Some search tools need an LLM provider key.',
  use:'Ask which errors are new in your project this week, then have it fix one.',
@@ -852,7 +865,7 @@ const P=[
  i:{claude:[['Add the marketplace','claude plugin marketplace add getsentry/sentry-mcp'],['Install the plugin','claude plugin install sentry-mcp@sentry-mcp'],['Or add the server for one project','claude mcp add --transport http sentry https://mcp.sentry.dev/mcp/{organizationSlug}/{projectSlug}']],
  vscode:[['Command palette: MCP: Add Server → HTTP, then enter',null],['','https://mcp.sentry.dev/mcp']]}},
 
-{id:'vercel-mcp',name:'Vercel MCP',maker:'Vercel',kind:'MCP server',cat:'Dev tools',repo:'https://vercel.com/docs/agent-resources/vercel-mcp',
+{id:'vercel-mcp',hl:true,name:'Vercel MCP',maker:'Vercel',kind:'MCP server',cat:'Dev tools',repo:'https://vercel.com/docs/agent-resources/vercel-mcp',
  desc:'Vercel’s remote MCP server: search docs, manage projects and deployments, read logs and Web Analytics.',
  needs:'A Vercel account. Sign-in is OAuth. Works on every plan.',
  use:'“Find my project’s latest deployment and check its runtime errors.”',
@@ -868,7 +881,7 @@ const P=[
  use:'Ask the agent to check a Worker’s config or look something up in Cloudflare’s docs.',
  std:{n:'cloudflare',u:'https://mcp.cloudflare.com/mcp'},stdOk:['any']},
 
-{id:'linear-mcp',name:'Linear MCP',maker:'Linear',kind:'MCP server',cat:'Project tools',repo:'https://linear.app/docs/mcp',
+{id:'linear-mcp',hl:true,name:'Linear MCP',maker:'Linear',kind:'MCP server',cat:'Project tools',repo:'https://linear.app/docs/mcp',
  desc:'Find, create and update Linear issues, projects and documents from your agent.',
  needs:'A Linear account. Sign-in is OAuth. Use https://mcp.linear.app/mcp/readonly for read-only access.',
  use:'Ask the agent to pick up an issue, fix it and update the ticket.',
@@ -876,7 +889,7 @@ const P=[
  i:{claude:[['Add the MCP server, then run /mcp to sign in','claude mcp add --transport http linear-server https://mcp.linear.app/mcp']],
  codex:[['Add the MCP server','codex mcp add linear --url https://mcp.linear.app/mcp'],['Sign in','codex mcp login linear']]}},
 
-{id:'notion-mcp',name:'Notion MCP',maker:'Notion',kind:'MCP server',cat:'Project tools',repo:'https://developers.notion.com/docs/mcp',
+{id:'notion-mcp',hl:true,name:'Notion MCP',maker:'Notion',kind:'MCP server',cat:'Project tools',repo:'https://developers.notion.com/docs/mcp',
  desc:'Search your Notion workspace, turn notes into documents and manage projects and tasks.',
  needs:'A Notion account. Sign-in is OAuth.',
  use:'“Set up my project in Notion with a task tracker, milestones, and linked docs and meeting notes.”',
@@ -899,7 +912,7 @@ const P=[
  std:{n:'deepwiki',u:'https://mcp.deepwiki.com/mcp'},stdOk:['cursor','any'],
  i:{claude:[['Add the MCP server for all your projects','claude mcp add -s user -t http deepwiki https://mcp.deepwiki.com/mcp']]}},
 
-{id:'repomix',name:'Repomix',maker:'yamadashy',lic:'MIT',kind:'CLI + MCP',cat:'Docs and context',stars:29.9,repo:'https://github.com/yamadashy/repomix',
+{id:'repomix',hl:true,name:'Repomix',maker:'yamadashy',lic:'MIT',kind:'CLI + MCP',cat:'Docs and context',stars:29.9,repo:'https://github.com/yamadashy/repomix',
  desc:'Packs a whole repo into one AI-friendly file. Its MCP server lets the agent pack local or remote repos itself.',
  needs:'Node.js. Use repomix --mcp --sandbox if it may pack folders you don’t trust.',
  use:'repomix --remote yamadashy/repomix packs a GitHub repo from the terminal.',
@@ -989,7 +1002,7 @@ const P=[
  all:[['Install','npm install -g @musistudio/claude-code-router@latest'],['Open the app','ccr ui']],
  allNote:'Agents connect through profiles set in the app.'},
 
-{id:'superpowers',name:'Superpowers',maker:'Jesse Vincent',lic:'MIT',kind:'Plugin',cat:'Workflow',repo:'https://github.com/obra/superpowers',
+{id:'superpowers',hl:true,name:'Superpowers',maker:'Jesse Vincent',lic:'MIT',kind:'Plugin',cat:'Workflow',repo:'https://github.com/obra/superpowers',
  desc:'A skills library and working method for agents: brainstorm, plan, test first, review, then finish the branch.',
  use:'It triggers on its own. Ask for a feature and it starts by brainstorming with you.',
  i:{claude:[['Install from the official Anthropic marketplace','/plugin install superpowers@claude-plugins-official']],
@@ -1000,7 +1013,7 @@ const P=[
  any:[['Superpowers has its own install for each agent. Pick yours above',null]],
  vscode:[['Copilot CLI: add the marketplace','copilot plugin marketplace add obra/superpowers-marketplace'],['Install the plugin','copilot plugin install superpowers@superpowers-marketplace']]}},
 
-{id:'context7',name:'Context7',maker:'Upstash',lic:'MIT',kind:'MCP server',cat:'Docs and context',repo:'https://github.com/upstash/context7',
+{id:'context7',hl:true,name:'Context7',maker:'Upstash',lic:'MIT',kind:'MCP server',cat:'Docs and context',repo:'https://github.com/upstash/context7',
  desc:'Up-to-date library docs for agents, so code matches the version you actually use.',
  needs:'Node 22.13 or newer for the setup CLI. A free key from context7.com/dashboard raises rate limits.',
  use:'Add "use context7" to a prompt, or let the skill fetch docs when you name a library.',
@@ -1009,7 +1022,7 @@ const P=[
  codex:[['Add the MCP server','codex mcp add context7 -- npx -y @upstash/context7-mcp']],
  cursor:[['Run the setup, it signs you in','npx ctx7 setup --cursor']]}},
 
-{id:'playwright-mcp',name:'Playwright MCP',maker:'Microsoft',lic:'Apache-2.0',kind:'MCP server',cat:'Browser testing',repo:'https://github.com/microsoft/playwright-mcp',
+{id:'playwright-mcp',hl:true,name:'Playwright MCP',maker:'Microsoft',lic:'Apache-2.0',kind:'MCP server',cat:'Browser testing',repo:'https://github.com/microsoft/playwright-mcp',
  desc:'Browser automation through accessibility snapshots, so the agent can drive and test your app.',
  needs:'Node.js 20 or newer.',
  use:'Ask the agent to open your app and walk through a flow.',
@@ -1019,7 +1032,7 @@ const P=[
  cursor:[['Cursor Settings → MCP → Add new MCP Server, with the command',null],['','npx @playwright/mcp@latest']],
  vscode:[['Add the MCP server',"code --add-mcp '{\"name\":\"playwright\",\"command\":\"npx\",\"args\":[\"@playwright/mcp@latest\"]}'"]]}},
 
-{id:'chrome-devtools-mcp',name:'Chrome DevTools MCP',maker:'Google Chrome DevTools',lic:'BSD-3-Clause',kind:'MCP server',cat:'Browser testing',repo:'https://github.com/ChromeDevTools/chrome-devtools-mcp',
+{id:'chrome-devtools-mcp',hl:true,name:'Chrome DevTools MCP',maker:'Google Chrome DevTools',lic:'BSD-3-Clause',kind:'MCP server',cat:'Browser testing',repo:'https://github.com/ChromeDevTools/chrome-devtools-mcp',
  desc:'Gives the agent Chrome DevTools: performance traces, network, console and screenshots of a live page.',
  needs:'Node.js LTS and current stable Chrome.',
  use:'Ask the agent to check why a page is slow or what the console shows.',
@@ -1029,7 +1042,7 @@ const P=[
  gemini:[['Install the extension','gemini extensions install --auto-update https://github.com/ChromeDevTools/chrome-devtools-mcp']],
  vscode:[['Command palette: Chat: Install Plugin From Source, then enter',null],['','ChromeDevTools/chrome-devtools-mcp']]}},
 
-{id:'github-mcp',name:'GitHub MCP Server',maker:'GitHub',lic:'MIT',kind:'MCP server',cat:'Dev tools',repo:'https://github.com/github/github-mcp-server',
+{id:'github-mcp',hl:true,name:'GitHub MCP Server',maker:'GitHub',lic:'MIT',kind:'MCP server',cat:'Dev tools',repo:'https://github.com/github/github-mcp-server',
  desc:'Connects the agent to GitHub: issues, pull requests, code search and Actions.',
  needs:'A GitHub personal access token, or OAuth where the client supports it.',
  use:'Ask the agent to triage issues or review an open pull request.',
@@ -1037,21 +1050,21 @@ const P=[
  i:{claude:[['Install from the official Anthropic marketplace','/plugin install github@claude-plugins-official'],['Or run it locally in Docker with a token','claude mcp add github -e GITHUB_PERSONAL_ACCESS_TOKEN=$GITHUB_PAT -- docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server']],
  vscode:[['Add to .vscode/mcp.json, it signs in with OAuth','{\n  "servers": {\n    "github": { "type": "http", "url": "https://api.githubcopilot.com/mcp/" }\n  }\n}']]}},
 
-{id:'figma-mcp',name:'Figma MCP',maker:'Figma',kind:'MCP server',cat:'Figma',repo:'https://help.figma.com/hc/en-us/articles/32132100833559',
+{id:'figma-mcp',hl:true,name:'Figma MCP',maker:'Figma',kind:'MCP server',cat:'Figma',repo:'https://help.figma.com/hc/en-us/articles/32132100833559',
  desc:"Figma's own hosted MCP server. It reads your frames, variables and Code Connect mappings.",
  needs:'A Figma account. Starter and View or Collab seats get up to 20 tool calls a month. Code Connect needs Professional or higher.',
  use:'Select a frame in Figma, or paste its link, and ask the agent to build it.',
  std:{n:'figma',u:'https://mcp.figma.com/mcp'},stdOk:true,
  i:{claude:[['Install from the official Anthropic marketplace','/plugin install figma@claude-plugins-official'],['Or add the server directly','claude mcp add --transport http figma https://mcp.figma.com/mcp']]}},
 
-{id:'andrej-karpathy-skills',name:'Karpathy Guidelines',maker:'Multica / Forrest Chang',kind:'Skill',cat:'Workflow',stars:241.3,repo:'https://github.com/multica-ai/andrej-karpathy-skills',
+{id:'andrej-karpathy-skills',hl:true,name:'Karpathy Guidelines',maker:'Multica / Forrest Chang',kind:'Skill',cat:'Workflow',stars:241.3,repo:'https://github.com/multica-ai/andrej-karpathy-skills',
  desc:'Four coding principles derived from Andrej Karpathy’s LLM pitfalls: think before coding, simplicity first, surgical changes and goal-driven execution.',
  use:'Applies automatically once installed as a Claude Code plugin, CLAUDE.md, or Cursor project rule.',
  i:{claude:[['Add the marketplace','/plugin marketplace add forrestchang/andrej-karpathy-skills'],['Install the plugin','/plugin install andrej-karpathy-skills@karpathy-skills'],['Or download CLAUDE.md into a project','curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md']],
  cursor:[['Copy .cursor/rules/karpathy-guidelines.mdc from the repo into your project',null],['Or download the rule directly','curl -o .cursor/rules/karpathy-guidelines.mdc --create-dirs https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/.cursor/rules/karpathy-guidelines.mdc']],
  any:[['Download the guidelines file into your project','curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md']]}},
 
-{id:'gstack',name:'gstack',maker:'Garry Tan',lic:'MIT',kind:'Skill',cat:'Workflow',stars:144.1,repo:'https://github.com/garrytan/gstack',
+{id:'gstack',hl:true,name:'gstack',maker:'Garry Tan',lic:'MIT',kind:'Skill',cat:'Workflow',stars:144.1,repo:'https://github.com/garrytan/gstack',
  desc:'Startup-team slash-command roles for coding agents: /office-hours pushes back on ideas, /review catches production bugs, /qa tests in a browser, plus a destructive-command guard and /gstack-ship.',
  needs:'Git and Bun 1.4.2+ (plus Node.js on Windows).',
  use:'Run /review on a local diff, /office-hours before starting a feature, or /gstack-ship to open an evidence-backed PR. In Codex use $review and $gstack-ship.',
@@ -1059,7 +1072,7 @@ const P=[
  codex:[['Or ask Codex directly: Install gstack from https://github.com/garrytan/gstack',null],['Manual shell install for Codex','git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/gstack && cd ~/gstack && ./setup --host codex']],
  any:[['Paste this prompt into your coding agent','Install gstack from https://github.com/garrytan/gstack']]}},
 
-{id:'addy-agent-skills',name:'Addy Osmani Agent Skills',maker:'Addy Osmani',lic:'MIT',kind:'Skill',cat:'Workflow',stars:124.8,repo:'https://github.com/addyosmani/agent-skills',
+{id:'addy-agent-skills',hl:true,name:'Addy Osmani Agent Skills',maker:'Addy Osmani',lic:'MIT',kind:'Skill',cat:'Workflow',stars:124.8,repo:'https://github.com/addyosmani/agent-skills',
  desc:'26 engineering skills and 10 lifecycle commands (/spec, /plan, /build, /test, /review, /webperf, /a11y, /ship) encoding senior engineering quality gates.',
  use:'Run /spec, /plan, /build, /test, /webperf or /a11y. Skills also activate automatically based on the task.',
  sk:'addyosmani/agent-skills',
@@ -1223,7 +1236,7 @@ const P=[
  use:'Run /new-project and answer its questions, then /plan 1, /execute 1 and /verify 1 for each phase.',
  i:{agy:[['From your project folder, clone the template','git clone https://github.com/toonight/get-shit-done-for-antigravity.git gsd-template'],['Copy its files into the project, then remove the clone','cp -r gsd-template/.agent gsd-template/.agents gsd-template/.gemini gsd-template/.gsd gsd-template/adapters gsd-template/docs gsd-template/scripts ./\ncp gsd-template/PROJECT_RULES.md gsd-template/GSD-STYLE.md gsd-template/model_capabilities.yaml ./\nrm -rf gsd-template']]}},
 
-{id:'spannercg',name:'SpannerCG',maker:'Google Cloud',lic:'MIT',kind:'Skill + MCP',cat:'Docs and context',stars:2.6,repo:'https://github.com/cloudspannerecosystem/spannercg',
+{id:'spannercg',hl:true,name:'SpannerCG',maker:'Google Cloud',lic:'MIT',kind:'Skill + MCP',cat:'Docs and context',stars:2.6,repo:'https://github.com/cloudspannerecosystem/spannercg',
  desc:'Shared code graph on Google Cloud Spanner (or local Spanner Omni) giving coding agents verbatim source, call paths and blast radius in one MCP call.',
  needs:'Node.js 22.16 or newer, plus a shared Cloud Spanner instance (with gcloud ADC) or a local Spanner Omni Docker container.',
  use:'After installing, ask your agent to "Set up SpannerCG" (or invoke /spannercg-setup in Antigravity or /spannercg:spannercg-setup in Claude Code). SpannerCG hot-reloads ~/.config/spannercg/config.json with no restart.',
@@ -1285,7 +1298,7 @@ const ICON={
 const SHELL_RE=/^\/|^\.\\|^(npm|npx|pnpm|pnpx|git|claude|codex|agy|gemini|code|copilot|python|mkdir|cp|rm|curl|echo|uipro|gh|hf|omniroute|graphify|uv|uvx|bunx|pip|specify|serena|spannercg|task-master|ccr|scrapling|docker|node|clean-review|design-scout|playwright-cli|fastsh|cargo|Get-FileHash)( |$)/;
 const PREVIEW_IDS=['supabase-mcp','unslop','playwright-mcp'];
 
-let client=store.get('ts-client','claude'),cat='All',sortBy=store.get('ts-sort','stars'),sel=null,q='',previewId=PREVIEW_IDS[0],visibleList=[],heroRun=0;
+let client=store.get('ts-client','claude'),cat='All',sortBy=store.get('ts-sort','stars'),hlOnly=false,sel=null,q='',previewId=PREVIEW_IDS[0],visibleList=[],heroRun=0;
 if(!CL.some(c=>c[0]===client))client='claude';
 
 function applyTheme(t){
@@ -1383,16 +1396,18 @@ function renderHeroPreview(animate){
 
 function list(){
  const cats=['All',...new Set(P.map(p=>p.cat))];
- $('#cats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}<small>${c==='All'?P.filter(match).length:P.filter(p=>p.cat===c&&match(p)).length}</small></button>`).join('');
- let r=P.filter(p=>(cat==='All'||p.cat===cat)&&match(p));
+ const base=p=>match(p)&&(!hlOnly||p.hl);
+ $('#cats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}<small>${c==='All'?P.filter(base).length:P.filter(p=>p.cat===c&&base(p)).length}</small></button>`).join('');
+ let r=P.filter(p=>(cat==='All'||p.cat===cat)&&base(p));
  const cmp=sortBy==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(b.stars??-1)-(a.stars??-1);
  r=r.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||cmp(a,b));
  visibleList=r;
  $('#hcount').textContent=`${P.length} tools`;
  $('#count').textContent=`${r.length} ${r.length===1?'tool':'tools'}`;
  $('#sort').textContent=sortBy==='name'?'Sorted by name':'Sorted by GitHub stars';
- $('#rows').innerHTML=r.length?r.map(p=>`<button type="button" class="row" role="option" aria-selected="${sel===p.id}" data-id="${p.id}">
-  <span class="t">${esc(p.name)}<em>${esc(p.maker)}</em>${p.pin?'<span class="pin-tag">Pinned</span>':''}</span><span class="s">${p.stars?`${ICON.star}${fmt(p.stars)}`:''}</span>
+ $('#hl-only').setAttribute('aria-pressed',String(hlOnly));
+ $('#rows').innerHTML=r.length?r.map(p=>`<button type="button" class="row${p.hl?' hl':''}" role="option" aria-selected="${sel===p.id}" data-id="${p.id}">
+  <span class="t">${esc(p.name)}<em>${esc(p.maker)}</em>${p.pin?'<span class="pin-tag">Pinned</span>':''}${p.hl?'<span class="hl-tag">Essential</span>':''}</span><span class="s">${p.stars?`${ICON.star}${fmt(p.stars)}`:''}</span>
   <p>${esc(p.desc)}</p><span class="k">${esc(p.kind)} \u00b7 ${esc(p.cat)}${supports(p,client)?'':' \u00b7 no '+esc(CL.find(c=>c[0]===client)[1])+' install documented'}</span></button>`).join('')
   :`<div class="empty">Nothing matches \u201c${esc(q)}\u201d. Try a maker like Google or a task like animation.</div>`;
  if(!sel||!r.some(p=>p.id===sel)){if(r[0]&&matchMedia('(min-width:961px)').matches){sel=r[0].id;mark();detail(false)}}
@@ -1407,7 +1422,7 @@ function detail(open){
  const sm=srcMeta(pl.src);
  d.innerHTML=`<button type="button" class="close" id="close">${ICON.x}Back to list</button>
  <h2>${esc(p.name)}</h2>
- <div class="facts">${p.pin?'<span class="pin-tag">Pinned</span>':''}<span>${esc(p.maker)}</span><span>${esc(p.kind)}</span>${p.lic?`<span>${esc(p.lic)}</span>`:''}${p.stars?`<span class="fstat">${ICON.star}${fmt(p.stars)} on GitHub</span>`:''}<a href="${esc(p.repo)}" target="_blank" rel="noopener">${p.repo.includes('github.com')?'Repository':'Docs'}${ICON.ext}</a>${p.site?`<a href="${esc(p.site)}" target="_blank" rel="noopener">Website${ICON.ext}</a>`:''}</div>
+ <div class="facts">${p.pin?'<span class="pin-tag">Pinned</span>':''}${p.hl?'<span class="hl-tag">Essential</span>':''}<span>${esc(p.maker)}</span><span>${esc(p.kind)}</span>${p.lic?`<span>${esc(p.lic)}</span>`:''}${p.stars?`<span class="fstat">${ICON.star}${fmt(p.stars)} on GitHub</span>`:''}<a href="${esc(p.repo)}" target="_blank" rel="noopener">${p.repo.includes('github.com')?'Repository':'Docs'}${ICON.ext}</a>${p.site?`<a href="${esc(p.site)}" target="_blank" rel="noopener">Website${ICON.ext}</a>`:''}</div>
  <p class="lead">${esc(p.desc)}</p>
  ${p.needs?`<div class="needs"><span><b>You need</b> ${esc(p.needs)}</span></div>`:''}
  <div class="term">
@@ -1516,6 +1531,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.client){setClient(t.dataset.client,false);return}
  if(t.dataset.cat!=null){cat=t.dataset.cat;list();return}
  if(t.dataset.id){sel=t.dataset.id;mark();detail(true);history.replaceState(null,'','#'+sel);return}
+ if(t.id==='hl-only'){hlOnly=!hlOnly;list();return}
  if(t.id==='sort'){sortBy=sortBy==='stars'?'name':'stars';store.set('ts-sort',sortBy);list();return}
  if(t.id==='close'){shut();return}
  if(t.classList.contains('cp')){
