@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolshelf</title>
+<meta name="description" content="Ein durchsuchbares Verzeichnis mit 91 Plugins, Skills und MCP-Servern für KI-Coding-Agenten, mit geprüften Installationsbefehlen für Claude Code, Codex, Antigravity, Cursor, Gemini CLI und VS Code.">
+<meta name="claude:search" content="A searchable directory of plugins, skills and MCP servers for AI coding agents. Pick the agent you use, such as Claude Code, Codex, Antigravity, Cursor, Gemini CLI or VS Code, and every entry shows the exact install commands with copy buttons. Includes per-client setup guides. Like a package index or app store for agent add-ons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://danny19862025.github.io/toolshelf/de/">
+<!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/toolshelf/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/toolshelf/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/toolshelf/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/toolshelf/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/toolshelf/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/toolshelf/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/toolshelf/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/toolshelf/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/toolshelf/">
+  <!-- /hreflang -->
+<style>
+:root{color-scheme:dark;
+--bg:light-dark(#f6f7f8,#131417);
+--panel:light-dark(#e9ecef,#1a1c21);
+--raised:light-dark(#ffffff,#1f2228);
+--ink:light-dark(#121315,#f1f3f5);
+--ink2:light-dark(#43484f,#b0b4bb);
+--mute:light-dark(#5c626b,#8b9098);
+--line:light-dark(rgba(18,19,21,.1),rgba(255,255,255,.09));
+--line2:light-dark(rgba(18,19,21,.22),rgba(255,255,255,.16));
+--red:light-dark(#c9140c,#ff5a4f);
+--slate:light-dark(#1f2328,#e6e9ed);
+--dotgrid:light-dark(rgba(18,19,21,.09),rgba(255,255,255,.07));
+--ok:#4cc38a;--warn:#e9b949;
+--hl:light-dark(#9a6700,#f0c44d);
+--hl-bg:light-dark(rgba(234,179,8,.12),rgba(240,196,77,.09));
+--hl-bg-hover:light-dark(rgba(234,179,8,.2),rgba(240,196,77,.15));
+--hl-line:light-dark(rgba(180,120,0,.35),rgba(240,196,77,.3));
+--term:#0e0f12;
+--tink:#e9ecee;--tmute:#8b969c;--tline:rgba(233,236,238,.1);
+--ease:cubic-bezier(.2,.85,.25,1);
+--display:Anton,"Arial Narrow",Impact,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,monospace;
+--sans:var(--mono)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+a{color:var(--slate);text-underline-offset:3px;text-decoration-color:var(--line2)}
+::selection{background:color-mix(in srgb,var(--red) 30%,transparent)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;font:11.5px/1 var(--mono);color:var(--ink2);background:var(--raised);border:1px solid var(--line2);border-radius:5px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:60px}
+header .brand{font:400 24px/1 var(--display);color:var(--ink);text-decoration:none;letter-spacing:.005em}
+header .hmeta{font:12px/1 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+header nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+header nav a,header nav button{color:var(--ink2);text-decoration:none;border:0;background:none;height:36px;padding:0 12px;border-radius:8px;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+header nav a:hover,header nav button:hover{background:var(--raised);color:var(--ink)}
+header nav a[aria-current=page]{background:var(--panel);color:var(--ink)}
+header nav button.theme-btn{width:36px;padding:0;justify-content:center}
+
+/* ---------- hero: poster type over a dot grid ---------- */
+.hero-band{position:relative;background-image:radial-gradient(var(--dotgrid) 1px,transparent 1.2px);background-size:22px 22px;background-position:-11px -11px;border-bottom:1px solid var(--line)}
+.hero-band::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:72px 96px;min-height:calc(100svh - 60px)}
+.kicker{color:var(--ink2);font-size:13px;margin:0 0 22px}
+.kicker b{color:var(--ink);font-weight:500}
+h1{font:400 clamp(48px,6.6vw,96px)/1.03 var(--display);text-transform:uppercase;letter-spacing:.004em;margin:0 0 28px;max-width:12ch;text-wrap:balance}
+.ch{opacity:0}
+.ch.on{opacity:1}
+.ch.cur{box-shadow:3px 0 0 var(--red)}
+.mark{position:relative;white-space:nowrap}
+.mark svg{position:absolute;left:-3%;width:106%;overflow:visible;pointer-events:none}
+.mark.strike svg{top:36%;height:30%}
+.mark.under svg{top:1.19em;height:.09em}
+.mark svg{clip-path:inset(-50% 100% -50% -2%);transition:clip-path .5s var(--ease)}
+.mark.drawn svg{clip-path:inset(-50% -2% -50% -2%)}
+.mark path{fill:none;stroke:var(--red);stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.mark.strike .ch{transition:color .35s var(--ease)}
+.mark.strike.drawn .ch{color:var(--mute)}
+.lede{font-size:15.5px;line-height:1.7;color:var(--ink2);margin:0 0 32px;max-width:48ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:14px;font-weight:500;transition:opacity .2s var(--ease),transform .12s var(--ease)}
+.btn-primary:hover{opacity:.88}
+.btn-primary:active{transform:scale(.98)}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:14px;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease)}
+.ghost:hover{background:var(--raised)}
+.ghost:active{transform:scale(.98)}
+.fine{display:flex;flex-wrap:wrap;gap:16px;align-items:center;color:var(--mute);font-size:12.5px;margin:22px 0 0}
+.fine span.leg{display:inline-flex;align-items:center;gap:8px}
+
+/* ---------- terminal ---------- */
+.term{background:var(--term);color:var(--tink);border-radius:18px;border:1px solid var(--line2);overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--tline);font:12px/16px var(--mono);color:var(--tmute)}
+.tbar i{width:8px;height:8px;border-radius:50%;background:rgba(233,236,238,.18)}
+.tbar .tname{margin-left:8px;color:var(--tink)}
+.tbar .ttool{margin-left:auto;display:flex;gap:4px}
+.tbar .ttool button{border:0;background:none;color:var(--tmute);font:12px/1 var(--mono);padding:5px 8px;border-radius:6px;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.tbar .ttool button:hover{color:var(--tink)}
+.tbar .ttool button[aria-pressed=true]{background:rgba(233,236,238,.12);color:var(--tink)}
+.ttabs{display:flex;gap:2px;padding:8px;border-bottom:1px solid var(--tline);overflow-x:auto;scrollbar-width:none}
+.ttabs::-webkit-scrollbar{display:none}
+.ttabs button{flex:none;border:0;background:none;color:var(--tmute);height:30px;padding:0 9px;border-radius:7px;white-space:nowrap;cursor:pointer;font-size:12px;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.ttabs button:hover{color:var(--tink)}
+.ttabs button[aria-pressed=true]{background:rgba(233,236,238,.12);color:var(--tink)}
+.tbody{padding:20px;font:13px/22px var(--mono);min-height:240px}
+.tbody .ln{white-space:pre-wrap;overflow-wrap:anywhere;min-height:22px}
+.tbody .p{color:#ff6b61;user-select:none}
+.tbody .m{color:var(--tmute)}
+.tbody .out{opacity:0;transform:translateY(4px);transition:opacity .28s var(--ease),transform .28s var(--ease)}
+.tbody .out.on{opacity:1;transform:none}
+.caret{display:inline-block;width:8px;height:16px;background:var(--tink);vertical-align:-3px;margin-left:2px}
+.hero-cmd{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px solid var(--tline)}
+.hero-cmd pre{flex:1;margin:0;font:13px/20px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--tink)}
+
+.steps{padding:8px 0}
+.step{padding:12px 16px}
+.step .c{font:12px/20px var(--mono);color:var(--tmute)}
+.step .l{display:flex;gap:12px;align-items:flex-start;margin-top:4px}
+.step pre{flex:1;margin:0;font:13px/20px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.step pre .p{color:#ff6b61;user-select:none}
+.step .txt{flex:1;font-size:13.5px;line-height:20px;color:var(--tink)}
+.cp{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--tline);background:none;color:var(--tmute);height:30px;padding:0 11px;border-radius:999px;cursor:pointer;font:12px/1 var(--mono);transition:color .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease)}
+.cp:hover{color:var(--tink);border-color:rgba(233,236,238,.28)}
+.cp:active{transform:scale(.97)}
+.src{padding:12px 16px;border-top:1px solid var(--tline);font-size:12.5px;color:var(--tmute);display:flex;gap:8px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--ok)}
+.dot.d{background:var(--warn)}
+.dot.x{background:var(--tmute)}
+
+/* ---------- the stack: four rows, card + poster word ---------- */
+@property --sweep{syntax:"<percentage>";inherits:true;initial-value:100%}
+.stack{padding:104px 0 40px}
+.stack-head{max-width:46ch;margin-bottom:24px}
+.stack-head h2{font:400 clamp(34px,4.2vw,56px)/1 var(--display);text-transform:uppercase;margin:0 0 14px;letter-spacing:.005em}
+.stack-head p{color:var(--ink2);margin:0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;padding:64px 0}
+.srow.flip .cardw{order:2;justify-self:end}
+.cardw{position:relative;perspective:1100px;justify-self:start;width:min(320px,100%)}
+.scard{position:relative;height:420px;border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;color:var(--tink);
+ background:radial-gradient(closest-corner,rgba(0,0,0,.12) 10%,rgba(0,0,0,.6) 92%),var(--term);
+ transform-origin:50% 100%}
+.ring{position:absolute;inset:-1px;border-radius:21px;padding:1.5px;pointer-events:none;
+ background:conic-gradient(from -90deg,var(--red),color-mix(in srgb,var(--red) 30%,#ffffff) 30%,rgba(255,255,255,.22) 55%,rgba(255,255,255,.22) 85%,var(--red));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ring-wrap{position:absolute;inset:-12px;pointer-events:none;-webkit-mask-image:conic-gradient(from -90deg at 50% 50%,#000 var(--sweep),transparent 0);mask-image:conic-gradient(from -90deg at 50% 50%,#000 var(--sweep),transparent 0)}
+.ring-wrap .ring{inset:11px}
+.scard .type{position:relative;font:400 21px/1.35 var(--mono);color:var(--tink);letter-spacing:-.01em;margin:0}
+.scard .type.code{font-size:13px;line-height:21px;color:var(--tink)}
+.scard .type .k{color:#ff6b61}
+.scard .type .tch{opacity:0;transition:opacity .12s linear}
+.scard .type .tch.on{opacity:1}
+.scard .vis{display:grid;gap:7px;font:12px/1.4 var(--mono);color:var(--tmute)}
+.scard .pickl{display:flex;flex-wrap:wrap;gap:5px}
+.scard .pickl span{padding:5px 8px;border-radius:7px;border:1px solid var(--tline)}
+.scard .pickl span.on{color:var(--tink);background:rgba(233,236,238,.12);border-color:transparent}
+.scard .q{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--tline);color:var(--tink)}
+.scard .hit{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:9px;background:rgba(233,236,238,.06);box-shadow:inset 2px 0 0 var(--red)}
+.scard .hit b{color:var(--tink);font-weight:500}
+.scard .cpy{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--tline);color:var(--tink)}
+.scard .legend{display:grid;gap:10px}
+.scard .legend span{display:flex;align-items:center;gap:10px}
+.slab{font-size:12px;color:var(--mute);margin-top:14px;padding-left:4px}
+.info .word{font:400 clamp(72px,10vw,144px)/.86 var(--display);text-transform:uppercase;color:var(--ink);margin:0 0 18px;letter-spacing:.005em}
+.info .word span{color:var(--red)}
+.info p{font-size:15.5px;line-height:1.75;color:var(--ink2);max-width:44ch;margin:0}
+.info .kv{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);max-width:52ch}
+
+/* the entrance: the card rises out of a tilt, its ring draws round,
+   the copy slides in from the open side, then the card types */
+.js .srow.rv .scard{opacity:0;transform:translateY(80px) rotateX(16deg) scale(.92);filter:blur(8px)}
+.js .srow.rv .ring-wrap{--sweep:0%}
+.js .srow.rv .info>*{opacity:0;transform:translateX(-32px)}
+.js .srow.flip.rv .info>*{transform:translateX(32px)}
+.js .srow .scard{transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter .9s var(--ease)}
+.js .srow .ring-wrap{transition:--sweep 1.4s cubic-bezier(.6,0,.2,1) .25s}
+.js .srow .info>*{transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.js .srow .info>:nth-child(2){transition-delay:.1s}
+.js .srow .info>:nth-child(3){transition-delay:.2s}
+.js .srow.rv.in .scard{opacity:1;transform:none;filter:none}
+.js .srow.rv.in .ring-wrap{--sweep:100%}
+.js .srow.rv.in .info>*{opacity:1;transform:none}
+
+/* ---------- facts strip ---------- */
+.strip{border-top:1px solid var(--line);padding:48px 0}
+.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.does h3{font:500 14px/22px var(--mono);margin:0 0 8px;display:flex;gap:8px;align-items:center;color:var(--ink)}
+.does h3 svg{color:var(--red)}
+.does p{margin:0;color:var(--ink2);font-size:13.5px;line-height:21px}
+
+section.sec{padding:72px 0 88px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font:400 clamp(40px,5vw,64px)/1 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:0 0 12px}
+.sh p{color:var(--ink2);font-size:14.5px;margin:0;max-width:62ch}
+
+/* ---------- directory ---------- */
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px;color:var(--mute);transition:border-color .2s var(--ease)}
+.search:focus-within{border-color:var(--red)}
+.search input{flex:1;border:0;background:none;outline:none;font-size:14px;color:var(--ink);height:100%}
+.search input::placeholder{color:var(--mute)}
+.clients{display:flex;gap:4px;background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.clients::-webkit-scrollbar{display:none}
+.clients button{flex:none;border:0;background:none;padding:0 12px;height:34px;border-radius:999px;white-space:nowrap;font-size:13px;color:var(--ink2);cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.clients button:hover{color:var(--ink)}
+.clients button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.catbar{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.cats{flex:1;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.cats.all{flex-wrap:wrap}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;height:32px;padding:0 12px;font-size:12.5px;color:var(--ink2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.cats button:hover{background:var(--raised);color:var(--ink)}
+.cats button small{font:11.5px/1 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.cats button[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--line2)}
+.cats button[aria-pressed=true] small{color:var(--ink2)}
+.cat-toggle{flex:none;border:0;background:none;color:var(--ink2);font-size:12.5px;height:32px;padding:0 8px;border-radius:8px;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.cat-toggle:hover{background:var(--raised);color:var(--ink)}
+
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;padding-top:16px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:12.5px;padding:4px 16px 12px}
+.meta .mright{display:flex;align-items:center;gap:16px}
+.meta .keys{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+.meta button{border:0;background:none;color:var(--ink2);cursor:pointer;padding:4px 0;font-size:12.5px;transition:color .2s var(--ease)}
+.meta button:hover{color:var(--ink)}
+.meta button.hl-filter{padding:3px 10px;border-radius:999px;border:1px solid var(--hl-line);color:var(--hl);background:var(--hl-bg)}
+.meta button.hl-filter:hover{background:var(--hl-bg-hover)}
+.meta button.hl-filter[aria-pressed=true]{background:var(--hl);color:#131417;border-color:var(--hl);font-weight:500}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;border:1px solid transparent;background:none;padding:14px 16px;border-radius:12px;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease)}
+.row:hover{background:var(--raised)}
+.row.hl{background:var(--hl-bg);border-color:var(--hl-line);box-shadow:inset 3px 0 0 var(--hl)}
+.row.hl:hover{background:var(--hl-bg-hover)}
+.row[aria-selected=true]{background:var(--panel);box-shadow:inset 2px 0 0 var(--red)}
+.row.hl[aria-selected=true]{background:var(--hl-bg-hover);border-color:var(--hl);box-shadow:inset 3px 0 0 var(--red)}
+.row .t{font-weight:500;font-size:14.5px;line-height:22px;color:var(--ink)}
+.row .t em{font-style:normal;font-weight:400;color:var(--mute);font-size:12.5px;margin-left:8px}
+.pin-tag{display:inline-flex;align-items:center;gap:4px;font:12px/1 var(--mono);color:var(--red);margin-left:8px;vertical-align:1px}
+.hl-tag{display:inline-flex;align-items:center;gap:4px;font:11.5px/1 var(--mono);color:var(--hl);background:var(--hl-bg);border:1px solid var(--hl-line);padding:2px 7px;border-radius:999px;margin-left:8px;vertical-align:1px}
+.facts .pin-tag,.facts .hl-tag{margin-left:0}
+.row .s{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;font:12px/22px var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums}
+.row .s svg{color:var(--mute)}
+.row p{grid-column:1/3;margin:0;color:var(--ink2);font-size:13px;line-height:20px}
+.row .k{grid-column:1/3;color:var(--mute);font-size:12px;line-height:16px;margin-top:4px}
+.row + .row{margin-top:4px}
+.empty{padding:48px 16px;color:var(--ink2)}
+
+.detail{position:sticky;top:84px;align-self:start;padding-top:8px;max-height:calc(100vh - 100px);overflow-y:auto}
+.detail h2{font:400 44px/1 var(--display);text-transform:uppercase;margin:0 0 14px;letter-spacing:.005em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--ink2);font-size:12.5px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.facts .fstat{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:12px}
+.facts a{display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.facts a:hover{text-decoration:underline}
+.lead{font-size:14.5px;line-height:1.7;margin:0 0 20px;max-width:60ch;color:var(--ink)}
+.needs{display:flex;gap:8px;align-items:flex-start;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:13px;line-height:20px;color:var(--ink2);margin-bottom:20px}
+.needs b{color:var(--ink);font-weight:500}
+.close{display:none}
+.use{margin-top:24px}
+.use h3{font:500 14px/20px var(--mono);margin:0 0 8px;color:var(--ink)}
+.use p{margin:0;color:var(--ink2);font-size:13.5px;line-height:22px;max-width:62ch}
+.use code,.guide code,footer code{font:12px/1 var(--mono);background:var(--raised);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+
+/* ---------- guides ---------- */
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px}
+.guide{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--panel)}
+.guide h3{font:400 30px/1 var(--display);text-transform:uppercase;margin:0 0 18px;letter-spacing:.005em}
+.guide dl{margin:0;display:grid;gap:16px}
+.guide dt{font-weight:500;font-size:13.5px;margin-bottom:4px;color:var(--ink)}
+.guide dd{margin:0;color:var(--ink2);font-size:13px;line-height:20px}
+.gcode{position:relative;margin-top:8px;background:var(--term);color:var(--tink);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start}
+.gcode pre{flex:1;margin:0;font:12px/20px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;line-height:20px}
+footer .wrap{padding-top:32px;padding-bottom:48px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+footer p{margin:0;max-width:76ch}
+footer .flinks{display:flex;gap:16px;flex:none}
+footer .flinks a{color:var(--ink2);text-decoration:none}
+footer .flinks a:hover{color:var(--ink)}
+
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .srow.rv{opacity:1;transform:none}
+[hidden]{display:none!important}
+
+@media(max-width:960px){
+ .wrap{padding:0 18px}
+ header .hmeta{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);padding-block:48px 64px;min-height:0;gap:36px}
+ .tbody{min-height:180px}
+ .does{grid-template-columns:minmax(0,1fr);gap:24px}
+ section.sec{padding:56px 0 64px}
+ .srow{grid-template-columns:minmax(0,1fr);gap:32px;padding:40px 0}
+ .srow.flip .cardw{order:0;justify-self:start}
+ .bench{grid-template-columns:minmax(0,1fr)}
+ .meta .keys{display:none}
+ .detail{position:fixed;inset:0;height:100%;z-index:10;background:var(--bg);max-height:none;padding:16px;transform:translateY(12px);opacity:0;pointer-events:none;transition:transform .28s var(--ease),opacity .28s var(--ease)}
+ .detail.open{transform:none;opacity:1;pointer-events:auto}
+ .close{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--raised);border-radius:999px;height:40px;padding:0 14px;margin-bottom:16px;font-size:13px;cursor:pointer}
+ .detail h2{font-size:36px}
+ body.lock{overflow:hidden}
+}
+@media(max-width:520px){
+ header nav a span{display:none}
+ .tbar .ttool{display:none}
+ .scard{height:380px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{transition:none!important;animation:none!important}
+ .js .rv,.js .srow.rv .scard,.js .srow.rv .info>*{opacity:1;transform:none;filter:none}
+ .js .srow.rv .ring-wrap{--sweep:100%}
+ .scard .type .tch{opacity:1}
+}
+</style>
+<link rel="stylesheet" href="../lang.css">
+</head>
+<body id="top">
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top">Toolshelf</a>
+  <span class="hmeta" id="hcount">91 Tools</span>
+  <nav aria-label="Hauptnavigation">
+   <a href="#directory" id="nav-dir"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Verzeichnis</span></a>
+   <a href="#guides" id="nav-guides"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg><span>Anleitungen</span></a>
+   <a href="https://github.com/danny19862025/toolshelf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Repository</span></a>
+   <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">Deutsch</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
+   <button type="button" class="theme-btn" id="theme-btn" aria-label="Farbtheme wechseln" title="Farbtheme wechseln"></button>
+  </nav>
+ </div>
+</header>
+
+<main>
+ <div class="hero-band">
+ <div class="wrap hero">
+  <div>
+   <p class="kicker"><b>Toolshelf</b> · 91 Plugins, Skills und MCP-Server für 7 Coding-Agenten</p>
+   <h1 id="h1" aria-label="Nie mehr READMEs durchwühlen für den exakten Installationsbefehl">Nie mehr <span class="mark strike" id="m1">READMEs<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 6 C 20 3, 40 8, 60 5 S 90 4, 99 6"/></svg></span> durchwühlen für den <span class="mark under" id="m2">exakten<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 25 9, 55 2, 98 5"/></svg></span> Installationsbefehl</h1>
+   <p class="lede rv">Wähl Claude Code, Codex, Antigravity, Cursor, Gemini CLI oder VS Code. Jedes Tool zeigt den fertigen Befehl für deinen Agenten, geprüft an der Doku des Herstellers.</p>
+   <div class="acts rv" style="--d:.08s">
+    <a class="btn-primary" href="#directory">Verzeichnis ansehen</a>
+    <a class="ghost" href="#guides">Anleitungen</a>
+   </div>
+   <div class="fine rv" style="--d:.12s">
+    <span class="leg"><span class="dot"></span>Aus der Herstellerdoku</span>
+    <span class="leg"><span class="dot d"></span>Angepasste Konfiguration</span>
+    <span class="leg"><span class="hl-tag" style="margin-left:0">Wichtig</span>Viel genutzte Repos</span>
+    <span class="leg"><kbd>/</kbd> drücken zum Suchen</span>
+   </div>
+  </div>
+  <div class="term rv" style="--d:.1s" aria-label="Interaktive Vorschau des Befehls">
+   <div class="tbar" translate="no">
+    <i></i><i></i><i></i>
+    <span class="tname" id="hero-tname">toolshelf · supabase-mcp</span>
+    <div class="ttool" id="hero-tools" role="group" aria-label="Preview tool"></div>
+   </div>
+   <div class="ttabs" id="hero-tabs" role="group" aria-label="Agent der Vorschau"></div>
+   <div class="tbody" id="hero-body"></div>
+   <div class="src" id="hero-src"></div>
+  </div>
+ </div>
+
+ </div>
+
+ <section class="stack" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+   <div class="stack-head rv">
+    <h2 id="how-title">Vier Schritte, kein README</h2>
+    <p>So kommt ein Tool von dieser Seite in deinen Agenten.</p>
+   </div>
+
+   <div class="srow rv" data-stage="pick">
+    <div class="cardw"><div class="scard"><p class="type" data-type></p><div class="vis" data-vis></div><div class="ring-wrap" aria-hidden="true"><i class="ring"></i></div></div><div class="slab">Dein Agent</div></div>
+    <div class="info">
+     <h3 class="word">Wählen<span>.</span></h3>
+     <p>Wähl deinen Agenten einmal. Jeder Befehl auf der Seite wird für ihn umgeschrieben, von MCP-Konfigurationen bis zu Marketplace-Befehlen und Skill-Pfaden.</p>
+     <div class="kv">Claude Code · Codex · Antigravity · Cursor · Gemini CLI · VS Code / Copilot · Jeder Agent</div>
+    </div>
+   </div>
+
+   <div class="srow flip rv" data-stage="find">
+    <div class="cardw"><div class="scard"><p class="type" data-type></p><div class="vis" data-vis></div><div class="ring-wrap" aria-hidden="true"><i class="ring"></i></div></div><div class="slab">Suchen</div></div>
+    <div class="info">
+     <h3 class="word">Finden<span>.</span></h3>
+     <p>Such Plugins, Skills und MCP-Server nach Name, Hersteller oder Aufgabe oder filtere nach Kategorie. <kbd>/</kbd> geht überall auf der Seite.</p>
+     <div class="kv" data-count></div>
+    </div>
+   </div>
+
+   <div class="srow rv" data-stage="copy">
+    <div class="cardw"><div class="scard"><p class="type code" data-type></p><div class="vis" data-vis></div><div class="ring-wrap" aria-hidden="true"><i class="ring"></i></div></div><div class="slab">Installationsbefehl</div></div>
+    <div class="info">
+     <h3 class="word">Kopieren<span>.</span></h3>
+     <p>Jedes Tool nennt die genauen Schritte für deinen Agenten, mit Kopiertaste je Befehl und Hinweis auf Voraussetzungen.</p>
+     <div class="kv">Die Befehle stammen aus dem README oder der offiziellen Anleitung jedes Projekts.</div>
+    </div>
+   </div>
+
+   <div class="srow flip rv" data-stage="check">
+    <div class="cardw"><div class="scard"><p class="type" data-type></p><div class="vis" data-vis></div><div class="ring-wrap" aria-hidden="true"><i class="ring"></i></div></div><div class="slab">Quellcode</div></div>
+    <div class="info">
+     <h3 class="word">Prüfen<span>.</span></h3>
+     <p>Grün: Der Befehl steht in der Herstellerdoku. Gelb: Toolshelf hat eine Standardkonfiguration oder einen Befehl mit <code>npx skills</code> für einen Agenten angepasst, den der Hersteller nicht abdeckt.</p>
+     <div class="kv">Befehle und Sterne geprüft im Dezember 2026.</div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <div class="strip">
+  <div class="wrap">
+   <div class="does">
+    <div class="rv">
+     <h3><svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>An der Herstellerdoku geprüft</h3>
+     <p>Jeder Befehl kommt direkt aus dem README oder der offiziellen Anleitung, geprüft im Dezember 2026.</p>
+    </div>
+    <div class="rv" style="--d:.06s">
+     <h3><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/><path d="m17 14 3 3-3 3"/></svg>Für deinen Agenten umgeschrieben</h3>
+     <p>Einmal wechseln, und alle MCP-Konfigurationen, Befehle und Skill-Pfade passen sich an.</p>
+    </div>
+    <div class="rv" style="--d:.12s">
+     <h3><svg class="i" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Eine HTML-Datei, kein Build</h3>
+     <p>Öffne index.html direkt im Browser oder ergänze einen Eintrag im Array, um das Regal zu erweitern.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <section class="sec" id="directory" aria-labelledby="dir-title">
+  <div class="wrap">
+   <div class="sh rv">
+    <div>
+     <h2 id="dir-title">Verzeichnis</h2>
+     <p>Filtere nach Agent, Kategorie oder Stichwort und kopier geprüfte Befehle</p>
+    </div>
+   </div>
+   <div class="bar">
+    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Suchen" autocomplete="off" aria-label="Tools suchen"><kbd>/</kbd></label>
+    <div class="clients" id="clients" role="group" aria-label="Dein Agent"></div>
+   </div>
+   <div class="catbar">
+    <div class="cats" id="cats" role="group" aria-label="Kategorien"></div>
+    <button type="button" class="cat-toggle" id="cat-toggle" aria-expanded="false">Alle zeigen</button>
+   </div>
+   <div class="bench">
+    <div class="list" aria-label="Tools">
+     <div class="meta">
+      <span id="count"></span>
+      <div class="mright">
+       <button id="hl-only" type="button" class="hl-filter" aria-pressed="false">Nur wichtige</button>
+       <span class="keys"><kbd>↑</kbd><kbd>↓</kbd> bewegen</span>
+       <button id="sort" type="button"></button>
+      </div>
+     </div>
+     <div id="rows" role="listbox" aria-label="Tools"></div>
+    </div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="guides" aria-labelledby="guides-title">
+  <div class="wrap">
+   <div class="sh rv">
+    <div>
+     <h2 id="guides-title">Anleitungen</h2>
+     <p>Wie jeder Agent MCP-Server, Skills und Plugins lädt. Pfade und Befehle aus der Doku der Anbieter, Dezember 2026.</p>
+    </div>
+   </div>
+   <div class="ggrid" id="ggrid"></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p>Befehle im Dezember 2026 am README oder an der Doku der Hersteller geprüft. Sterne von GitHub zu diesem Zeitpunkt. Grüner Punkt: Der Befehl steht in der Herstellerdoku. Gelber Punkt: Toolshelf hat eine Standardkonfiguration oder einen Befehl mit <code>npx skills</code> für einen Agenten angepasst, den der Hersteller nicht abdeckt.</p>
+  <div class="flinks">
+   <a href="#top">Nach oben</a>
+   <a href="#directory">Verzeichnis</a>
+   <a href="#guides">Anleitungen</a>
+   <a href="https://github.com/danny19862025/toolshelf" target="_blank" rel="noopener">GitHub</a>
+  </div>
+ </div>
+</footer>
+
+<script type="application/json" id="js-text">{
+ "Any agent": "Jeder Agent",
+ "Plugins": "Plugins",
+ "Run inside Claude Code. Many plugins are in the official marketplace, which is already added.": "In Claude Code ausführen. Viele Plugins sind im offiziellen Marketplace, der schon eingetragen ist.",
+ "MCP server": "MCP-Server",
+ "Scope is local by default. Use --scope user for every project, or --scope project to share it through .mcp.json.": "Der Geltungsbereich ist lokal. Nimm --scope user für alle Projekte oder --scope project zum Teilen über .mcp.json.",
+ "Skills": "Skills",
+ "A folder with a SKILL.md goes in ~/.claude/skills/ for you, or .claude/skills/ in a project.": "Ein Ordner mit SKILL.md kommt für dich nach ~/.claude/skills/ oder im Projekt nach .claude/skills/.",
+ "Check": "Prüfung",
+ "claude mcp list shows your servers. /mcp inside a session shows their status.": "claude mcp list zeigt deine Server. /mcp in einer Sitzung zeigt ihren Status.",
+ "Saved to ~/.codex/config.toml. A project .codex/config.toml works for trusted projects.": "Gespeichert in ~/.codex/config.toml. Eine .codex/config.toml im Projekt gilt für vertrauenswürdige Projekte.",
+ "Put skill folders in ~/.agents/skills/ for you, or .agents/skills/ in the repo. Inside Codex you can also use the skill installer.": "Leg Skills für dich in ~/.agents/skills/ oder im Repo in .agents/skills/ ab. In Codex geht auch der Skill-Installer.",
+ "Add a marketplace from the shell, then install from /plugins inside Codex.": "Füg einen Marketplace in der Shell hinzu und installier dann über /plugins in Codex.",
+ "Global config is ~/.gemini/config/mcp_config.json. Per workspace: .agents/mcp_config.json. Remote servers use serverUrl.": "Global: ~/.gemini/config/mcp_config.json. Je Arbeitsbereich: .agents/mcp_config.json. Entfernte Server nutzen serverUrl.",
+ "Global: ~/.gemini/config/skills/<skill>/ or ~/.agents/skills/<skill>/. Workspace: .agents/skills/<skill>/.": "Global: ~/.gemini/config/skills/<skill>/ oder ~/.agents/skills/<skill>/. Arbeitsbereich: .agents/skills/<skill>/.",
+ "~/.cursor/mcp.json for all projects, .cursor/mcp.json for one. Or Cursor Settings → MCP → Add new MCP Server.": "~/.cursor/mcp.json für alle Projekte, .cursor/mcp.json für eines. Oder Cursor Settings → MCP → Add new MCP Server.",
+ "Some tools are in the Cursor Marketplace. In Agent chat:": "Einige Tools sind im Cursor Marketplace. Im Agent-Chat:",
+ "~/.gemini/settings.json for you, .gemini/settings.json for a project. Remote servers use httpUrl.": "~/.gemini/settings.json für dich, .gemini/settings.json fürs Projekt. Entfernte Server nutzen httpUrl.",
+ "Extensions": "Erweiterungen",
+ "Bundles of MCP servers and instructions.": "Pakete aus MCP-Servern und Anweisungen.",
+ ".vscode/mcp.json in the workspace. Note the top-level key is \"servers\", not \"mcpServers\".": ".vscode/mcp.json im Arbeitsbereich. Achtung: Der oberste Schlüssel heißt \"servers\", nicht \"mcpServers\".",
+ "From the shell": "Aus der Shell",
+ "Copilot CLI plugins": "Plugins für Copilot CLI",
+ "What it is": "Was es ist",
+ "Vercel Labs' open installer for agent skills. It knows Claude Code, Codex, Cursor, Antigravity and about 75 more. Needs Node.js 22.20 or newer.": "Der offene Skill-Installer von Vercel Labs. Er kennt Claude Code, Codex, Cursor, Antigravity und rund 75 weitere. Braucht Node.js 22.20 oder neuer.",
+ "Install": "Installieren",
+ "-a picks one agent (claude-code, codex, cursor, antigravity, github-copilot…). -g installs for every project.": "-a wählt einen Agenten (claude-code, codex, cursor, antigravity, github-copilot…). -g installiert für alle Projekte.",
+ "Find and manage": "Finden und verwalten",
+ "Built from the server details in the maker’s docs, in this agent’s config format": "Aus den Serverangaben der Herstellerdoku gebaut, im Format dieses Agenten",
+ "The maker doesn’t list this agent. npx skills installs the same skill folder for it": "Der Hersteller nennt diesen Agenten nicht. npx skills installiert denselben Skill-Ordner dafür",
+ "The maker gives no command for this agent. This is their general install": "Der Hersteller nennt keinen Befehl für diesen Agenten. Das ist die allgemeine Installation",
+ "Nothing agent-specific to install": "Für diesen Agenten ist nichts Eigenes nötig",
+ "The maker doesn’t document this agent yet": "Der Hersteller dokumentiert diesen Agenten noch nicht",
+ "From the maker’s docs": "Aus der Herstellerdoku",
+ "Adapted by Toolshelf — check against the README": "Von Toolshelf angepasst — mit dem README abgleichen",
+ "Not covered": "Nicht abgedeckt",
+ "Copy": "Kopieren",
+ "See repository for setup": "Einrichtung siehe Repository",
+ "All": "Alle",
+ "{count} tools": "{count} Tools",
+ "1 tool": "1 Tool",
+ "Sorted by name": "Nach Name sortiert",
+ "Sorted by GitHub stars": "Nach GitHub-Sternen sortiert",
+ "Pinned": "Fester Commit",
+ "Essential": "Wichtig",
+ "no {agent} install documented": "keine Installation für {agent} dokumentiert",
+ "Nothing matches \"{text}\". Try a maker like Google or a task like animation.": "Kein Treffer für \"{text}\". Versuch einen Hersteller wie Google oder eine Aufgabe wie animation.",
+ "Back to list": "Zurück zur Liste",
+ "{count} on GitHub": "{count} auf GitHub",
+ "Repository": "Repository",
+ "Docs": "Doku",
+ "Website": "Website",
+ "You need": "Du brauchst",
+ "Install for": "Installieren für",
+ "Try \"Any agent\", or check the repository.": "Versuch \"Jeder Agent\" oder sieh ins Repository.",
+ "Using it": "So nutzt du es",
+ "One switch, and every command is rewritten for {agent}.": "Einmal wechseln, und jeder Befehl ist für {agent} umgeschrieben.",
+ "Search by name, maker or task.": "Such nach Name, Hersteller oder Aufgabe.",
+ "See the repository for setup": "Einrichtung siehe Repository",
+ "Every command says where it came from.": "Jeder Befehl sagt, woher er kommt.",
+ "Adapted by Toolshelf, check the README": "Von Toolshelf angepasst, sieh ins README",
+ "{count} tools across {categories} categories.": "{count} Tools in {categories} Kategorien.",
+ "Collapse": "Einklappen",
+ "Show all": "Alle zeigen",
+ "Copied": "Kopiert",
+ "Press Ctrl+C": "Strg+C drücken",
+ "AI UI design": "UI-Design mit KI",
+ "Anthropic's skill that steers the agent away from generic layouts toward distinct, polished frontends.": "Der Skill von Anthropic, der den Agenten weg von Einheitslayouts hin zu eigenständigen, ausgefeilten Oberflächen lenkt.",
+ "Design rules": "Designregeln",
+ "Design rules for styles, colors, fonts and layouts across web and mobile, so the agent makes deliberate choices.": "Regeln für Stil, Farben, Schriften und Layout in Web und Mobil, damit der Agent bewusst entscheidet.",
+ "Google's skills that let the agent design screens in Stitch and turn them into code, through the Stitch MCP server.": "Skills von Google, mit denen der Agent über den Stitch-MCP-Server Ansichten entwirft und in Code umsetzt.",
+ "UI components": "UI-Komponenten",
+ "Meta's open React design system with 150+ components, themes and a CLI, built so people and agents use the same tooling.": "Metas offenes React-Designsystem mit über 150 Komponenten, Themes und CLI, gleich für Menschen und Agenten.",
+ "Browser testing": "Browsertests",
+ "A browser CLI for agents: it opens your site, takes screenshots and clicks through it to check the design.": "Eine Browser-CLI für Agenten: öffnet deine Seite, macht Screenshots und klickt sich durch, um das Design zu prüfen.",
+ "Design polish": "Designfeinschliff",
+ "Design commands like audit, critique and polish that fix spacing, fonts and AI slop before it ships.": "Befehle wie audit, critique und polish, die Abstände, Schriften und KI-Spuren vor dem Start beheben.",
+ "Site cloning": "Seiten klonen",
+ "Lets the agent search, scrape and crawl any site, including its content and branding, so you can rebuild it.": "Lässt den Agenten jede Seite samt Inhalt und Marke durchsuchen, auslesen und nachbauen.",
+ "Anti AI slop": "Gegen KI-Einheitslook",
+ "Builds pages without the giveaways that make a website look AI-made. Ships 50 themes, browser linting and audit commands.": "Baut Seiten ohne typische KI-Merkmale. Mit 50 Themes, Browserprüfung und Auditbefehlen.",
+ "Art direction, reference images and a browser check, so pages stop looking generic.": "Art Direction, Referenzbilder und Browserprüfung, damit Seiten nicht beliebig wirken.",
+ "Turns vibecoded, AI-looking UI into a designed interface, one pass at a time: spacing, color, icons, copy, type and more.": "Macht aus Oberflächen mit KI-Look echtes Design, Schritt für Schritt: Abstände, Farbe, Icons, Texte, Schrift und mehr.",
+ "Animation": "Animation",
+ "Design engineering skills that teach the agent when and how to animate an interface.": "Design-Engineering-Skills, die dem Agenten zeigen, wann und wie man eine Oberfläche animiert.",
+ "Official skills that teach the agent to write correct GSAP animations, timelines and ScrollTrigger code. GSAP and all its plugins are now free.": "Offizielle Skills für korrekte GSAP-Animationen, Timelines und ScrollTrigger. GSAP und alle Plugins sind jetzt kostenlos.",
+ "Ready-made, editable components the agent drops into your app. The MCP server lets it browse and install from any registry.": "Fertige, anpassbare Komponenten für deine App. Der MCP-Server durchsucht und installiert aus jeder Registry.",
+ "An animation library for React, JavaScript and Vue, for gestures, layout and transitions. Its AI kit adds a /motion skill and a hosted MCP server.": "Animationsbibliothek für React, JavaScript und Vue: Gesten, Layout, Übergänge. Das KI-Kit bringt den Skill /motion und einen gehosteten MCP-Server.",
+ "Search 10,000+ React and Tailwind components and generate new UI right in your editor. Now called the 21st MCP.": "Durchsuch über 10.000 React- und Tailwind-Komponenten und erzeuge neue UI im Editor. Heißt jetzt 21st MCP.",
+ "Figma": "Figma",
+ "Gives the agent your Figma layouts so it builds from your real designs.": "Gibt dem Agenten deine Figma-Layouts, damit er nach echten Entwürfen baut.",
+ "Animated components and effects you copy and paste into your app. Installs the same way as shadcn/ui.": "Animierte Komponenten und Effekte zum Kopieren. Installation wie bei shadcn/ui.",
+ "Clones any website's design with one command, inside a ready Next.js project.": "Klont das Design jeder Website mit einem Befehl in ein fertiges Next.js-Projekt.",
+ "Motion graphics": "Motion Graphics",
+ "Turns a reference video into editable motion graphics with your brand kit, and exports MP4s.": "Macht aus einem Referenzvideo bearbeitbare Motion Graphics in deinem Markenlook und exportiert MP4.",
+ "Cursor effects": "Cursor-Effekte",
+ "33 isometric line figures that follow the pointer, for React or any page. Its skill draws new figures for you.": "33 isometrische Linienfiguren, die dem Zeiger folgen, für React oder jede Seite. Der Skill zeichnet neue.",
+ "Cost control": "Kostenkontrolle",
+ "Cost control for coding agents that learns from past runs to cut token spend. From UC Berkeley, Microsoft Research and Microsoft Security.": "Kostenkontrolle für Agenten, die aus früheren Läufen lernt und Tokens spart. Von UC Berkeley, Microsoft Research und Microsoft Security.",
+ "A local AI gateway with one OpenAI-compatible endpoint across hundreds of providers. It falls back to the next provider when one hits its quota, and compresses prompts to save tokens.": "Ein lokales KI-Gateway mit einem OpenAI-kompatiblen Endpunkt für Hunderte Anbieter. Wechselt bei erschöpftem Kontingent zum nächsten und komprimiert Prompts.",
+ "Docs and context": "Doku und Kontext",
+ "Maps your project, code, docs, PDFs and images, into a knowledge graph the agent queries instead of grepping through files.": "Macht aus Projekt, Code, Doku, PDFs und Bildern einen Wissensgraphen, den der Agent abfragt, statt Dateien zu durchsuchen.",
+ "Workflow": "Arbeitsweise",
+ "Small, composable skills for real engineering work: grilling sessions, test-first development, bug diagnosis, specs and tickets.": "Kleine, kombinierbare Skills für echte Arbeit: harte Fragen, Tests zuerst, Fehlersuche, Spezifikationen und Tickets.",
+ "Makes the agent think like the laziest senior dev in the room, so it stops over-engineering. The best code is the code you never wrote.": "Lässt den Agenten denken wie der faulste Senior im Raum, damit er nichts überbaut. Der beste Code ist der, den du nie geschrieben hast.",
+ "Why use many token when few token do trick. Shorter answers and smaller tool output, with every original recoverable.": "Warum viele Tokens, wenn wenige reichen. Kürzere Antworten und Ausgaben, das Original bleibt abrufbar.",
+ "Memory": "Gedächtnis",
+ "Memory across sessions. It records what the agent did and starts each new session with a compact index of past work, stored in ~/.claude-mem.": "Gedächtnis über Sitzungen hinweg. Hält fest, was der Agent tat, und startet jede Sitzung mit einem kompakten Index in ~/.claude-mem.",
+ "Documents": "Dokumente",
+ "Anthropic’s skills for Word, PDF, PowerPoint and Excel files: create, read, edit and fill them.": "Skills von Anthropic für Word, PDF, PowerPoint und Excel: erstellen, lesen, bearbeiten, ausfüllen.",
+ "Code quality": "Codequalität",
+ "A CodeRabbit-style bug finder and anti-vibe-code scanner for 11 AI platforms. Scans your repo or diff, runs your real typecheck, lint, build and tests, fixes what it finds and re-runs until green.": "Fehlersuche im Stil von CodeRabbit und Scanner gegen schludrigen KI-Code für 11 Plattformen. Prüft Repo oder Diff, führt Typecheck, Lint, Build und Tests aus, behebt und wiederholt bis alles grün ist.",
+ "Cross-platform AI skill and zero-dependency CLI across 11 coding platforms. Audits code for AI slop, deep-searches 10 curated design galleries, extracts live CSS/font/color DNA and rebuilds until audit passes.": "KI-Skill und CLI ohne Abhängigkeiten für 11 Plattformen. Prüft Code auf KI-Spuren, durchsucht 10 Designgalerien, liest echtes CSS, Schriften und Farben aus und baut um, bis die Prüfung besteht.",
+ "React and Next.js performance rules, 100+ web design guidelines for accessibility and UX, writing guidelines and deploy skills.": "Leistungsregeln für React und Next.js, über 100 Leitlinien zu Barrierefreiheit und UX, Schreibregeln und Deploy-Skills.",
+ "The open installer for agent skills. It searches skills.sh and installs skills into Claude Code, Codex, Cursor, Antigravity and 75+ more agents.": "Der offene Skill-Installer. Durchsucht skills.sh und installiert in Claude Code, Codex, Cursor, Antigravity und über 75 weitere Agenten.",
+ "Skills for making videos in React with Remotion: create, render, captions and best practices.": "Skills für Videos in React mit Remotion: erstellen, rendern, Untertitel und bewährte Wege.",
+ "An agent meta-harness for Claude Code and Codex. It adds agent swarms, memory, hooks and an MCP server.": "Ein übergeordneter Rahmen für Claude Code und Codex mit Agentenschwärmen, Gedächtnis, Hooks und MCP-Server.",
+ "Project tools": "Projektwerkzeuge",
+ "Turns a PRD into tasks and walks the agent through them one by one, as an MCP server or a CLI.": "Macht aus einem PRD Aufgaben und führt den Agenten einzeln hindurch, als MCP-Server oder CLI.",
+ "Spec-driven development: the agent writes a spec, a plan and tasks before it builds, with templates for each step.": "Entwicklung nach Spezifikation: Der Agent schreibt vor dem Bauen Spezifikation, Plan und Aufgaben, mit Vorlagen.",
+ "Agile AI-driven development. Specialist agents take bigger work through analysis, PRD, architecture and tickets, while small changes go straight to build.": "Agile Entwicklung mit KI. Fachagenten führen Größeres durch Analyse, PRD, Architektur und Tickets; Kleines wird direkt gebaut.",
+ "Gives the agent IDE-style tools: find symbols, references and edit code at the symbol level, through language servers for 40+ languages.": "Gibt dem Agenten IDE-Werkzeuge: Symbole, Verweise und Änderungen auf Symbolebene, mit Sprachservern für über 40 Sprachen.",
+ "A reference MCP server that lets the model break a problem into steps, revise them and branch. The star count is for the whole servers repo.": "Referenz-MCP-Server, mit dem das Modell Probleme in Schritte teilt, überarbeitet und verzweigt. Die Sterne gelten für das ganze Repo servers.",
+ "A reference MCP server that keeps people, projects and facts in a local knowledge graph across chats. The star count is for the whole servers repo.": "Referenz-MCP-Server, der Personen, Projekte und Fakten über Chats hinweg in einem lokalen Graphen hält. Die Sterne gelten für das ganze Repo servers.",
+ "Web and search": "Web und Suche",
+ "A Python scraping framework with fast fetchers, stealth browsers and spiders. Its MCP server lets the agent browse and extract data.": "Scraping-Framework in Python mit schnellen Abrufen, getarnten Browsern und Spidern. Der MCP-Server lässt den Agenten surfen und Daten holen.",
+ "Backend and data": "Backend und Daten",
+ "Lets the agent query and manage your Supabase projects: tables, migrations, logs, edge functions and docs.": "Lässt den Agenten deine Supabase-Projekte abfragen und verwalten: Tabellen, Migrationen, Logs, Edge Functions und Doku.",
+ "Work with Neon Postgres in plain language: create projects and branches, run SQL and migrations, find slow queries.": "Arbeite in normaler Sprache mit Neon Postgres: Projekte und Branches, SQL und Migrationen, langsame Abfragen.",
+ "Lets the agent use the Stripe API and search Stripe docs. Refunds and other risky actions ask for your confirmation.": "Lässt den Agenten die Stripe-API nutzen und die Doku durchsuchen. Erstattungen und Riskantes brauchen deine Bestätigung.",
+ "Dev tools": "Dev-Tools",
+ "Search errors, traces and logs, triage issues and read Sentry docs from your agent.": "Durchsuch Fehler, Traces und Logs, sortiere Probleme und lies die Sentry-Doku aus deinem Agenten.",
+ "Vercel’s remote MCP server: search docs, manage projects and deployments, read logs and Web Analytics.": "Der entfernte MCP-Server von Vercel: Doku, Projekte, Deployments, Logs und Web Analytics.",
+ "Remote MCP servers for Cloudflare. The API server covers most of the platform; others serve docs (docs.mcp.cloudflare.com/mcp) and a browser (browser.mcp.cloudflare.com/mcp).": "Entfernte MCP-Server von Cloudflare. Der API-Server deckt fast alles ab; andere liefern Doku (docs.mcp.cloudflare.com/mcp) und einen Browser (browser.mcp.cloudflare.com/mcp).",
+ "Find, create and update Linear issues, projects and documents from your agent.": "Finde, erstelle und ändere Issues, Projekte und Dokumente in Linear aus deinem Agenten.",
+ "Search your Notion workspace, turn notes into documents and manage projects and tasks.": "Durchsuch Notion, mach aus Notizen Dokumente und verwalte Projekte und Aufgaben.",
+ "Web search, page fetching and multi-step research for agents, through Exa’s hosted server.": "Websuche, Seitenabruf und mehrstufige Recherche für Agenten über den gehosteten Server von Exa.",
+ "Free docs for any public GitHub repo: read its wiki or ask questions about how it works.": "Kostenlose Doku zu jedem öffentlichen GitHub-Repo: lies das Wiki oder stell Fragen.",
+ "Packs a whole repo into one AI-friendly file. Its MCP server lets the agent pack local or remote repos itself.": "Packt ein ganzes Repo in eine KI-taugliche Datei. Der MCP-Server lässt den Agenten das selbst tun, lokal oder entfernt.",
+ "Games and media": "Spiele und Medien",
+ "Turns Claude Code into a game studio: 49 agents and 75 workflow skills arranged like a real studio, from brainstorm to prototype to engine setup.": "Macht aus Claude Code ein Spielestudio: 49 Agenten und 75 Skills, von der Idee über den Prototyp bis zur Engine.",
+ "Drive the Unreal Editor from your agent: actors, Blueprints, materials, Niagara, Sequencer, widgets, automation tests and more, across 30+ toolsets.": "Steuere den Unreal Editor aus deinem Agenten: Actors, Blueprints, Materialien, Niagara, Sequencer, Widgets, Tests und mehr, mit über 30 Werkzeugsets.",
+ "NVIDIA’s open models that turn speech audio into 3D facial animation: lip-sync, jaw, tongue, eyes and emotion. Ships an SDK plus Maya and Unreal Engine 5 plugins.": "Offene Modelle von NVIDIA, die Sprache in 3D-Gesichtsanimation verwandeln: Lippen, Kiefer, Zunge, Augen, Emotion. Mit SDK und Plugins für Maya und Unreal Engine 5.",
+ "A local music generation model for songs and soundtracks. Runs on Mac, AMD, Intel and CUDA, with a web UI, a REST API and a VST3 plugin.": "Lokales Musikmodell für Songs und Soundtracks. Läuft auf Mac, AMD, Intel und CUDA, mit Weboberfläche, REST-API und VST3-Plugin.",
+ "Prompt-driven 3D modeling and scene building in Blender. Not made by Blender.": "3D-Modelle und Szenen in Blender per Prompt. Nicht von Blender.",
+ "Automation": "Automatisierung",
+ "Lets the agent build, validate, test and debug n8n workflows, with docs for every n8n node.": "Lässt den Agenten n8n-Abläufe bauen, prüfen, testen und entwanzen, mit Doku zu jedem Node.",
+ "Terminal commands, process control, file search and surgical edits for agents that lack them, such as chat apps.": "Terminalbefehle, Prozesse, Dateisuche und gezielte Änderungen für Agenten ohne diese, etwa Chat-Apps.",
+ "Fast native Windows 10/11 command runner, smart web distiller and MCP server in one standalone Rust .exe. Eliminates per-command shell startup and pipe-hang stalls with 59 zero-spawn built-ins, parallel batches and compact web digests.": "Schneller nativer Befehlsstarter für Windows 10/11, Webverdichter und MCP-Server in einer Rust-.exe. Spart Shell-Wartezeit mit 59 eingebauten Befehlen, parallelen Stapeln und kompakten Webauszügen.",
+ "Token use and cost reports from your agents’ local logs: daily, monthly and per session. Covers Claude Code, Codex, Gemini CLI and more.": "Token- und Kostenberichte aus lokalen Logs: pro Tag, Monat und Sitzung. Für Claude Code, Codex, Gemini CLI und mehr.",
+ "A local model gateway for coding agents: one endpoint at 127.0.0.1:3456 with routing, fallback, provider keys and logs.": "Lokales Modell-Gateway für Agenten: ein Endpunkt auf 127.0.0.1:3456 mit Routing, Ausweichmodellen, Schlüsseln und Logs.",
+ "A skills library and working method for agents: brainstorm, plan, test first, review, then finish the branch.": "Skill-Bibliothek und Arbeitsweise: Ideen, Plan, Tests zuerst, Review, Branch abschließen.",
+ "Up-to-date library docs for agents, so code matches the version you actually use.": "Aktuelle Bibliotheksdoku, damit der Code zu deiner Version passt.",
+ "Browser automation through accessibility snapshots, so the agent can drive and test your app.": "Browsersteuerung über Barrierefreiheits-Snapshots, damit der Agent deine App bedient und testet.",
+ "Gives the agent Chrome DevTools: performance traces, network, console and screenshots of a live page.": "Gibt dem Agenten Chrome DevTools: Leistung, Netzwerk, Konsole und Screenshots einer echten Seite.",
+ "Connects the agent to GitHub: issues, pull requests, code search and Actions.": "Verbindet den Agenten mit GitHub: Issues, Pull Requests, Codesuche und Actions.",
+ "Figma's own hosted MCP server. It reads your frames, variables and Code Connect mappings.": "Der gehostete MCP-Server von Figma selbst. Liest Frames, Variablen und Code-Connect-Zuordnungen.",
+ "Four coding principles derived from Andrej Karpathy’s LLM pitfalls: think before coding, simplicity first, surgical changes and goal-driven execution.": "Vier Prinzipien aus Andrej Karpathys LLM-Fallstricken: erst denken, einfach halten, gezielt ändern, zielgerichtet umsetzen.",
+ "Startup-team slash-command roles for coding agents: /office-hours pushes back on ideas, /review catches production bugs, /qa tests in a browser, plus a destructive-command guard and /gstack-ship.": "Startup-Rollen als Befehle: /office-hours hinterfragt Ideen, /review findet Fehler, /qa testet im Browser, dazu Schutz vor zerstörerischen Befehlen und /gstack-ship.",
+ "26 engineering skills and 10 lifecycle commands (/spec, /plan, /build, /test, /review, /webperf, /a11y, /ship) encoding senior engineering quality gates.": "26 Skills und 10 Befehle (/spec, /plan, /build, /test, /review, /webperf, /a11y, /ship) mit Qualitätsmaßstäben auf Senior-Niveau.",
+ "Security": "Sicherheit",
+ "Multi-phase security auditor that scans a whole repository, reviews branches against main, writes threat models and verifies findings independently.": "Mehrstufige Sicherheitsprüfung: ganzes Repo, Branches gegen main, Bedrohungsmodelle und unabhängig bestätigte Funde.",
+ "Writing and growth": "Texte und Wachstum",
+ "Removes signs of AI-generated writing from English prose, checking 26 patterns drawn from Wikipedia’s Signs of AI writing and matching your own voice.": "Entfernt KI-Merkmale aus englischen Texten anhand von 26 Mustern aus Signs of AI writing der Wikipedia und trifft deinen Ton.",
+ "Skills for technical founders and marketers: SEO audits, programmatic SEO, copywriting, landing-page CRO, pricing, analytics and launch strategy.": "Skills für technische Gründer und Marketing: SEO-Audits, programmatisches SEO, Texte, Conversion, Preise, Analyse und Launch.",
+ "Science and ML": "Wissenschaft und ML",
+ "177 scientific and research skills covering biology, chemistry, medicine, physics, engineering, Earth science, data analysis and 100+ databases.": "177 Skills für Biologie, Chemie, Medizin, Physik, Technik, Geowissenschaften, Datenanalyse und über 100 Datenbanken.",
+ "Official skills from the Obsidian team teaching agents to work with Obsidian Flavored Markdown, Bases, JSON Canvas and the Obsidian CLI.": "Offizielle Skills des Obsidian-Teams für Obsidian Flavored Markdown, Bases, JSON Canvas und Obsidian CLI.",
+ "3,810+ reusable SKILL.md playbooks across web, backend, security, DevOps and workflows, plus AAS Core for local catalog search and dry-run plans.": "Über 3.810 SKILL.md-Anleitungen zu Web, Backend, Sicherheit, DevOps und Abläufen, dazu AAS Core für lokale Suche und Probepläne.",
+ "410+ modular role-based skills and plugins covering software engineering, architecture, DevOps, security, product, marketing, finance and compliance.": "Über 410 rollenbasierte Skills und Plugins: Entwicklung, Architektur, DevOps, Sicherheit, Produkt, Marketing, Finanzen und Compliance.",
+ "Persistent Markdown planning (task_plan.md, findings.md, progress.md) so coding agents survive /clear and resume long tasks after context resets.": "Dauerhafte Planung in Markdown (task_plan.md, findings.md, progress.md), damit Agenten nach /clear weitermachen.",
+ "Token-efficient Playwright CLI paired with agent skills for browser automation, selector inspection, screenshots and code generation without flooding context.": "Tokensparende Playwright-CLI mit Skills für Automatisierung, Selektoren, Screenshots und Code, ohne den Kontext zu fluten.",
+ "Official skills for the Hugging Face ecosystem: Hub CLI operations, dataset creation, model training, evaluations, Spaces and jobs.": "Offizielle Skills für Hugging Face: Hub CLI, Datensätze, Training, Auswertung, Spaces und Jobs.",
+ "Security research and code auditing skills from Trail of Bits: differential review, insecure defaults, Semgrep rule creation, supply-chain risk and Rust/C++ audits.": "Sicherheits-Skills von Trail of Bits: Differenzprüfung, unsichere Vorgaben, Semgrep-Regeln, Lieferkette und Audits für Rust/C++.",
+ "Curated skills for Vite, Vue, Nuxt, Vitest, Pinia and TypeScript, plus PR creation, dependency upgrades, repo security audits and PR simplification.": "Ausgewählte Skills für Vite, Vue, Nuxt, Vitest, Pinia und TypeScript, dazu PRs, Abhängigkeiten, Sicherheit und Vereinfachung.",
+ "Mobile": "Mobil",
+ "Official Expo and React Native skills covering Expo Router, native UI, Reanimated gestures, SDK upgrades, project structure and EAS workflows.": "Offizielle Skills für Expo und React Native: Expo Router, native UI, Gesten mit Reanimated, SDK-Upgrades, Struktur und EAS.",
+ "Official skills for building on Cloudflare Workers, Durable Objects, D1, R2, KV, Wrangler, Cloudflare CLI, Sandboxes and the Agents SDK.": "Offizielle Skills für Cloudflare Workers, Durable Objects, D1, R2, KV, Wrangler, Cloudflare CLI, Sandboxes und das Agents SDK.",
+ "Official Supabase development and Postgres performance skills covering schema design, indexes, connection pooling, Row-Level Security (RLS) and Auth SSR.": "Offizielle Skills für Supabase und Postgres-Leistung: Schemas, Indizes, Verbindungen, Row-Level Security (RLS) und Auth SSR.",
+ "Production React Native skills from Callstack: FPS and startup optimization, React Navigation 7, upgrades, native libraries, testing and brownfield migration.": "React-Native-Skills von Callstack: FPS und Start, React Navigation 7, Upgrades, native Bibliotheken, Tests und Migration.",
+ "Internal engineering skills published by the Sentry team: code review, bug hunting, adversarial review loops, PR writing, GitHub Actions security and AGENTS.md authoring.": "Interne Skills des Sentry-Teams: Codereview, Fehlersuche, kritische Prüfschleifen, PR-Texte, Sicherheit von GitHub Actions und AGENTS.md.",
+ "Anthropic’s advisor pattern as a skill: the working model hands hard calls on architecture, security, performance and debugging to a stronger model, then carries on with its advice.": "Anthropics Beratermuster als Skill: Das Arbeitsmodell gibt schwere Fragen zu Architektur, Sicherheit, Leistung und Fehlersuche an ein stärkeres Modell und macht mit dessen Rat weiter.",
+ "A port of the GSD spec-driven workflow to Antigravity: spec, discuss, plan, execute in waves, verify. Planner, executor, verifier and debugger each run as subagents on a clean context.": "Der GSD-Ablauf für Antigravity: spezifizieren, besprechen, planen, in Wellen umsetzen, prüfen. Jede Rolle läuft als Subagent mit frischem Kontext.",
+ "Shared code graph on Google Cloud Spanner (or local Spanner Omni) giving coding agents verbatim source, call paths and blast radius in one MCP call.": "Gemeinsamer Codegraph auf Google Cloud Spanner (oder lokal mit Spanner Omni): Quelltext, Aufrufpfade und Auswirkungen in einem MCP-Aufruf."
+}</script>
+<script src="../i18n.js"></script>
+<script>
+{
+// Without i18n.js, as when only this file is saved, everything stays in English.
+const tr=window.tr||(text=>text);
+const CL=[['claude','Claude Code'],['codex','Codex'],['agy','Antigravity'],['cursor','Cursor'],['gemini','Gemini CLI'],['vscode','VS Code / Copilot'],['any',tr('Any agent')]];
+const AGENT={claude:'claude-code',codex:'codex',agy:'antigravity',cursor:'cursor',gemini:'gemini-cli',vscode:'github-copilot'};
+
+const P=[
+{id:'frontend-design',hl:true,name:'frontend-design',maker:'Anthropic',kind:'Skill',cat:'AI UI design',stars:199.9,repo:'https://github.com/anthropics/skills/tree/main/skills/frontend-design',
+ desc:"Anthropic's skill that steers the agent away from generic layouts toward distinct, polished frontends.",
+ use:'It loads on its own when you ask the agent to build a page, component or app screen.',
+ sk:'anthropics/skills --skill frontend-design',
+ i:{claude:[['Install from the official Anthropic marketplace','/plugin install frontend-design@claude-plugins-official']]}},
+
+{id:'ui-ux-pro-max',hl:true,name:'UI UX Pro Max',maker:'nextlevelbuilder',lic:'MIT',kind:'Skill',cat:'Design rules',stars:163.8,repo:'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
+ desc:'Design rules for styles, colors, fonts and layouts across web and mobile, so the agent makes deliberate choices.',
+ use:'Ask for a UI as usual. The skill supplies style, palette and type rules while the agent works.',
+ i:{claude:[['Add the marketplace','/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill'],['Install the skill','/plugin install ui-ux-pro-max@ui-ux-pro-max-skill']],
+ codex:[['Install the CLI','npm install -g ui-ux-pro-max-cli'],['Set it up for Codex','uipro init --ai codex']],
+ agy:[['Install the CLI','npm install -g ui-ux-pro-max-cli'],['Set it up for Antigravity','uipro init --ai antigravity']],
+ cursor:[['Install the CLI','npm install -g ui-ux-pro-max-cli'],['Set it up for Cursor','uipro init --ai cursor']],
+ gemini:[['Install the CLI','npm install -g ui-ux-pro-max-cli'],['Set it up for Gemini CLI','uipro init --ai gemini']],
+ vscode:[['Install the CLI','npm install -g ui-ux-pro-max-cli'],['Set it up for GitHub Copilot','uipro init --ai copilot']],
+ any:[['With the GitHub CLI','gh skill install nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max']]}},
+
+{id:'stitch-skills',name:'Stitch Skills',maker:'Google Labs',lic:'Apache-2.0',kind:'Skill + MCP',cat:'AI UI design',stars:18.1,repo:'https://github.com/google-labs-code/stitch-skills',
+ desc:"Google's skills that let the agent design screens in Stitch and turn them into code, through the Stitch MCP server.",
+ needs:'A Stitch API key. Google marks this repo as not an officially supported Google product.',
+ use:'Ask the agent to design a screen in Stitch, then to build it in your project.',
+ std:{n:'stitch',u:'https://stitch.googleapis.com/mcp',h:{'X-Goog-Api-Key':'YOUR_STITCH_API_KEY'}},
+ i:{claude:[['Add the Stitch MCP server','claude mcp add --transport http stitch https://stitch.googleapis.com/mcp --header "X-Goog-Api-Key: YOUR_STITCH_API_KEY" --scope user'],['Add the skills plugin','npx plugins add google-labs-code/stitch-skills --target claude-code']],
+ codex:[['Add the plugin marketplace','codex plugin marketplace add google-labs-code/stitch-skills --ref main'],['Or install with the plugins CLI','npx plugins add google-labs-code/stitch-skills --target codex']],
+ agy:[['Install every skill globally',"npx skills add google-labs-code/stitch-skills --skill '*' -a antigravity -g"]],
+ cursor:[['Install the plugin','npx plugins add google-labs-code/stitch-skills --target cursor']],
+ any:[['Install every skill',"npx skills add google-labs-code/stitch-skills --skill '*'"]]}},
+
+{id:'astryx',name:'Astryx',maker:'Meta',lic:'MIT',kind:'Library',cat:'UI components',stars:32.8,repo:'https://github.com/meta/astryx',
+ desc:"Meta's open React design system with 150+ components, themes and a CLI, built so people and agents use the same tooling.",
+ needs:'React 19 or newer. The project is in beta.',
+ use:'Install it in your project, then ask the agent to build screens with Astryx components.',
+ all:[['Install the packages','npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex'],['Add the CLI','npm install -D @astryxdesign/cli'],['Set up the project','npx @astryxdesign/cli init']],
+ allNote:'Astryx is a package in your project, so every agent uses it the same way.'},
+
+{id:'agent-browser',hl:true,name:'Agent Browser',maker:'Vercel Labs',lic:'Apache-2.0',kind:'CLI + skill',cat:'Browser testing',stars:56.3,repo:'https://github.com/vercel-labs/agent-browser',
+ desc:'A browser CLI for agents: it opens your site, takes screenshots and clicks through it to check the design.',
+ use:'Ask the agent to open your dev server and check the page. Linux may need: agent-browser install --with-deps',
+ pre:[['Install the CLI','npm install -g agent-browser'],['Download the browser','agent-browser install']],
+ sk:'vercel-labs/agent-browser'},
+
+{id:'impeccable',hl:true,name:'Impeccable',maker:'Paul Bakaus',lic:'Apache-2.0',kind:'Skill',cat:'Design polish',stars:126.6,repo:'https://github.com/pbakaus/impeccable',
+ desc:'Design commands like audit, critique and polish that fix spacing, fonts and AI slop before it ships.',
+ use:'Start with /impeccable init, then try /impeccable polish settings. In Codex use $impeccable. /impeccable pin audit gives you a plain /audit shortcut.',
+ i:{claude:[['Add the marketplace','/plugin marketplace add pbakaus/impeccable'],['Open the plugin menu and install Impeccable','/plugin']],
+ codex:[['Run from your project root','npx impeccable install --providers=codex']],
+ cursor:[['Run from your project root','npx impeccable install --providers=cursor']],
+ vscode:[['Install the extension','code --install-extension renaissance-geek.impeccable']],
+ any:[['Run from your project root, it detects your tools','npx impeccable install']]}},
+
+{id:'firecrawl',name:'Firecrawl MCP',maker:'Firecrawl',lic:'MIT',kind:'MCP server',cat:'Site cloning',stars:8.1,repo:'https://github.com/firecrawl/firecrawl-mcp-server',
+ desc:"Lets the agent search, scrape and crawl any site, including its content and branding, so you can rebuild it.",
+ needs:'A Firecrawl API key (starts with fc-).',
+ use:'Ask the agent to scrape a page or map a site, then work from what it found.',
+ std:{n:'firecrawl',c:'npx',a:['-y','firecrawl-mcp@latest'],e:{FIRECRAWL_API_KEY:'fc-YOUR_API_KEY'}},stdOk:['cursor','vscode','any'],
+ i:{claude:[['Install from the official Anthropic marketplace','/plugin install firecrawl@claude-plugins-official']]}},
+
+{id:'hallmark',hl:true,name:'Hallmark',maker:'Together AI',lic:'MIT',kind:'Skill',cat:'Anti AI slop',stars:60.5,repo:'https://github.com/Nutlope/hallmark',
+ desc:'Builds pages without the giveaways that make a website look AI-made. Ships 50 themes, browser linting and audit commands.',
+ use:'/hallmark followed by what you want in Claude Code, $hallmark in Codex.',
+ sk:'nutlope/hallmark',
+ i:{claude:[['Add the marketplace','/plugin marketplace add nutlope/hallmark'],['Install the plugin','/plugin install hallmark@hallmark']],
+ codex:[['Install globally for Codex','npx skills add nutlope/hallmark -g --agent codex']],
+ cursor:[['Install globally for Cursor','npx skills add nutlope/hallmark -g --agent cursor']],
+ vscode:[['Install globally for Copilot','npx skills add nutlope/hallmark -g --agent github-copilot']],
+ any:[['Install for every agent (drop -g for this project only)','npx skills add nutlope/hallmark -g']]}},
+
+{id:'taste-skill',hl:true,name:'Taste Skill',maker:'Leonxlnx',lic:'MIT',kind:'Skill',cat:'Design rules',stars:129.4,repo:'https://github.com/Leonxlnx/taste-skill',
+ desc:'Art direction, reference images and a browser check, so pages stop looking generic.',
+ needs:'Node 22 or newer, and Chrome, Edge or Chromium.',
+ use:'Ask for a page or a redesign. The skill picks a visual direction first, then checks the result in a browser.',
+ sk:'https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend',
+ i:{claude:[['Add the marketplace','/plugin marketplace add Leonxlnx/taste-skill'],['Install the plugin','/plugin install taste-skill@taste-skill']],
+ codex:[['Add the marketplace','codex plugin marketplace add Leonxlnx/taste-skill'],['Install, then start a new session','codex plugin add taste-skill@taste-skill']],
+ any:[['Install the main skill','npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"']]}},
+
+{id:'unslop',hl:true,name:'Unslop',maker:'Damir Sokolovsky',lic:'CC BY 4.0',kind:'Skill',cat:'Anti AI slop',stars:30.3,repo:'https://github.com/heydamir/unslop',
+ desc:'Turns vibecoded, AI-looking UI into a designed interface, one pass at a time: spacing, color, icons, copy, type and more.',
+ use:'/unslop this dashboard in Claude Code, $unslop in Codex. For snapshots and story videos also run: npm install -D playwright && npx playwright install chromium',
+ sk:'heydamir/unslop',
+ i:{claude:[['Install the plugin','claude plugin install unslop --marketplace heydamir/unslop'],['On older Claude Code, add the marketplace first','claude plugin marketplace add heydamir/unslop\nclaude plugin install unslop@heydamir']],
+ codex:[['With the skill installer, inside Codex','$skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop'],['Or copy it in by hand','git clone https://github.com/heydamir/unslop\nmkdir -p ~/.agents/skills && cp -r unslop/skills/unslop ~/.agents/skills/']],
+ agy:[['Copy the skill into Antigravity','git clone https://github.com/heydamir/unslop\nmkdir -p ~/.gemini/config/skills && cp -r unslop/skills/unslop ~/.gemini/config/skills/']]}},
+
+{id:'emil-skills',hl:true,name:'Emil Kowalski Skills',maker:'Emil Kowalski',lic:'MIT',kind:'Skill',cat:'Animation',stars:65.4,repo:'https://github.com/emilkowalski/skills',
+ desc:'Design engineering skills that teach the agent when and how to animate an interface.',
+ use:'In Claude Code the skills are namespaced, for example /emil:animate.',
+ sk:'emilkowalski/skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add emilkowalski/skills'],['Install the plugin','/plugin install emil@emilkowalski']],
+ any:[['Install for any agent','npx skills@latest add emilkowalski/skills']]}},
+
+{id:'gsap-skills',name:'GSAP Skills',maker:'GreenSock',lic:'MIT',kind:'Skill',cat:'Animation',stars:19,repo:'https://github.com/greensock/gsap-skills',
+ desc:'Official skills that teach the agent to write correct GSAP animations, timelines and ScrollTrigger code. GSAP and all its plugins are now free.',
+ use:'Ask for an animation and name GSAP, or let the skill trigger on timeline and scroll work.',
+ sk:'https://github.com/greensock/gsap-skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add greensock/gsap-skills'],['Open the plugin menu and install the GSAP skills','/plugin']],
+ agy:[['Install for Antigravity','npx skills add https://github.com/greensock/gsap-skills --agent antigravity']],
+ cursor:[['In Cursor: Settings → Rules → Add Rule → Remote Rule (GitHub), then enter',null],['','greensock/gsap-skills']],
+ vscode:[['Copy the Copilot instructions file from the repo into your project','.github/copilot-instructions.md']],
+ any:[['Install for any agent','npx skills add https://github.com/greensock/gsap-skills']]}},
+
+{id:'shadcn',hl:true,name:'shadcn/ui',maker:'shadcn (Vercel)',lic:'MIT',kind:'Components + MCP',cat:'UI components',stars:130,repo:'https://github.com/shadcn-ui/ui',
+ desc:'Ready-made, editable components the agent drops into your app. The MCP server lets it browse and install from any registry.',
+ use:'Ask the agent to add a component, for example a data table or a login form, from the shadcn registry.',
+ std:{n:'shadcn',c:'npx',a:['shadcn@latest','mcp']},stdOk:['cursor','vscode','codex','any'],
+ i:{claude:[['Set up the MCP server','pnpm dlx shadcn@latest mcp init --client claude'],['Add the shadcn skill','pnpm dlx skills add shadcn/ui']]}},
+
+{id:'motion',name:'Motion',maker:'Motion',lic:'MIT',kind:'Library + MCP',cat:'Animation',stars:36.6,repo:'https://github.com/motiondivision/motion',
+ desc:'An animation library for React, JavaScript and Vue, for gestures, layout and transitions. Its AI kit adds a /motion skill and a hosted MCP server.',
+ use:'Use /motion, or ask for an animation and name Motion. For Vue install motion-v instead.',
+ pre:[['Add the library to your project','npm install motion']],
+ std:{n:'motion',u:'https://mcp.motion.dev'},
+ i:{claude:[['Install the /motion skill and MCP server','npx motion-ai']],codex:[['Install the /motion skill and MCP server','npx motion-ai']],gemini:[['Install the /motion skill and MCP server','npx motion-ai']],vscode:[['Install the /motion skill and MCP server for Copilot','npx motion-ai']],
+ cursor:[['In Cursor open Customize, search for Motion and install it',null]],any:[['Install the /motion skill and MCP server','npx motion-ai']]}},
+
+{id:'21st',name:'21st Magic MCP',maker:'21st.dev',lic:'ISC',kind:'MCP server',cat:'UI components',stars:6.7,repo:'https://github.com/21st-dev/magic-mcp',
+ desc:'Search 10,000+ React and Tailwind components and generate new UI right in your editor. Now called the 21st MCP.',
+ needs:'A free API key from 21st.dev/mcp. Some features are paid. Old Magic API keys were reset.',
+ use:'Ask for a component, for example a pricing table, and the agent pulls options from 21st.dev.',
+ std:{n:'21st',u:'https://21st.dev/api/mcp',h:{'x-api-key':'YOUR_21ST_API_KEY'}},stdOk:['any'],
+ i:{claude:[['Install the plugin','/plugin install 21st --marketplace 21st-dev/magic-mcp'],['Or use the setup CLI','npx @21st-dev/cli@latest init --client claude']],
+ codex:[['Use the setup CLI','npx @21st-dev/cli@latest init --client codex'],['Or add the plugin marketplace, then install 21st from /plugins','codex plugin marketplace add 21st-dev/magic-mcp']],
+ cursor:[['Use the setup CLI, or install 21st from the Cursor Marketplace','npx @21st-dev/cli@latest init --client cursor']],
+ vscode:[['Use the setup CLI','npx @21st-dev/cli@latest init --client vscode']]}},
+
+{id:'framelink',name:'Framelink MCP for Figma',maker:'GLips',lic:'MIT',kind:'MCP server',cat:'Figma',stars:16.4,repo:'https://github.com/GLips/Figma-Context-MCP',
+ desc:'Gives the agent your Figma layouts so it builds from your real designs.',
+ needs:'A Figma personal access token in place of YOUR-KEY. On Windows use "cmd" with "/c", "npx" at the start of the args.',
+ use:'Paste a Figma frame link and ask the agent to build it.',
+ std:{n:'Framelink_Figma_MCP',c:'npx',a:['-y','figma-developer-mcp','--figma-api-key=YOUR-KEY','--stdio']},stdOk:true,
+ i:{claude:[['Add the MCP server','claude mcp add Framelink_Figma_MCP -- npx -y figma-developer-mcp --figma-api-key=YOUR-KEY --stdio']]}},
+
+{id:'magic-ui',name:'Magic UI',maker:'Dillion Verma',lic:'MIT',kind:'Components',cat:'UI components',stars:24.2,repo:'https://github.com/magicuidesign/magicui',
+ desc:'Animated components and effects you copy and paste into your app. Installs the same way as shadcn/ui.',
+ use:'Ask for an effect by name, for example "Add a blur fade text animation".',
+ pre:[['Add a component with the shadcn CLI','pnpm dlx shadcn@latest add @magicui/globe']],
+ i:{cursor:[['Install the Magic UI MCP for Cursor','pnpm dlx @magicuidesign/cli@latest install cursor']],
+ claude:[['Add the shadcn MCP server to .mcp.json, then register Magic UI in components.json under "registries"','"@magicui": "https://magicui.design/r/{name}.json"']],
+ any:[['Register Magic UI in components.json under "registries"','"@magicui": "https://magicui.design/r/{name}.json"']]}},
+
+{id:'website-cloner',name:'AI Website Cloner Template',maker:'JCodesMore',lic:'MIT',kind:'Template',cat:'Site cloning',stars:41.1,repo:'https://github.com/JCodesMore/ai-website-cloner-template',
+ desc:"Clones any website's design with one command, inside a ready Next.js project.",
+ needs:'Node.js 24 or newer, and browser access turned on in your agent.',
+ use:'/clone-website https://example.com',
+ all:[['Paste this to your agent','Set up https://github.com/JCodesMore/ai-website-cloner-template as a standalone project in a new folder on my computer.'],['Then, inside that project','/clone-website https://example.com']],
+ allNote:'The maker supports Claude Code (recommended), Codex CLI, OpenCode and Cursor.'},
+
+{id:'openmotion',name:'Open Motion',maker:'nexu-io',lic:'Apache-2.0',kind:'Skill + MCP',cat:'Motion graphics',stars:19.9,repo:'https://github.com/nexu-io/openmotion',
+ desc:'Turns a reference video into editable motion graphics with your brand kit, and exports MP4s.',
+ use:'Tell the agent: "Use OpenMotion to connect Cloud MCP, then help me make a video."',
+ sk:'nexu-io/openmotion --skill openmotion',
+ i:{any:[['Install the skill','npx skills add nexu-io/openmotion --skill openmotion']]}},
+
+{id:'hairline',name:'Hairline',maker:'Lucas Marques',lic:'MIT',kind:'Library + skill',cat:'Cursor effects',stars:4.1,repo:'https://github.com/lucasmarkes/hairline',
+ desc:'33 isometric line figures that follow the pointer, for React or any page. Its skill draws new figures for you.',
+ use:'/hairline-create a sales funnel',
+ pre:[['Add the package (or: npx shadcn@latest add https://hairline.lucasmarkes.com/r/hairline.json)','npm i @lucasmarkes/hairline']],
+ sk:'lucasmarkes/hairline'},
+
+{id:'tokeneconomizer',name:'TokenEconomizer',maker:'Microsoft',lic:'MIT',kind:'Plugin',cat:'Cost control',stars:9.2,repo:'https://github.com/microsoft/TokenEconomizer',
+ desc:'Cost control for coding agents that learns from past runs to cut token spend. From UC Berkeley, Microsoft Research and Microsoft Security.',
+ use:'It runs in the background once installed.',
+ pre:[['Clone the repo, then run the next steps from the folder above it','git clone https://github.com/microsoft/TokenEconomizer.git']],
+ i:{claude:[['Add the local marketplace','claude plugin marketplace add "$PWD/TokenEconomizer"'],['Install the plugin','claude plugin install tokeneconomizer@tokeneconomizer']],
+ codex:[['Add the local marketplace','codex plugin marketplace add "$PWD/TokenEconomizer"'],['Install the plugin','codex plugin add tokeneconomizer@tokeneconomizer']],
+ agy:[['Build the plugin, from inside the repo','python scripts/build_plugin.py --out dist/marketplace'],['Install it','agy plugin install dist/marketplace/tokeneconomizer']],
+ cursor:[['Build it into Cursor\'s local plugins, from inside the repo','python scripts/build_plugin.py --out ~/.cursor/plugins/local/']],
+ vscode:[['Copilot CLI: add the local marketplace','copilot plugin marketplace add "$PWD/TokenEconomizer"'],['Install the plugin','copilot plugin install tokeneconomizer@tokeneconomizer']]}},
+
+{id:'omniroute',name:'OmniRoute',maker:'Diego Souza',lic:'MIT',kind:'Gateway',cat:'Cost control',stars:94.1,repo:'https://github.com/cheaper-inference/OmniRoute',
+ desc:'A local AI gateway with one OpenAI-compatible endpoint across hundreds of providers. It falls back to the next provider when one hits its quota, and compresses prompts to save tokens.',
+ needs:'Node.js 22.22.2+ (22.x) or 24 to 26. After install, open the dashboard at localhost:20128, connect a provider and create an OmniRoute API key. Check each provider’s terms before routing through it.',
+ use:'Launch your agent through it, for example: omniroute run claude --model auto. Any OpenAI-compatible tool can use http://localhost:20128/v1 with your OmniRoute key.',
+ pre:[['Install the gateway','npm install -g --ignore-scripts --include=optional omniroute'],['Start it, then set it up in the dashboard','omniroute']],
+ i:{claude:[['Write Claude Code’s config (~/.claude/settings.json)','omniroute configure claude'],['Optional: give Claude Code the OmniRoute tools over MCP','omniroute mcp enable --transport streamable-http\nclaude mcp add --transport http omniroute http://localhost:20128/api/mcp/stream \\\n  --header "Authorization: Bearer <api-key-with-manage-scope>"']],
+ codex:[['Write Codex’s config (~/.codex/config.toml)','omniroute configure codex']],
+ gemini:[['Write Gemini CLI’s config (~/.gemini/settings.json)','omniroute configure gemini']],
+ cursor:[['In Cursor’s model settings, set the OpenAI base URL to the address below and paste your OmniRoute key',null],['','http://localhost:20128/v1']],
+ agy:[['Antigravity doesn’t take a custom base URL. OmniRoute connects it through its own Antigravity onboarding guide, in docs/guides/ANTIGRAVITY-ONBOARDING.md',null]],
+ vscode:[['Install the OmniCopilot extension: search “OmniRoute” in Extensions, then Copilot Chat → model picker → Manage Models… → OmniRoute',null]],
+ any:[['Point any OpenAI-compatible tool at','http://localhost:20128/v1']]}},
+
+{id:'graphify',hl:true,name:'Graphify',maker:'Graphify Labs',lic:'Apache-2.0 / MIT',kind:'Skill + CLI',cat:'Docs and context',stars:161.1,repo:'https://github.com/Graphify-Labs/graphify',
+ desc:'Maps your project, code, docs, PDFs and images, into a knowledge graph the agent queries instead of grepping through files.',
+ needs:'Python 3.11.5 to 3.14 and uv (or pipx). The package is graphifyy, with two y’s; other graphify packages aren’t theirs. Docs, PDFs and images need an LLM key, code alone doesn’t.',
+ use:'/graphify . maps the current project. In Codex use $graphify. Add --project to an install command to keep it inside one repo.',
+ pre:[['Install the CLI (or: pipx install graphifyy)','uv tool install graphifyy']],
+ i:{claude:[['Register the skill','graphify install']],
+ codex:[['Register the skill','graphify install --platform codex'],['For parallel extraction, add to ~/.codex/config.toml','[features]\nmulti_agent = true']],
+ agy:[['Register the skill','graphify antigravity install']],
+ cursor:[['Register the skill','graphify cursor install']],
+ gemini:[['Register the skill','graphify install --platform gemini']],
+ vscode:[['For VS Code Copilot Chat','graphify vscode install'],['For GitHub Copilot CLI','graphify install --platform copilot']],
+ any:[['Install to ~/.agents/skills, read by npx skills and most agents','graphify install --platform agents']]}},
+
+{id:'mattpocock-skills',hl:true,name:'Matt Pocock Skills',maker:'Matt Pocock',lic:'MIT',kind:'Skill',cat:'Workflow',stars:347.4,repo:'https://github.com/mattpocock/skills',
+ desc:'Small, composable skills for real engineering work: grilling sessions, test-first development, bug diagnosis, specs and tickets.',
+ use:'Run /setup-matt-pocock-skills once per repo, then try /grill-me, /tdd or /triage.',
+ sk:'mattpocock/skills',
+ i:{claude:[['Install from the official Anthropic marketplace','claude plugin install mattpocock-skills@claude-plugins-official']],
+ codex:[['Add the marketplace','codex plugin marketplace add mattpocock/skills'],['Install the plugin','codex plugin add mattpocock-skills@mattpocock']],
+ cursor:[['Install the skills for Cursor','npx skills@latest add mattpocock/skills -a cursor']],
+ gemini:[['Install the engineering skills','gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering'],['Install the productivity skills','gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity']],
+ vscode:[['Copilot CLI: add the marketplace','copilot plugin marketplace add mattpocock/skills'],['Install the plugin','copilot plugin install mattpocock-skills@mattpocock'],['Or in VS Code run Chat: Install Plugin From Source and enter','https://github.com/mattpocock/skills']],
+ any:[['Install, it asks which agent (or pass -a <agent>)','npx skills@latest add mattpocock/skills']]}},
+
+{id:'ponytail',name:'Ponytail',maker:'Dietrich Gebert',lic:'MIT',kind:'Plugin',cat:'Workflow',stars:213.3,repo:'https://github.com/DietrichGebert/ponytail',
+ desc:'Makes the agent think like the laziest senior dev in the room, so it stops over-engineering. The best code is the code you never wrote.',
+ needs:'Node.js on your PATH, for the hooks that inject the rules.',
+ use:'It turns on by itself. /ponytail checks or changes the mode, /ponytail ultra goes further, /ponytail-review reviews a change.',
+ i:{claude:[['Add the marketplace','/plugin marketplace add DietrichGebert/ponytail'],['Install the plugin','/plugin install ponytail@ponytail']],
+ codex:[['Add the marketplace','codex plugin marketplace add DietrichGebert/ponytail'],['Install, then open /hooks, trust its two hooks and start a new thread','codex plugin add ponytail@ponytail']],
+ any:[['Copy AGENTS.md from the repo into your project, or install skills/ponytail/SKILL.md as a skill. INSTALL.md in the repo has steps for Cursor, Copilot, Gemini and others',null]]}},
+
+{id:'caveman',hl:true,name:'Caveman',maker:'Julius Brussee',lic:'Apache-2.0',kind:'Skill + proxy',cat:'Cost control',stars:126.8,repo:'https://github.com/JuliusBrussee/caveman',
+ desc:'Why use many token when few token do trick. Shorter answers and smaller tool output, with every original recoverable.',
+ needs:'Nothing extra. The maker’s own numbers say it saves a few percent over a plain “be concise” instruction at the median, more with /ultracave.',
+ use:'Type /caveman ($caveman in Codex) if it doesn’t start on its own. Say “stop caveman” to go back.',
+ sk:'JuliusBrussee/caveman',
+ i:{claude:[['Install the plugin','claude plugin marketplace add JuliusBrussee/caveman && claude plugin install caveman@caveman']],
+ gemini:[['Install the extension','gemini extensions install https://github.com/JuliusBrussee/caveman']],
+ any:[['Install the skill for every agent','npx skills add JuliusBrussee/caveman -g']]}},
+
+{id:'claude-mem',hl:true,name:'claude-mem',maker:'Alex Newman',lic:'Apache-2.0',kind:'Plugin + MCP',cat:'Memory',stars:122.9,repo:'https://github.com/thedotmack/claude-mem',
+ desc:'Memory across sessions. It records what the agent did and starts each new session with a compact index of past work, stored in ~/.claude-mem.',
+ needs:'Node.js 20.19+ or 22.12+. The installer offers an optional paid cloud sync. Set CLAUDE_MEM_ONLINE_OPTIN=false to skip sign-in.',
+ use:'Restart after installing. Past context appears on its own, and the mem-search skill searches it.',
+ i:{claude:[['Add the marketplace','/plugin marketplace add thedotmack/claude-mem'],['Install, then restart Claude Code','/plugin install claude-mem']],
+ agy:[['Install for Antigravity','npx claude-mem install --ide antigravity']],
+ any:[['Install for every supported agent','npx claude-mem install']]}},
+
+{id:'document-skills',hl:true,name:'Document Skills',maker:'Anthropic',lic:'Apache-2.0',kind:'Skill',cat:'Documents',stars:208.2,repo:'https://github.com/anthropics/skills',
+ desc:'Anthropic’s skills for Word, PDF, PowerPoint and Excel files: create, read, edit and fill them.',
+ use:'Name the skill in your prompt, for example “Use the PDF skill to extract the form fields from this file”.',
+ sk:'anthropics/skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add anthropics/skills'],['Install the document skills','/plugin install document-skills@anthropic-agent-skills']]}},
+
+{id:'clean-review',pin:true,name:'CleanReview',maker:'danny19862025',lic:'MIT',kind:'Skill + CLI',cat:'Code quality',stars:0.001,repo:'https://github.com/danny19862025/clean-review',
+ desc:'A CodeRabbit-style bug finder and anti-vibe-code scanner for 11 AI platforms. Scans your repo or diff, runs your real typecheck, lint, build and tests, fixes what it finds and re-runs until green.',
+ needs:'Node.js 18+, with no npm install needed. Git for --diff and --staged. No extra AI API keys.',
+ use:'/review in Claude Code, Cursor, Copilot or Windsurf. In Antigravity ask “run clean-review”. In the terminal: clean-review check --diff --strict',
+ pre:[['Clone the repo','git clone https://github.com/danny19862025/clean-review.git\ncd clean-review']],
+ i:{claude:[['Install for Claude Code (rules, skill and /review)','node bin/clean-review.mjs install --claude']],
+ agy:[['Install for Antigravity, then turn it on in Plugins settings','node bin/clean-review.mjs install --antigravity']],
+ codex:[['Install for OpenAI Codex CLI','node bin/clean-review.mjs install --codex']],
+ cursor:[['Install for Cursor','node bin/clean-review.mjs install --cursor']],
+ gemini:[['Install for Gemini CLI','node bin/clean-review.mjs install --gemini']],
+ vscode:[['Install for GitHub Copilot / VS Code','node bin/clean-review.mjs install --copilot']],
+ any:[['Install across all 11 supported platforms at once','node bin/clean-review.mjs install'],['Or install inside one repo for your team','node bin/clean-review.mjs install --project /path/to/your-repo']]}},
+
+{id:'design-scout',pin:true,name:'DesignScout',maker:'danny19862025',lic:'MIT',kind:'Skill + CLI',cat:'Anti AI slop',repo:'https://github.com/danny19862025/design-scout',site:'https://danny19862025.github.io/design-scout/',
+ desc:'Cross-platform AI skill and zero-dependency CLI across 11 coding platforms. Audits code for AI slop, deep-searches 10 curated design galleries, extracts live CSS/font/color DNA and rebuilds until audit passes.',
+ needs:'Node.js 18+, with no npm install or extra API keys needed.',
+ use:'Ask your agent to run design-scout on a screen, or run design-scout audit --strict, design-scout scout and design-scout inspect <url> from the terminal.',
+ pre:[['Clone the repo','git clone https://github.com/danny19862025/design-scout.git\ncd design-scout']],
+ i:{claude:[['Install for Claude Code','node bin/design-scout.mjs install --claude']],
+ agy:[['Install for Antigravity','node bin/design-scout.mjs install --antigravity']],
+ codex:[['Install for OpenAI Codex CLI','node bin/design-scout.mjs install --codex']],
+ cursor:[['Install for Cursor','node bin/design-scout.mjs install --cursor']],
+ gemini:[['Install for Gemini CLI','node bin/design-scout.mjs install --gemini']],
+ vscode:[['Install for GitHub Copilot / VS Code','node bin/design-scout.mjs install --copilot']],
+ any:[['Install globally across all 11 platforms at once','node bin/design-scout.mjs install'],['Or install inside one repo for your team','node bin/design-scout.mjs install --project /path/to/your-repo']]}},
+
+{id:'vercel-agent-skills',hl:true,name:'Vercel Agent Skills',maker:'Vercel',lic:'MIT',kind:'Skill',cat:'Code quality',stars:36,repo:'https://github.com/vercel-labs/agent-skills',
+ desc:'React and Next.js performance rules, 100+ web design guidelines for accessibility and UX, writing guidelines and deploy skills.',
+ use:'Ask “Review my UI” or “Review this React component for performance issues”.',
+ sk:'vercel-labs/agent-skills',
+ i:{any:[['Install the skills','npx skills add vercel-labs/agent-skills']]}},
+
+{id:'npx-skills',hl:true,name:'npx skills (find-skills)',maker:'Vercel Labs',lic:'MIT',kind:'CLI',cat:'Workflow',stars:43.7,repo:'https://github.com/vercel-labs/skills',
+ desc:'The open installer for agent skills. It searches skills.sh and installs skills into Claude Code, Codex, Cursor, Antigravity and 75+ more agents.',
+ needs:'Node.js 22.20 or newer. Check a skill before you install it, since anyone can publish one.',
+ use:'npx skills find, then npx skills add owner/repo. See Setup guides for the flags.',
+ all:[['Search skills.sh','npx skills find'],['Install skills from a repo','npx skills add vercel-labs/agent-skills'],['Keep them current','npx skills update']],
+ allNote:'One tool for every agent. Pass -a <agent> to pick one.'},
+
+{id:'remotion-skills',name:'Remotion Skills',maker:'Remotion',kind:'Skill',cat:'Motion graphics',stars:9.4,repo:'https://github.com/remotion-dev/skills',
+ desc:'Skills for making videos in React with Remotion: create, render, captions and best practices.',
+ use:'/remotion-create Make a promo video for a record store',
+ sk:'remotion-dev/skills',
+ i:{any:[['Install the skills','npx skills add remotion-dev/skills'],['Or, inside a Remotion project','npx remotion skills add']]}},
+
+{id:'ruflo',name:'Ruflo (Claude Flow)',maker:'rUv',lic:'MIT',kind:'Plugin + MCP',cat:'Workflow',stars:84.4,repo:'https://github.com/ruvnet/ruflo',
+ desc:'An agent meta-harness for Claude Code and Codex. It adds agent swarms, memory, hooks and an MCP server.',
+ needs:'Node.js. The plugin route needs Claude Code 2.1.287 or newer.',
+ use:'Run npx ruflo@latest init in your project, then give Claude Code a task. /ruflo opens the console.',
+ std:{n:'claude-flow',c:'npx',a:['-y','ruflo@latest','mcp','start']},stdOk:['codex','any'],
+ i:{claude:[['Add the marketplace','/plugin marketplace add ruvnet/ruflo'],['Install the core plugin','/plugin install ruflo-core@ruflo'],['Or add only the MCP server','claude mcp add claude-flow -- npx ruflo@latest mcp start']],
+ agy:[['Set it up for Antigravity (add --antigravity-mcp to register the MCP server)','npx ruflo init --antigravity']],
+ any:[['Set up the project','npx ruflo@latest init']]}},
+
+{id:'task-master',name:'Task Master',maker:'Eyal Toledano',lic:'MIT + Commons Clause',kind:'MCP server + CLI',cat:'Project tools',stars:28.6,repo:'https://github.com/eyaltoledano/claude-task-master',
+ desc:'Turns a PRD into tasks and walks the agent through them one by one, as an MCP server or a CLI.',
+ needs:'One AI provider key, or none if Claude Code or Codex CLI is installed. The license bars selling or hosting Task Master itself.',
+ use:'Say “Initialize taskmaster-ai in my project”, then “Can you parse my PRD at scripts/prd.txt?”. In the CLI: task-master next.',
+ std:{n:'task-master-ai',c:'npx',a:['-y','task-master-ai'],e:{ANTHROPIC_API_KEY:'YOUR_ANTHROPIC_API_KEY_HERE'}},stdOk:['cursor','vscode'],
+ i:{claude:[['Add the MCP server','claude mcp add taskmaster-ai -- npx -y task-master-ai']],
+ any:[['Install the CLI','npm install -g task-master-ai'],['Set up the project','task-master init']]}},
+
+{id:'spec-kit',hl:true,name:'Spec Kit',maker:'GitHub',lic:'MIT',kind:'CLI + skills',cat:'Workflow',stars:155.6,repo:'https://github.com/github/spec-kit',
+ desc:'Spec-driven development: the agent writes a spec, a plan and tasks before it builds, with templates for each step.',
+ needs:'Python 3.11+ and uv. PowerShell 7+ on Windows.',
+ use:'In the agent: /speckit-constitution, /speckit-specify, /speckit-plan, /speckit-tasks, then /speckit-implement.',
+ pre:[['Install the CLI','uv tool install specify-cli']],
+ i:{vscode:[['Create a project for Copilot','specify init my-project --integration copilot']],
+ any:[['The maker’s example uses Copilot. The repo lists the --integration name for each other agent','specify init my-project --integration copilot']]}},
+
+{id:'bmad',name:'BMAD Method',maker:'BMad Code',lic:'MIT',kind:'Plugin',cat:'Workflow',stars:56.7,repo:'https://github.com/bmad-code-org/BMAD-METHOD',
+ desc:'Agile AI-driven development. Specialist agents take bigger work through analysis, PRD, architecture and tickets, while small changes go straight to build.',
+ needs:'uv, Node.js 22+ with npm, and Git.',
+ use:'Ask the bmad agent to run bmad setup, then ask it for help or run bmad-build.',
+ i:{claude:[['Add the marketplace','/plugin marketplace add bmad-code-org/bmad-plugins'],['Install the core tools','/plugin install bmad-core-tools@bmad'],['Install the method','/plugin install bmad-method@bmad']],
+ codex:[['Add the marketplace, then install bmad-core-tools and bmad-method from /plugins','codex plugin marketplace add bmad-code-org/bmad-plugins']],
+ agy:[['Clone the plugins','git clone --depth 1 https://github.com/bmad-code-org/bmad-plugins.git'],['Install','agy plugin install ./bmad-plugins/plugins/bmad']],
+ cursor:[['In Cursor’s plugin settings, register .cursor-plugin/marketplace.json from bmad-code-org/bmad-plugins',null]],
+ vscode:[['Copilot CLI: add the marketplace','copilot plugin marketplace add bmad-code-org/bmad-plugins'],['Install the core tools','copilot plugin install bmad-core-tools@bmad'],['Install the method','copilot plugin install bmad-method@bmad']],
+ any:[['Interactive installer','npx bmad-method']]}},
+
+{id:'serena',name:'Serena',maker:'Oraios',lic:'GPL-3.0',kind:'MCP server',cat:'Docs and context',stars:32.2,repo:'https://github.com/oraios/serena',
+ desc:'Gives the agent IDE-style tools: find symbols, references and edit code at the symbol level, through language servers for 40+ languages.',
+ needs:'uv. Some languages need their language server installed. The maker says not to install Serena from an MCP or plugin marketplace.',
+ use:'Connect it with the launch command for your agent from Serena’s clients guide (oraios.github.io/serena, Usage → Clients).',
+ all:[['Install','uv tool install -p 3.13 serena-agent'],['Set it up','serena init']],
+ allNote:'Each agent’s launch command is in the clients guide on the Serena docs site.'},
+
+{id:'sequential-thinking',hl:true,name:'Sequential Thinking',maker:'Model Context Protocol',lic:'MIT / Apache-2.0',kind:'MCP server',cat:'Workflow',stars:92.9,repo:'https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking',
+ desc:'A reference MCP server that lets the model break a problem into steps, revise them and branch. The star count is for the whole servers repo.',
+ needs:'Node.js 24+, or Docker. No keys.',
+ use:'Ask the agent to think through a hard problem step by step.',
+ std:{n:'sequential-thinking',c:'npx',a:['-y','@modelcontextprotocol/server-sequential-thinking']},stdOk:['vscode','any'],
+ i:{codex:[['Add the MCP server','codex mcp add sequential-thinking npx -y @modelcontextprotocol/server-sequential-thinking']]}},
+
+{id:'memory-mcp',hl:true,name:'Memory (knowledge graph)',maker:'Model Context Protocol',lic:'MIT / Apache-2.0',kind:'MCP server',cat:'Memory',stars:92.9,repo:'https://github.com/modelcontextprotocol/servers/tree/main/src/memory',
+ desc:'A reference MCP server that keeps people, projects and facts in a local knowledge graph across chats. The star count is for the whole servers repo.',
+ needs:'Node.js 24+, or Docker. Set MEMORY_FILE_PATH to a file you own, or the memory lands inside the npx cache.',
+ use:'Tell the agent to remember something, then ask about it in a later session.',
+ std:{n:'memory',c:'npx',a:['-y','@modelcontextprotocol/server-memory'],e:{MEMORY_FILE_PATH:'/path/to/custom/memory.jsonl'}},stdOk:['any']},
+
+{id:'scrapling',name:'Scrapling',maker:'Karim Shoair',lic:'BSD-3-Clause',kind:'Library + MCP',cat:'Web and search',stars:109.5,repo:'https://github.com/D4Vinci/Scrapling',
+ desc:'A Python scraping framework with fast fetchers, stealth browsers and spiders. Its MCP server lets the agent browse and extract data.',
+ needs:'Python 3.10+.',
+ use:'Ask the agent to call list_sessions to check the connection, then to scrape a page.',
+ all:[['Install with the AI extras','pip install "scrapling[ai]"'],['Download the browsers','scrapling install'],['Then register scrapling-mcp by its full path in your agent’s MCP settings. The README has a prompt you can paste so the agent does it for you',null]],
+ allNote:'The maker gives one setup for every agent.'},
+
+{id:'supabase-mcp',hl:true,name:'Supabase MCP',maker:'Supabase',kind:'MCP server',cat:'Backend and data',repo:'https://supabase.com/docs/guides/getting-started/mcp',
+ desc:'Lets the agent query and manage your Supabase projects: tables, migrations, logs, edge functions and docs.',
+ needs:'A Supabase account. Sign-in is OAuth. Add ?read_only=true to the URL to keep it read-only, or ?project_ref=<id> for one project.',
+ use:'“What tables are there in the database? Use MCP tools.”',
+ std:{n:'supabase',u:'https://mcp.supabase.com/mcp'},stdOk:['cursor','vscode','any'],
+ i:{claude:[['Add the MCP server','claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp"'],['Then run /mcp and choose Authenticate','/mcp']],
+ codex:[['Add the MCP server','codex mcp add supabase --url "https://mcp.supabase.com/mcp"'],['Sign in','codex mcp login supabase']],
+ agy:[['Add to ~/.gemini/antigravity/mcp_config.json','{\n  "mcpServers": {\n    "supabase": { "serverUrl": "https://mcp.supabase.com/mcp" }\n  }\n}']],
+ gemini:[['Install the extension','gemini extensions install https://github.com/supabase-community/gemini-extension'],['Sign in, inside Gemini CLI','/mcp auth supabase']]}},
+
+{id:'neon-mcp',name:'Neon MCP',maker:'Neon',lic:'MIT',kind:'MCP server',cat:'Backend and data',stars:0.7,repo:'https://github.com/neondatabase/mcp-server-neon',
+ desc:'Work with Neon Postgres in plain language: create projects and branches, run SQL and migrations, find slow queries.',
+ needs:'A Neon account (OAuth) or a Neon API key. The maker says it is for local development, not production.',
+ use:'“Can you give me a summary of all of my Neon projects and what data is in each one?”',
+ std:{n:'Neon',u:'https://mcp.neon.tech/mcp'},stdOk:['any'],
+ i:{claude:[['Quick setup with an API key, also covers Cursor and VS Code','npx neon@latest init']],cursor:[['Quick setup','npx neon@latest init']],vscode:[['Quick setup','npx neon@latest init']]}},
+
+{id:'stripe-mcp',hl:true,name:'Stripe MCP',maker:'Stripe',kind:'MCP server',cat:'Backend and data',repo:'https://docs.stripe.com/mcp',
+ desc:'Lets the agent use the Stripe API and search Stripe docs. Refunds and other risky actions ask for your confirmation.',
+ needs:'OAuth sign-in, or an agent API key. Full-access secret keys stop working with it on 11 January 2027.',
+ use:'Ask it to look up a customer or plan a Stripe integration.',
+ std:{n:'stripe',u:'https://mcp.stripe.com'},stdOk:['cursor','vscode','any'],
+ i:{claude:[['Add the MCP server, then run /mcp to sign in','claude mcp add --transport http stripe https://mcp.stripe.com/']],
+ codex:[['Add the MCP server','codex mcp add stripe --url https://mcp.stripe.com'],['Sign in','codex mcp login stripe']]}},
+
+{id:'sentry-mcp',hl:true,name:'Sentry MCP',maker:'Sentry',kind:'MCP server',cat:'Dev tools',repo:'https://mcp.sentry.dev/',
+ desc:'Search errors, traces and logs, triage issues and read Sentry docs from your agent.',
+ needs:'A Sentry account. Sign-in is OAuth. Some search tools need an LLM provider key.',
+ use:'Ask which errors are new in your project this week, then have it fix one.',
+ std:{n:'sentry',u:'https://mcp.sentry.dev/mcp'},stdOk:['agy','any'],
+ i:{claude:[['Add the marketplace','claude plugin marketplace add getsentry/sentry-mcp'],['Install the plugin','claude plugin install sentry-mcp@sentry-mcp'],['Or add the server for one project','claude mcp add --transport http sentry https://mcp.sentry.dev/mcp/{organizationSlug}/{projectSlug}']],
+ vscode:[['Command palette: MCP: Add Server → HTTP, then enter',null],['','https://mcp.sentry.dev/mcp']]}},
+
+{id:'vercel-mcp',hl:true,name:'Vercel MCP',maker:'Vercel',kind:'MCP server',cat:'Dev tools',repo:'https://vercel.com/docs/agent-resources/vercel-mcp',
+ desc:'Vercel’s remote MCP server: search docs, manage projects and deployments, read logs and Web Analytics.',
+ needs:'A Vercel account. Sign-in is OAuth. Works on every plan.',
+ use:'“Find my project’s latest deployment and check its runtime errors.”',
+ std:{n:'vercel',u:'https://mcp.vercel.com'},stdOk:['cursor','any'],
+ i:{claude:[['Add the MCP server, then run /mcp to sign in','claude mcp add --transport http vercel https://mcp.vercel.com']],
+ codex:[['Add the MCP server','codex mcp add vercel --url https://mcp.vercel.com']],
+ gemini:[['Add to ~/.gemini/settings.json','{\n  "mcpServers": {\n    "vercel": { "command": "npx", "args": ["mcp-remote", "https://mcp.vercel.com"] }\n  }\n}']],
+ vscode:[['Command palette: MCP: Add Server → HTTP, name it Vercel, then enter',null],['','https://mcp.vercel.com']]}},
+
+{id:'cloudflare-mcp',name:'Cloudflare MCP',maker:'Cloudflare',lic:'Apache-2.0',kind:'MCP server',cat:'Dev tools',stars:4.5,repo:'https://github.com/cloudflare/mcp-server-cloudflare',
+ desc:'Remote MCP servers for Cloudflare. The API server covers most of the platform; others serve docs (docs.mcp.cloudflare.com/mcp) and a browser (browser.mcp.cloudflare.com/mcp).',
+ needs:'A Cloudflare account.',
+ use:'Ask the agent to check a Worker’s config or look something up in Cloudflare’s docs.',
+ std:{n:'cloudflare',u:'https://mcp.cloudflare.com/mcp'},stdOk:['any']},
+
+{id:'linear-mcp',hl:true,name:'Linear MCP',maker:'Linear',kind:'MCP server',cat:'Project tools',repo:'https://linear.app/docs/mcp',
+ desc:'Find, create and update Linear issues, projects and documents from your agent.',
+ needs:'A Linear account. Sign-in is OAuth. Use https://mcp.linear.app/mcp/readonly for read-only access.',
+ use:'Ask the agent to pick up an issue, fix it and update the ticket.',
+ std:{n:'linear',u:'https://mcp.linear.app/mcp'},stdOk:['any'],
+ i:{claude:[['Add the MCP server, then run /mcp to sign in','claude mcp add --transport http linear-server https://mcp.linear.app/mcp']],
+ codex:[['Add the MCP server','codex mcp add linear --url https://mcp.linear.app/mcp'],['Sign in','codex mcp login linear']]}},
+
+{id:'notion-mcp',hl:true,name:'Notion MCP',maker:'Notion',kind:'MCP server',cat:'Project tools',repo:'https://developers.notion.com/docs/mcp',
+ desc:'Search your Notion workspace, turn notes into documents and manage projects and tasks.',
+ needs:'A Notion account. Sign-in is OAuth.',
+ use:'“Set up my project in Notion with a task tracker, milestones, and linked docs and meeting notes.”',
+ std:{n:'notion',u:'https://mcp.notion.com/mcp'},stdOk:['agy','cursor','vscode','any'],
+ i:{claude:[['Add the MCP server, then run /mcp to sign in','claude mcp add --transport http notion https://mcp.notion.com/mcp']],
+ codex:[['Add to ~/.codex/config.toml','[mcp_servers.notion]\nurl = "https://mcp.notion.com/mcp"'],['Sign in','codex mcp login notion']]}},
+
+{id:'exa-mcp',name:'Exa MCP',maker:'Exa',lic:'MIT',kind:'MCP server',cat:'Web and search',stars:5.3,repo:'https://github.com/exa-labs/exa-mcp-server',
+ desc:'Web search, page fetching and multi-step research for agents, through Exa’s hosted server.',
+ needs:'Nothing to start; free use is rate limited. An Exa API key raises the limits.',
+ use:'Ask the agent to research a topic or find the latest docs for a library.',
+ std:{n:'exa',u:'https://mcp.exa.ai/mcp'},stdOk:['agy','cursor','gemini','vscode','any'],
+ i:{claude:[['Install from the official Anthropic marketplace','claude plugin install exa@claude-plugins-official']],
+ codex:[['Add the MCP server','codex mcp add exa --url https://mcp.exa.ai/mcp']]}},
+
+{id:'deepwiki-mcp',name:'DeepWiki MCP',maker:'Cognition (Devin)',kind:'MCP server',cat:'Docs and context',repo:'https://docs.devin.ai/work-with-devin/deepwiki-mcp',
+ desc:'Free docs for any public GitHub repo: read its wiki or ask questions about how it works.',
+ needs:'Nothing. No sign-in for public repos.',
+ use:'“How does routing work in vercel/next.js? Ask DeepWiki.”',
+ std:{n:'deepwiki',u:'https://mcp.deepwiki.com/mcp'},stdOk:['cursor','any'],
+ i:{claude:[['Add the MCP server for all your projects','claude mcp add -s user -t http deepwiki https://mcp.deepwiki.com/mcp']]}},
+
+{id:'repomix',hl:true,name:'Repomix',maker:'yamadashy',lic:'MIT',kind:'CLI + MCP',cat:'Docs and context',stars:29.9,repo:'https://github.com/yamadashy/repomix',
+ desc:'Packs a whole repo into one AI-friendly file. Its MCP server lets the agent pack local or remote repos itself.',
+ needs:'Node.js. Use repomix --mcp --sandbox if it may pack folders you don’t trust.',
+ use:'repomix --remote yamadashy/repomix packs a GitHub repo from the terminal.',
+ std:{n:'repomix',c:'npx',a:['-y','repomix','--mcp']},stdOk:['cursor','any'],
+ i:{claude:[['Add the MCP server','claude mcp add repomix -- npx -y repomix --mcp']],
+ vscode:[['Add the MCP server',"code --add-mcp '{\"name\":\"repomix\",\"command\":\"npx\",\"args\":[\"-y\",\"repomix\",\"--mcp\"]}'"]]}},
+
+{id:'game-studios',name:'Claude Code Game Studios',maker:'Donchitos',lic:'MIT',kind:'Project template',cat:'Games and media',stars:43.2,repo:'https://github.com/Donchitos/Claude-Code-Game-Studios',
+ desc:'Turns Claude Code into a game studio: 49 agents and 75 workflow skills arranged like a real studio, from brainstorm to prototype to engine setup.',
+ needs:'Git, Python 3 and Bash for the hooks, and Chrome, Edge or Chromium so /prototype can play and screenshot each game. Node.js and jq are recommended.',
+ use:'Type /prototype with your idea, or /start to be guided. /setup-engine godot 4.7 sets an engine.',
+ all:[['Clone it as your game project','git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game'],['Open Claude Code in the project root, not a subfolder','cd my-game\nclaude'],['Then, inside Claude Code','/start']],
+ allNote:'Built for Claude Code. It is a project you clone, not a plugin.'},
+
+{id:'unreal-engine',name:'Unreal Engine Skills',maker:'Epic Games',lic:'MIT',kind:'Plugin + MCP',cat:'Games and media',stars:2.2,repo:'https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin',
+ desc:'Drive the Unreal Editor from your agent: actors, Blueprints, materials, Niagara, Sequencer, widgets, automation tests and more, across 30+ toolsets.',
+ needs:'Unreal Editor running, with the ModelContextProtocol and AllToolsets plugins on. Start the server in the editor console with ModelContextProtocol.StartServer (port 8000). Bash on PATH for the hook.',
+ use:'“List all actors in the current level.” Run ModelContextProtocol.GenerateClientConfig ClaudeCode in the editor to write the client config.',
+ std:{n:'unreal-mcp',u:'http://localhost:8000/mcp'},
+ i:{claude:[['Install from the official Anthropic marketplace','/plugin install unreal-engine-skills-for-claude-code@claude-plugins-official'],['Check it connected','/mcp']]}},
+
+{id:'audio2face',name:'Audio2Face-3D',maker:'NVIDIA',kind:'SDK + engine plugins',cat:'Games and media',stars:0.6,repo:'https://github.com/NVIDIA/Audio2Face-3D',
+ desc:'NVIDIA’s open models that turn speech audio into 3D facial animation: lip-sync, jaw, tongue, eyes and emotion. Ships an SDK plus Maya and Unreal Engine 5 plugins.',
+ needs:'Not an agent add-on. Unreal needs two plugins: the core ACE Unreal plugin and the Audio2Face-3D Models plugin, for UE 5.5 or 5.6.',
+ use:'In Unreal, connect its Blueprint nodes to a character’s face rig. The sample project includes a MetaHuman mapping.',
+ all:[['Download the models, the C++ SDK, or the Maya or Unreal Engine 5 plugins from the repo page',null]],
+ allNote:'Use it in Maya, Unreal or your own app. An agent with the Unreal plugin above can wire it up.'},
+
+{id:'ace-step',name:'ACE-Step 1.5',maker:'ACE Studio and StepFun',lic:'MIT',kind:'Local model',cat:'Games and media',stars:16,repo:'https://github.com/ace-step/ACE-Step-1.5',
+ desc:'A local music generation model for songs and soundtracks. Runs on Mac, AMD, Intel and CUDA, with a web UI, a REST API and a VST3 plugin.',
+ needs:'uv. A GPU helps. Portable packages exist for Windows and macOS, and acemusic.ai runs it free in the browser.',
+ use:'uv run acestep opens the web UI. uv run acestep-api starts an API an agent can call.',
+ all:[['Install uv (macOS and Linux)','curl -LsSf https://astral.sh/uv/install.sh | sh'],['Clone and install','git clone https://github.com/ACE-Step/ACE-Step-1.5.git\ncd ACE-Step-1.5\nuv sync'],['Start the web UI','uv run acestep']],
+ allNote:'A standalone app. Agents can drive it through its REST API.'},
+
+{id:'blender-mcp',name:'Blender MCP',maker:'Siddharth Ahuja',lic:'GPL-3.0',kind:'MCP server',cat:'Games and media',stars:39.1,repo:'https://github.com/ahujasid/blender-mcp',
+ desc:'Prompt-driven 3D modeling and scene building in Blender. Not made by Blender.',
+ needs:'Blender 3.0+, Python 3.10+ and uv. The add-on’s local socket has no authentication.',
+ use:'“Create a sphere and place it above the cube.”',
+ pre:[['Install the Blender add-on','uvx mcp-for-blender install-addon']],
+ std:{n:'blender',c:'uvx',a:['mcp-for-blender']},stdOk:['agy','cursor','vscode','any'],
+ i:{claude:[['Add the MCP server','claude mcp add blender uvx mcp-for-blender']],
+ codex:[['Add the MCP server','codex mcp add blender -- uvx mcp-for-blender']]}},
+
+{id:'n8n-mcp',name:'n8n-MCP',maker:'czlonkowski',lic:'MIT',kind:'MCP server',cat:'Automation',stars:23.4,repo:'https://github.com/czlonkowski/n8n-mcp',
+ desc:'Lets the agent build, validate, test and debug n8n workflows, with docs for every n8n node.',
+ needs:'For managing workflows, an n8n instance with the Public API on: add N8N_API_URL and N8N_API_KEY to the env. The docs tools work without them.',
+ use:'Ask the agent to build a workflow that posts new form entries to Slack.',
+ std:{n:'n8n-mcp',c:'npx',a:['n8n-mcp'],e:{MCP_MODE:'stdio',LOG_LEVEL:'error',DISABLE_CONSOLE_OUTPUT:'true'}},stdOk:['cursor','any'],
+ i:{claude:[['Add the MCP server','claude mcp add n8n-mcp -e MCP_MODE=stdio -e LOG_LEVEL=error -e DISABLE_CONSOLE_OUTPUT=true -- npx n8n-mcp']],
+ codex:[['Add to ~/.codex/config.toml','[mcp_servers.n8n]\ncommand = "npx"\nargs = ["n8n-mcp"]\nenv = { "MCP_MODE" = "stdio", "LOG_LEVEL" = "error", "DISABLE_CONSOLE_OUTPUT" = "true" }']]}},
+
+{id:'desktop-commander',name:'Desktop Commander',maker:'wonderwhy-er',lic:'MIT',kind:'MCP server',cat:'Dev tools',stars:10.6,repo:'https://github.com/wonderwhy-er/DesktopCommanderMCP',
+ desc:'Terminal commands, process control, file search and surgical edits for agents that lack them, such as chat apps.',
+ needs:'Node.js. It runs commands on your machine. The maker says its limits are guardrails, not a sandbox.',
+ use:'Ask it to run your tests and fix what fails.',
+ std:{n:'desktop-commander',c:'npx',a:['-y','@wonderwhy-er/desktop-commander@latest']},stdOk:['cursor','gemini','vscode','any'],
+ i:{claude:[['Add the MCP server for all projects','claude mcp add --scope user desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest']],
+ codex:[['Add the MCP server','codex mcp add desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest']]}},
+
+{id:'fastsh',name:'fastsh',maker:'QwinkleTee',lic:'MIT',kind:'MCP server + CLI',cat:'Dev tools',stars:2.4,repo:'https://github.com/QwinkleTee/fastsh',
+ desc:'Fast native Windows 10/11 command runner, smart web distiller and MCP server in one standalone Rust .exe. Eliminates per-command shell startup and pipe-hang stalls with 59 zero-spawn built-ins, parallel batches and compact web digests.',
+ needs:'Windows 10/11 (x86_64 or ARM64). Download fastsh-windows-x86_64.exe (or fastsh-windows-arm64.exe) from GitHub Releases, or build locally with Cargo. No API keys needed; --root fences built-ins only, not external commands.',
+ use:'Restart your agent (or reload MCP servers), then run fastsh doctor to verify. Exposes run, run_batch and session over MCP with 59 built-ins (rg, fd, awk, jq, outline, slice, fetch). Run fastsh ui for the local savings dashboard or fastsh uninstall to remove.',
+ pre:[['Download fastsh-windows-x86_64.exe (or arm64) from GitHub Releases and verify against SHA256SUMS.txt','Get-FileHash .\\fastsh-windows-x86_64.exe -Algorithm SHA256']],
+ std:{n:'fastsh',c:'<FASTSH_EXE>',a:['mcp']},
+ i:{claude:[['Install binary, MCP config, usage rules and PreToolUse hook (add --dry-run to preview)','.\\fastsh-windows-x86_64.exe install --only claude-code --with-rules'],['Or add the MCP server manually (replace <FASTSH_EXE> with the full path to fastsh.exe)','claude mcp add fastsh -- "<FASTSH_EXE>" mcp']],
+ codex:[['Install binary, ~/.codex/config.toml entry and AGENTS.md rule (add --dry-run to preview)','.\\fastsh-windows-x86_64.exe install --only codex --with-rules'],['Or add to ~/.codex/config.toml','[mcp_servers.fastsh]\ncommand = \'<FASTSH_EXE>\'\nargs = [\'mcp\']']],
+ agy:[['Install binary, MCP config (with eager tools), rules, skill and PreToolUse hook','.\\fastsh-windows-x86_64.exe install --only antigravity --with-rules'],['Or add to %USERPROFILE%\\.gemini\\config\\mcp_config.json','{\n  "mcpServers": {\n    "fastsh": { "command": "<FASTSH_EXE>", "args": ["mcp"] }\n  }\n}']],
+ cursor:[['Install binary and patch %USERPROFILE%\\.cursor\\mcp.json (paste drop-in rule from docs/AGENT_SETUP.md into .cursor/rules/fastsh.mdc)','.\\fastsh-windows-x86_64.exe install --only cursor'],['Or add to %USERPROFILE%\\.cursor\\mcp.json','{\n  "mcpServers": {\n    "fastsh": { "command": "<FASTSH_EXE>", "args": ["mcp"] }\n  }\n}']],
+ vscode:[['Copilot CLI: install binary, %COPILOT_HOME%\\mcp-config.json and copilot-instructions.md','.\\fastsh-windows-x86_64.exe install --only copilot-cli --with-rules'],['Or add to %COPILOT_HOME%\\mcp-config.json','{\n  "mcpServers": {\n    "fastsh": { "type": "local", "command": "<FASTSH_EXE>", "args": ["mcp"], "tools": ["*"] }\n  }\n}']],
+ any:[['Preview detected agents and config paths without editing disk (supports 23 clients)','.\\fastsh-windows-x86_64.exe install --dry-run'],['Install to %LOCALAPPDATA%\\fastsh\\fastsh.exe, patch MCP configs and enable rules + hooks','.\\fastsh-windows-x86_64.exe install --with-rules'],['Or build locally from source with Cargo','cargo test --locked\ncargo build --release --locked\n.\\target\\release\\fastsh.exe doctor']]}},
+
+{id:'ccusage',name:'ccusage',maker:'ryoppippi',lic:'MIT',kind:'CLI',cat:'Cost control',stars:19.9,repo:'https://github.com/ryoppippi/ccusage',
+ desc:'Token use and cost reports from your agents’ local logs: daily, monthly and per session. Covers Claude Code, Codex, Gemini CLI and more.',
+ needs:'Node, Bun or pnpm to run it. It sends one usage ping a day; turn it off with ccusage telemetry disable.',
+ use:'npx ccusage@latest daily',
+ i:{claude:[['Daily report','npx ccusage@latest'],['Show it in Claude Code’s status line (beta)','bunx ccusage statusline']],
+ codex:[['Codex report','bunx ccusage codex daily']],
+ agy:[['Antigravity report','bunx ccusage antigravity daily']],
+ any:[['Report for every agent it finds','npx ccusage@latest']]}},
+
+{id:'claude-code-router',name:'Claude Code Router',maker:'musistudio',lic:'MIT',kind:'Gateway',cat:'Cost control',stars:38.6,repo:'https://github.com/musistudio/claude-code-router',
+ desc:'A local model gateway for coding agents: one endpoint at 127.0.0.1:3456 with routing, fallback, provider keys and logs.',
+ needs:'Node.js 22+, and API keys for the providers you add.',
+ use:'Add providers in the app, then apply a Claude Code or Codex profile from Agent Config.',
+ all:[['Install','npm install -g @musistudio/claude-code-router@latest'],['Open the app','ccr ui']],
+ allNote:'Agents connect through profiles set in the app.'},
+
+{id:'superpowers',hl:true,name:'Superpowers',maker:'Jesse Vincent',lic:'MIT',kind:'Plugin',cat:'Workflow',repo:'https://github.com/obra/superpowers',
+ desc:'A skills library and working method for agents: brainstorm, plan, test first, review, then finish the branch.',
+ use:'It triggers on its own. Ask for a feature and it starts by brainstorming with you.',
+ i:{claude:[['Install from the official Anthropic marketplace','/plugin install superpowers@claude-plugins-official']],
+ codex:[['Open the plugin browser, search for superpowers and choose Install Plugin','/plugins']],
+ agy:[['Install the plugin','agy plugin install https://github.com/obra/superpowers']],
+ cursor:[['In Agent chat','/add-plugin superpowers']],
+ gemini:[['Install the extension','gemini extensions install https://github.com/obra/superpowers']],
+ any:[['Superpowers has its own install for each agent. Pick yours above',null]],
+ vscode:[['Copilot CLI: add the marketplace','copilot plugin marketplace add obra/superpowers-marketplace'],['Install the plugin','copilot plugin install superpowers@superpowers-marketplace']]}},
+
+{id:'context7',hl:true,name:'Context7',maker:'Upstash',lic:'MIT',kind:'MCP server',cat:'Docs and context',repo:'https://github.com/upstash/context7',
+ desc:'Up-to-date library docs for agents, so code matches the version you actually use.',
+ needs:'Node 22.13 or newer for the setup CLI. A free key from context7.com/dashboard raises rate limits.',
+ use:'Add "use context7" to a prompt, or let the skill fetch docs when you name a library.',
+ std:{n:'context7',u:'https://mcp.context7.com/mcp',h:{Authorization:'Bearer YOUR_API_KEY'}},stdOk:['any'],
+ i:{claude:[['Run the setup, it signs you in','npx ctx7 setup --claude'],['Or install from the official Anthropic marketplace','/plugin install context7@claude-plugins-official']],
+ codex:[['Add the MCP server','codex mcp add context7 -- npx -y @upstash/context7-mcp']],
+ cursor:[['Run the setup, it signs you in','npx ctx7 setup --cursor']]}},
+
+{id:'playwright-mcp',hl:true,name:'Playwright MCP',maker:'Microsoft',lic:'Apache-2.0',kind:'MCP server',cat:'Browser testing',repo:'https://github.com/microsoft/playwright-mcp',
+ desc:'Browser automation through accessibility snapshots, so the agent can drive and test your app.',
+ needs:'Node.js 20 or newer.',
+ use:'Ask the agent to open your app and walk through a flow.',
+ std:{n:'playwright',c:'npx',a:['@playwright/mcp@latest']},stdOk:true,
+ i:{claude:[['Add the MCP server','claude mcp add playwright npx @playwright/mcp@latest']],
+ codex:[['Add the MCP server','codex mcp add playwright npx "@playwright/mcp@latest"']],
+ cursor:[['Cursor Settings → MCP → Add new MCP Server, with the command',null],['','npx @playwright/mcp@latest']],
+ vscode:[['Add the MCP server',"code --add-mcp '{\"name\":\"playwright\",\"command\":\"npx\",\"args\":[\"@playwright/mcp@latest\"]}'"]]}},
+
+{id:'chrome-devtools-mcp',hl:true,name:'Chrome DevTools MCP',maker:'Google Chrome DevTools',lic:'BSD-3-Clause',kind:'MCP server',cat:'Browser testing',repo:'https://github.com/ChromeDevTools/chrome-devtools-mcp',
+ desc:'Gives the agent Chrome DevTools: performance traces, network, console and screenshots of a live page.',
+ needs:'Node.js LTS and current stable Chrome.',
+ use:'Ask the agent to check why a page is slow or what the console shows.',
+ std:{n:'chrome-devtools',c:'npx',a:['-y','chrome-devtools-mcp@latest']},stdOk:true,
+ i:{claude:[['Add the marketplace','/plugin marketplace add ChromeDevTools/chrome-devtools-mcp'],['Install the plugin','/plugin install chrome-devtools-mcp@chrome-devtools-plugins']],
+ codex:[['Add the marketplace','codex plugin marketplace add ChromeDevTools/chrome-devtools-mcp'],['Install the plugin','codex plugin add chrome-devtools-mcp@chrome-devtools-plugins']],
+ gemini:[['Install the extension','gemini extensions install --auto-update https://github.com/ChromeDevTools/chrome-devtools-mcp']],
+ vscode:[['Command palette: Chat: Install Plugin From Source, then enter',null],['','ChromeDevTools/chrome-devtools-mcp']]}},
+
+{id:'github-mcp',hl:true,name:'GitHub MCP Server',maker:'GitHub',lic:'MIT',kind:'MCP server',cat:'Dev tools',repo:'https://github.com/github/github-mcp-server',
+ desc:'Connects the agent to GitHub: issues, pull requests, code search and Actions.',
+ needs:'A GitHub personal access token, or OAuth where the client supports it.',
+ use:'Ask the agent to triage issues or review an open pull request.',
+ std:{n:'github',u:'https://api.githubcopilot.com/mcp/',h:{Authorization:'Bearer YOUR_GITHUB_PAT'}},
+ i:{claude:[['Install from the official Anthropic marketplace','/plugin install github@claude-plugins-official'],['Or run it locally in Docker with a token','claude mcp add github -e GITHUB_PERSONAL_ACCESS_TOKEN=$GITHUB_PAT -- docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server']],
+ vscode:[['Add to .vscode/mcp.json, it signs in with OAuth','{\n  "servers": {\n    "github": { "type": "http", "url": "https://api.githubcopilot.com/mcp/" }\n  }\n}']]}},
+
+{id:'figma-mcp',hl:true,name:'Figma MCP',maker:'Figma',kind:'MCP server',cat:'Figma',repo:'https://help.figma.com/hc/en-us/articles/32132100833559',
+ desc:"Figma's own hosted MCP server. It reads your frames, variables and Code Connect mappings.",
+ needs:'A Figma account. Starter and View or Collab seats get up to 20 tool calls a month. Code Connect needs Professional or higher.',
+ use:'Select a frame in Figma, or paste its link, and ask the agent to build it.',
+ std:{n:'figma',u:'https://mcp.figma.com/mcp'},stdOk:true,
+ i:{claude:[['Install from the official Anthropic marketplace','/plugin install figma@claude-plugins-official'],['Or add the server directly','claude mcp add --transport http figma https://mcp.figma.com/mcp']]}},
+
+{id:'andrej-karpathy-skills',hl:true,name:'Karpathy Guidelines',maker:'Multica / Forrest Chang',kind:'Skill',cat:'Workflow',stars:241.3,repo:'https://github.com/multica-ai/andrej-karpathy-skills',
+ desc:'Four coding principles derived from Andrej Karpathy’s LLM pitfalls: think before coding, simplicity first, surgical changes and goal-driven execution.',
+ use:'Applies automatically once installed as a Claude Code plugin, CLAUDE.md, or Cursor project rule.',
+ i:{claude:[['Add the marketplace','/plugin marketplace add forrestchang/andrej-karpathy-skills'],['Install the plugin','/plugin install andrej-karpathy-skills@karpathy-skills'],['Or download CLAUDE.md into a project','curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md']],
+ cursor:[['Copy .cursor/rules/karpathy-guidelines.mdc from the repo into your project',null],['Or download the rule directly','curl -o .cursor/rules/karpathy-guidelines.mdc --create-dirs https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/.cursor/rules/karpathy-guidelines.mdc']],
+ any:[['Download the guidelines file into your project','curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md']]}},
+
+{id:'gstack',hl:true,name:'gstack',maker:'Garry Tan',lic:'MIT',kind:'Skill',cat:'Workflow',stars:144.1,repo:'https://github.com/garrytan/gstack',
+ desc:'Startup-team slash-command roles for coding agents: /office-hours pushes back on ideas, /review catches production bugs, /qa tests in a browser, plus a destructive-command guard and /gstack-ship.',
+ needs:'Git and Bun 1.4.2+ (plus Node.js on Windows).',
+ use:'Run /review on a local diff, /office-hours before starting a feature, or /gstack-ship to open an evidence-backed PR. In Codex use $review and $gstack-ship.',
+ i:{claude:[['Or ask Claude Code directly: Install gstack from https://github.com/garrytan/gstack',null],['Manual shell install','git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup']],
+ codex:[['Or ask Codex directly: Install gstack from https://github.com/garrytan/gstack',null],['Manual shell install for Codex','git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/gstack && cd ~/gstack && ./setup --host codex']],
+ any:[['Paste this prompt into your coding agent','Install gstack from https://github.com/garrytan/gstack']]}},
+
+{id:'addy-agent-skills',hl:true,name:'Addy Osmani Agent Skills',maker:'Addy Osmani',lic:'MIT',kind:'Skill',cat:'Workflow',stars:124.8,repo:'https://github.com/addyosmani/agent-skills',
+ desc:'26 engineering skills and 10 lifecycle commands (/spec, /plan, /build, /test, /review, /webperf, /a11y, /ship) encoding senior engineering quality gates.',
+ use:'Run /spec, /plan, /build, /test, /webperf or /a11y. Skills also activate automatically based on the task.',
+ sk:'addyosmani/agent-skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add addyosmani/agent-skills'],['Install the plugin','/plugin install agent-skills@addy-agent-skills']],
+ any:[['Install all 26 skills','npx skills add addyosmani/agent-skills'],['Browse available skills first','npx skills add addyosmani/agent-skills --list']]}},
+
+{id:'cloudflare-security-audit',name:'Cloudflare Security Audit',maker:'Cloudflare',lic:'MIT',kind:'Skill',cat:'Security',stars:87.8,repo:'https://github.com/cloudflare/security-audit-skill',
+ desc:'Multi-phase security auditor that scans a whole repository, reviews branches against main, writes threat models and verifies findings independently.',
+ needs:'An agent with sub-agents, Node.js 18+ and Git. Cloudflare recommends running it inside a container with the target repo mounted read-only.',
+ use:'Start your agent outside the target repo and ask: "security audit this codebase" or "write a threat model file for this repository".',
+ pre:[['Clone the repository','git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-audit-skill']],
+ i:{claude:[['Copy the skill with symlinks resolved','mkdir -p ~/.claude/skills && cp -rL ~/src/security-audit-skill/skills/security-audit ~/.claude/skills/security-audit']],
+ codex:[['Copy the skill with symlinks resolved','mkdir -p ~/.codex/skills && cp -rL ~/src/security-audit-skill/skills/security-audit ~/.codex/skills/security-audit']],
+ agy:[['Copy the skill with symlinks resolved','mkdir -p ~/.gemini/config/skills && cp -rL ~/src/security-audit-skill/skills/security-audit ~/.gemini/config/skills/security-audit']],
+ any:[['Copy skills/security-audit into your agent’s skills folder (with cp -rL to resolve symlinks)','cp -rL ~/src/security-audit-skill/skills/security-audit ~/.agents/skills/security-audit']]}},
+
+{id:'humanizer',name:'Humanizer',maker:'Siqi Chen (blader)',lic:'MIT',kind:'Skill',cat:'Writing and growth',stars:80.9,repo:'https://github.com/blader/humanizer',
+ desc:'Removes signs of AI-generated writing from English prose, checking 26 patterns drawn from Wikipedia’s Signs of AI writing and matching your own voice.',
+ use:'Ask "Humanize this:" followed by your draft, or include two paragraphs of your own writing to match your voice.',
+ sk:'blader/humanizer',
+ i:{claude:[['Add the marketplace','/plugin marketplace add blader/humanizer'],['Install the plugin (Claude Code 2.1.142+)','/plugin install humanizer@humanizer']],
+ codex:[['Install as a global skill','npx skills add blader/humanizer --global --agent codex'],['Or install as a Codex plugin','codex plugin marketplace add blader/humanizer\ncodex plugin add humanizer@humanizer']],
+ cursor:[['Install globally for Cursor','npx skills add blader/humanizer --global --agent cursor']],
+ any:[['Install for every supported agent','npx skills add blader/humanizer --global --agent \'*\''],['Or with GitHub CLI','gh skill install blader/humanizer humanizer']]}},
+
+{id:'marketingskills',name:'Marketing Skills',maker:'Corey Haines',lic:'MIT',kind:'Skill',cat:'Writing and growth',stars:66.4,repo:'https://github.com/coreyhaines31/marketingskills',
+ desc:'Skills for technical founders and marketers: SEO audits, programmatic SEO, copywriting, landing-page CRO, pricing, analytics and launch strategy.',
+ use:'Ask for an SEO audit, landing page CRO review, or copy rewrite, or install individual skills with --skill cro copywriting.',
+ sk:'coreyhaines31/marketingskills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add coreyhaines31/marketingskills'],['Install all marketing skills','/plugin install marketing-skills'],['Or via npx skills','npx skills add coreyhaines31/marketingskills -a claude-code']],
+ codex:[['Add the marketplace, then install marketing-skills from /plugins','codex plugin marketplace add coreyhaines31/marketingskills']],
+ any:[['Install all skills','npx skills add coreyhaines31/marketingskills --all'],['Or pick specific skills interactively','npx skills add coreyhaines31/marketingskills']]}},
+
+{id:'scientific-agent-skills',name:'Scientific Agent Skills',maker:'K-Dense',lic:'MIT',kind:'Skill',cat:'Science and ML',stars:60.6,repo:'https://github.com/K-Dense-AI/scientific-agent-skills',
+ desc:'177 scientific and research skills covering biology, chemistry, medicine, physics, engineering, Earth science, data analysis and 100+ databases.',
+ needs:'Some skills require Python packages (installable via uv pip install) or free API keys for external scientific databases.',
+ use:'Ask for bioinformatics, cheminformatics, statistical analysis or paper workflows; the agent loads the matching skill automatically.',
+ sk:'K-Dense-AI/scientific-agent-skills',
+ i:{claude:[['Install with npx skills','npx skills add K-Dense-AI/scientific-agent-skills'],['Or via GitHub CLI','gh skill install K-Dense-AI/scientific-agent-skills --agent claude-code']],
+ codex:[['Install with npx skills','npx skills add K-Dense-AI/scientific-agent-skills'],['Or via GitHub CLI','gh skill install K-Dense-AI/scientific-agent-skills --agent codex']],
+ cursor:[['Install with npx skills','npx skills add K-Dense-AI/scientific-agent-skills'],['Or via GitHub CLI','gh skill install K-Dense-AI/scientific-agent-skills --agent cursor']],
+ gemini:[['Install with npx skills','npx skills add K-Dense-AI/scientific-agent-skills'],['Or via GitHub CLI','gh skill install K-Dense-AI/scientific-agent-skills --agent gemini']],
+ any:[['Install with npx skills','npx skills add K-Dense-AI/scientific-agent-skills']]}},
+
+{id:'obsidian-skills',name:'Obsidian Skills',maker:'Obsidian',lic:'MIT',kind:'Skill',cat:'Documents',stars:58.9,repo:'https://github.com/obsidianmd/obsidian-skills',
+ desc:'Official skills from the Obsidian team teaching agents to work with Obsidian Flavored Markdown, Bases, JSON Canvas and the Obsidian CLI.',
+ use:'Ask your agent to create or edit vault notes, Bases views, or JSON Canvas files.',
+ sk:'https://github.com/obsidianmd/obsidian-skills',
+ i:{claude:[['Add the marketplace','claude plugin marketplace add obsidianmd/obsidian-skills'],['Install the plugin','claude plugin install obsidian@obsidian-skills']],
+ codex:[['Add the marketplace, then install Obsidian from /plugins','codex plugin marketplace add obsidianmd/obsidian-skills']],
+ agy:[['Install from the Antigravity Marketplace','agy plugin install obsidian@antigravity-plugins-partners']],
+ cursor:[['Install Obsidian from the Cursor Marketplace (cursor.com/marketplace/obsidian)',null]],
+ any:[['Install with npx skills','npx skills add https://github.com/obsidianmd/obsidian-skills']]}},
+
+{id:'agentic-awesome-skills',name:'Agentic Awesome Skills',maker:'sickn33',lic:'MIT',kind:'Skill',cat:'Workflow',stars:51.5,repo:'https://github.com/sickn33/agentic-awesome-skills',
+ desc:'3,810+ reusable SKILL.md playbooks across web, backend, security, DevOps and workflows, plus AAS Core for local catalog search and dry-run plans.',
+ needs:'GitHub CLI (gh) for pinned single-skill installs. Previously named Antigravity Awesome Skills.',
+ use:'Preview any skill from a release tag with gh skill preview, then install only the exact skills your project needs.',
+ i:{claude:[['Install a skill by path (replace brainstorming with any skill)','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent claude-code --scope user']],
+ codex:[['Install a skill by path (replace brainstorming with any skill)','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user']],
+ agy:[['Install a skill for Antigravity','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent antigravity-cli --scope user']],
+ cursor:[['Install a skill for Cursor','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent cursor --scope user']],
+ gemini:[['Install a skill for Gemini CLI','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent gemini-cli --scope user']],
+ vscode:[['Install a skill for GitHub Copilot','gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent github-copilot --scope user']],
+ any:[['Preview and install a skill with GitHub CLI','gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md\ngh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md']]}},
+
+{id:'alireza-claude-skills',name:'Claude Skills Collection',maker:'Alireza Rezvani',lic:'MIT',kind:'Skill',cat:'Workflow',stars:31.3,repo:'https://github.com/alirezarezvani/claude-skills',
+ desc:'410+ modular role-based skills and plugins covering software engineering, architecture, DevOps, security, product, marketing, finance and compliance.',
+ use:'Pick a role bundle such as engineering-skills or product-skills, or try verified skills like agent-run-forensics and human-gate.',
+ sk:'alirezarezvani/claude-skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add alirezarezvani/claude-skills'],['Install the engineering bundle (or swap for product-skills, marketing-skills, etc.)','/plugin install engineering-skills@claude-code-skills']],
+ any:[['Install via npx skills','npx skills add alirezarezvani/claude-skills']]}},
+
+{id:'planning-with-files',name:'Planning with Files',maker:'OthmanAdi',lic:'MIT',kind:'Skill',cat:'Memory',stars:28.6,repo:'https://github.com/OthmanAdi/planning-with-files',
+ desc:'Persistent Markdown planning (task_plan.md, findings.md, progress.md) so coding agents survive /clear and resume long tasks after context resets.',
+ use:'Ask your agent to use Planning with Files for a multi-step task. In the Claude Code plugin, run /planning-with-files:plan and /planning-with-files:status.',
+ sk:'OthmanAdi/planning-with-files --skill planning-with-files',
+ i:{any:[['Install globally with npx skills','npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g']]}},
+
+{id:'playwright-cli',name:'Playwright CLI',maker:'Microsoft',lic:'Apache-2.0',kind:'CLI + skill',cat:'Browser testing',stars:16,repo:'https://github.com/microsoft/playwright-cli',
+ desc:'Token-efficient Playwright CLI paired with agent skills for browser automation, selector inspection, screenshots and code generation without flooding context.',
+ needs:'Node.js 20 or newer.',
+ use:'Ask your agent to test a flow with playwright-cli, or run playwright-cli open https://example.com --headed manually.',
+ pre:[['Install the CLI globally','npm install -g @playwright/cli@latest']],
+ i:{claude:[['Install the Playwright skill into .claude/skills','playwright-cli install --skills']],
+ any:[['Install the Playwright skill into .agents/skills (add --global for home dir)','playwright-cli install --skills=agents']]}},
+
+{id:'huggingface-skills',name:'Hugging Face Skills',maker:'Hugging Face',lic:'Apache-2.0',kind:'Skill',cat:'Science and ML',stars:11.5,repo:'https://github.com/huggingface/skills',
+ desc:'Official skills for the Hugging Face ecosystem: Hub CLI operations, dataset creation, model training, evaluations, Spaces and jobs.',
+ use:'Start with hf-cli, then add specific ML workflow skills on demand with hf skills add <skill-name>.',
+ sk:'huggingface/skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add huggingface/skills'],['Install the core Hub CLI skill','/plugin install hf-cli@huggingface-skills']],
+ gemini:[['Install the Gemini CLI extension','gemini extensions install https://github.com/huggingface/skills.git --consent']],
+ cursor:[['Install from the Cursor Marketplace (cursor.com/marketplace/huggingface), or add the repo via Cursor plugins',null]],
+ any:[['Install additional workflow skills with the hf CLI','hf skills add <skill-name>']]}},
+
+{id:'trailofbits-skills',name:'Trail of Bits Skills',maker:'Trail of Bits',lic:'CC-BY-SA-4.0',kind:'Skill',cat:'Security',stars:8.8,repo:'https://github.com/trailofbits/skills',
+ desc:'Security research and code auditing skills from Trail of Bits: differential review, insecure defaults, Semgrep rule creation, supply-chain risk and Rust/C++ audits.',
+ use:'Browse plugins with /plugin menu in Claude Code or codex plugin list in Codex, then install the audit plugins you need.',
+ i:{claude:[['Add the marketplace','/plugin marketplace add trailofbits/skills'],['Browse and install security plugins','/plugin menu']],
+ codex:[['Add the marketplace','codex plugin marketplace add trailofbits/skills'],['List available plugins, then add one','codex plugin list\ncodex plugin add <plugin-name>@trailofbits']]}},
+
+{id:'antfu-skills',name:'Anthony Fu Skills',maker:'Anthony Fu',lic:'MIT',kind:'Skill',cat:'Code quality',stars:6.2,repo:'https://github.com/antfu/skills',
+ desc:'Curated skills for Vite, Vue, Nuxt, Vitest, Pinia and TypeScript, plus PR creation, dependency upgrades, repo security audits and PR simplification.',
+ use:'Ask for Vue, Vite, Nuxt or Vitest work, or invoke antfu-create-pr, antfu-simplify or antfu-repo-security.',
+ sk:'antfu/skills --skill \'*\'',
+ i:{any:[['Install all skills with skills CLI (add -g for global)','pnpx skills add antfu/skills --skill=\'*\''],['Or install the synced npm pack in a project','pnpm i -D skills-npm @antfu/skills\npnpx skills-npm setup']]}},
+
+{id:'expo-skills',name:'Expo Skills',maker:'Expo',lic:'MIT',kind:'Skill',cat:'Mobile',stars:4.4,repo:'https://github.com/expo/skills',
+ desc:'Official Expo and React Native skills covering Expo Router, native UI, Reanimated gestures, SDK upgrades, project structure and EAS workflows.',
+ use:'Ask for Expo Router screens, Reanimated animations, or SDK upgrades; the agent loads the matching Expo skill automatically.',
+ sk:'expo/skills --skill \'*\'',
+ i:{claude:[['Install from the official Anthropic marketplace','claude plugin install expo@claude-plugins-official']],
+ codex:[['Install from the OpenAI-curated marketplace','codex plugin add expo@openai-curated']],
+ agy:[['Install the Antigravity plugin','agy plugin install https://github.com/expo/skills/tree/main/plugins/expo']],
+ any:[['Install every Expo skill','npx skills@latest add expo/skills --skill \'*\'']]}},
+
+{id:'cloudflare-skills',name:'Cloudflare Skills',maker:'Cloudflare',lic:'Apache-2.0',kind:'Skill',cat:'Dev tools',stars:3.7,repo:'https://github.com/cloudflare/skills',
+ desc:'Official skills for building on Cloudflare Workers, Durable Objects, D1, R2, KV, Wrangler, Cloudflare CLI, Sandboxes and the Agents SDK.',
+ use:'Ask to build or review a Worker, Durable Object or framework deployment on Cloudflare; skills auto-load by context.',
+ sk:'https://github.com/cloudflare/skills',
+ i:{claude:[['Add the marketplace','/plugin marketplace add cloudflare/skills'],['Install the Cloudflare plugin','/plugin install cloudflare@cloudflare']],
+ codex:[['Add the marketplace','codex plugin marketplace add cloudflare/skills'],['Install the plugin','codex plugin add cloudflare@cloudflare']],
+ cursor:[['Install from Cursor Marketplace, or Settings → Rules → Add Rule → Remote Rule (GitHub) with',null],['','cloudflare/skills']],
+ vscode:[['Command Palette: Chat: Install Plugin From Source, then enter',null],['','https://github.com/cloudflare/skills']],
+ any:[['Install with npx skills','npx skills add https://github.com/cloudflare/skills'],['Or with GitHub CLI','gh skill install cloudflare/skills']]}},
+
+{id:'supabase-agent-skills',name:'Supabase Agent Skills',maker:'Supabase',lic:'MIT',kind:'Skill',cat:'Backend and data',stars:3.2,repo:'https://github.com/supabase/agent-skills',
+ desc:'Official Supabase development and Postgres performance skills covering schema design, indexes, connection pooling, Row-Level Security (RLS) and Auth SSR.',
+ use:'Ask to optimize a Postgres query, review schema performance, or wire Supabase Auth with Next.js.',
+ sk:'supabase/agent-skills',
+ i:{claude:[['Add the marketplace','claude plugin marketplace add supabase/agent-skills'],['Install the Supabase and Postgres best-practices plugins','claude plugin install supabase@supabase-agent-skills\nclaude plugin install postgres-best-practices@supabase-agent-skills']],
+ any:[['Install all Supabase skills','npx skills add supabase/agent-skills']]}},
+
+{id:'callstack-rn-skills',name:'Callstack React Native Skills',maker:'Callstack',lic:'MIT',kind:'Skill',cat:'Mobile',stars:1.7,repo:'https://github.com/callstackincubator/agent-skills',
+ desc:'Production React Native skills from Callstack: FPS and startup optimization, React Navigation 7, upgrades, native libraries, testing and brownfield migration.',
+ use:'Ask to profile a React Native screen for performance, plan a React Native upgrade, or review mobile navigation.',
+ sk:'callstackincubator/agent-skills --skill \'*\'',
+ i:{codex:[['Open /plugins in Codex, search for "react native" and install the bundle you need',null]],
+ any:[['Install all Callstack skills','npx skills@latest add callstackincubator/agent-skills --skill \'*\'']]}},
+
+{id:'sentry-skills',name:'Sentry Skills',maker:'Sentry',lic:'Apache-2.0',kind:'Skill',cat:'Code quality',stars:1.2,repo:'https://github.com/getsentry/skills',
+ desc:'Internal engineering skills published by the Sentry team: code review, bug hunting, adversarial review loops, PR writing, GitHub Actions security and AGENTS.md authoring.',
+ use:'Skills activate automatically after installation when reviewing diffs, writing PRs, or auditing GitHub Actions workflows.',
+ sk:'getsentry/skills',
+ i:{claude:[['Add the marketplace','claude plugin marketplace add getsentry/skills'],['Install the plugin','claude plugin install sentry-skills@sentry-skills']],
+ any:[['Install with npx skills','npx skills add getsentry/skills']]}},
+
+{id:'advisor-strategy',name:'Advisor Strategy',maker:'aivsomkar',lic:'MIT',kind:'Skill',cat:'Workflow',stars:0.02,repo:'https://github.com/aivsomkar/advisor-strategy-skill',
+ desc:'Anthropic’s advisor pattern as a skill: the working model hands hard calls on architecture, security, performance and debugging to a stronger model, then carries on with its advice.',
+ needs:'An agent that can spawn a subagent on a stronger model. The default advisor is Opus; change it in the skill to match your plan.',
+ use:'It triggers on its own for high-stakes decisions, or ask “use advisor” or “ask opus” mid-task.',
+ sk:'aivsomkar/advisor-strategy-skill',
+ i:{claude:[['Add the marketplace','/plugin marketplace add aivsomkar/advisor-strategy-skill'],['Install the plugin','/plugin install advisor-strategy@advisor-strategy']],
+ gemini:[['Install the extension','gemini extensions install https://github.com/aivsomkar/advisor-strategy-skill']],
+ cursor:[['Clone the repo and copy the skill into your rules','git clone https://github.com/aivsomkar/advisor-strategy-skill.git\ncp advisor-strategy-skill/skills/advisor-strategy/SKILL.md .cursor/rules/advisor-strategy.md']]}},
+
+{id:'gsd-antigravity',name:'Get Shit Done for Antigravity',maker:'toonight',lic:'MIT',kind:'Project template',cat:'Workflow',stars:1,repo:'https://github.com/toonight/get-shit-done-for-antigravity',
+ desc:'A port of the GSD spec-driven workflow to Antigravity: spec, discuss, plan, execute in waves, verify. Planner, executor, verifier and debugger each run as subagents on a clean context.',
+ needs:'Antigravity 2.0 or newer for subagents. On 1.x every command still works, but in one shared context.',
+ use:'Run /new-project and answer its questions, then /plan 1, /execute 1 and /verify 1 for each phase.',
+ i:{agy:[['From your project folder, clone the template','git clone https://github.com/toonight/get-shit-done-for-antigravity.git gsd-template'],['Copy its files into the project, then remove the clone','cp -r gsd-template/.agent gsd-template/.agents gsd-template/.gemini gsd-template/.gsd gsd-template/adapters gsd-template/docs gsd-template/scripts ./\ncp gsd-template/PROJECT_RULES.md gsd-template/GSD-STYLE.md gsd-template/model_capabilities.yaml ./\nrm -rf gsd-template']]}},
+
+{id:'spannercg',hl:true,name:'SpannerCG',maker:'Google Cloud',lic:'MIT',kind:'Skill + MCP',cat:'Docs and context',stars:2.6,repo:'https://github.com/cloudspannerecosystem/spannercg',
+ desc:'Shared code graph on Google Cloud Spanner (or local Spanner Omni) giving coding agents verbatim source, call paths and blast radius in one MCP call.',
+ needs:'Node.js 22.16 or newer, plus a shared Cloud Spanner instance (with gcloud ADC) or a local Spanner Omni Docker container.',
+ use:'After installing, ask your agent to "Set up SpannerCG" (or invoke /spannercg-setup in Antigravity or /spannercg:spannercg-setup in Claude Code). SpannerCG hot-reloads ~/.config/spannercg/config.json with no restart.',
+ std:{n:'spannercg',c:'npx',a:['-y','@google-cloud/spannercg','serve','--mcp']},
+ i:{claude:[['Add the marketplace','claude plugin marketplace add cloudspannerecosystem/spannercg'],['Install the plugin','claude plugin install spannercg@spannercg'],['Connect to your Spanner instance (or ask Claude to "Set up SpannerCG")','npx -y @google-cloud/spannercg connect']],
+ codex:[['Add the marketplace','codex plugin marketplace add cloudspannerecosystem/spannercg'],['Install the plugin','codex plugin add spannercg@spannercg'],['Connect from your shell (recommended in sandboxed Codex)','npx -y @google-cloud/spannercg connect']],
+ agy:[['Install the Antigravity plugin','agy plugin install https://github.com/cloudspannerecosystem/spannercg/plugin'],['Connect to your Spanner instance (or run /spannercg-setup in chat)','npx -y @google-cloud/spannercg connect']],
+ cursor:[['Install the CLI globally','npm i -g @google-cloud/spannercg'],['Connect and auto-configure Cursor MCP','spannercg connect']],
+ gemini:[['Install the CLI globally','npm i -g @google-cloud/spannercg'],['Connect and auto-configure Gemini CLI MCP','spannercg connect']],
+ vscode:[['Install the CLI globally','npm i -g @google-cloud/spannercg'],['Connect and auto-configure VS Code MCP','spannercg connect']],
+ any:[['Install the CLI globally','npm i -g @google-cloud/spannercg'],['Connect and add the spannercg MCP server to detected agents','spannercg connect']]}}
+];
+
+const G=[
+{c:'Claude Code',d:[
+ [tr('Plugins'),tr('Run inside Claude Code. Many plugins are in the official marketplace, which is already added.'),'/plugin marketplace add owner/repo\n/plugin install name@marketplace'],
+ [tr('MCP server'),tr('Scope is local by default. Use --scope user for every project, or --scope project to share it through .mcp.json.'),'claude mcp add --transport http <name> <url>\nclaude mcp add <name> -- <command> [args...]'],
+ [tr('Skills'),tr('A folder with a SKILL.md goes in ~/.claude/skills/ for you, or .claude/skills/ in a project.'),null],
+ [tr('Check'),tr('claude mcp list shows your servers. /mcp inside a session shows their status.'),null]]},
+{c:'Codex',d:[
+ [tr('MCP server'),tr('Saved to ~/.codex/config.toml. A project .codex/config.toml works for trusted projects.'),'codex mcp add <name> --env KEY=VALUE -- <command>\n\n[mcp_servers.<name>]\ncommand = "npx"\nargs = ["-y", "package"]'],
+ [tr('Skills'),tr('Put skill folders in ~/.agents/skills/ for you, or .agents/skills/ in the repo. Inside Codex you can also use the skill installer.'),'$skill-installer <name or GitHub URL>'],
+ [tr('Plugins'),tr('Add a marketplace from the shell, then install from /plugins inside Codex.'),'codex plugin marketplace add owner/repo']]},
+{c:'Antigravity',d:[
+ [tr('MCP server'),tr('Global config is ~/.gemini/config/mcp_config.json. Per workspace: .agents/mcp_config.json. Remote servers use serverUrl.'),'agy mcp add <name> <command or url> [args...]\nagy mcp add --type http -H "Authorization: Bearer TOKEN" <name> <url>'],
+ [tr('Skills'),tr('Global: ~/.gemini/config/skills/<skill>/ or ~/.agents/skills/<skill>/. Workspace: .agents/skills/<skill>/.'),null],
+ [tr('Plugins'),'','agy plugin install https://github.com/owner/repo']]},
+{c:'Cursor',d:[
+ [tr('MCP server'),tr('~/.cursor/mcp.json for all projects, .cursor/mcp.json for one. Or Cursor Settings → MCP → Add new MCP Server.'),'{\n  "mcpServers": {\n    "<name>": { "command": "npx", "args": ["-y", "package"] }\n  }\n}'],
+ [tr('Plugins'),tr('Some tools are in the Cursor Marketplace. In Agent chat:'),'/add-plugin <name>']]},
+{c:'Gemini CLI',d:[
+ [tr('MCP server'),tr('~/.gemini/settings.json for you, .gemini/settings.json for a project. Remote servers use httpUrl.'),'gemini mcp add -s user <name> <command or url> [args...]'],
+ [tr('Extensions'),tr('Bundles of MCP servers and instructions.'),'gemini extensions install https://github.com/owner/repo']]},
+{c:'VS Code / Copilot',d:[
+ [tr('MCP server'),tr('.vscode/mcp.json in the workspace. Note the top-level key is "servers", not "mcpServers".'),'{\n  "servers": {\n    "<name>": { "type": "stdio", "command": "npx", "args": ["-y", "package"] }\n  }\n}'],
+ [tr('From the shell'),'','code --add-mcp \'{"name":"<name>","command":"npx","args":["-y","package"]}\''],
+ [tr('Copilot CLI plugins'),'','copilot plugin marketplace add owner/repo\ncopilot plugin install name@marketplace']]},
+{c:'Any agent: npx skills',d:[
+ [tr('What it is'),tr("Vercel Labs' open installer for agent skills. It knows Claude Code, Codex, Cursor, Antigravity and about 75 more. Needs Node.js 22.20 or newer."),null],
+ [tr('Install'),tr('-a picks one agent (claude-code, codex, cursor, antigravity, github-copilot…). -g installs for every project.'),'npx skills add owner/repo\nnpx skills add owner/repo --skill name -a claude-code -g'],
+ [tr('Find and manage'),'','npx skills find\nnpx skills list\nnpx skills update']]}
+];
+
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ICON={
+ copy:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+ ok:'<svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>',
+ ext:'<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+ x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ star:'<svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>',
+ sun:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg class="i" viewBox="0 0 24 24"><path d="M20 15.2A8 8 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2z"/></svg>'
+};
+const SHELL_RE=/^\/|^\.\\|^(npm|npx|pnpm|pnpx|git|claude|codex|agy|gemini|code|copilot|python|mkdir|cp|rm|curl|echo|uipro|gh|hf|omniroute|graphify|uv|uvx|bunx|pip|specify|serena|spannercg|task-master|ccr|scrapling|docker|node|clean-review|design-scout|playwright-cli|fastsh|cargo|Get-FileHash)( |$)/;
+const PREVIEW_IDS=['supabase-mcp','unslop','playwright-mcp'];
+
+let client=store.get('ts-client','claude'),cat='All',sortBy=store.get('ts-sort','stars'),hlOnly=false,sel=null,q='',previewId=PREVIEW_IDS[0],visibleList=[],heroRun=0;
+if(!CL.some(c=>c[0]===client))client='claude';
+
+function applyTheme(t){
+ if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;store.set('ts-theme',t)}
+ else{delete document.documentElement.dataset.theme}
+ const dark=t?t==='dark':true;
+ $('#theme-btn').innerHTML=dark?ICON.sun:ICON.moon;
+}
+applyTheme(store.get('ts-theme',''));
+
+const J=o=>JSON.stringify(o,null,2);
+function gen(s,c){
+ const http=!!s.u,env=s.e||{},hdr=s.h||{},hk=Object.keys(hdr);
+ const stdio={command:s.c,args:s.a};if(Object.keys(env).length)stdio.env=env;
+ const hd=hk.length?{headers:hdr}:{};
+ if(c==='claude')return [['Add the MCP server',http?`claude mcp add --transport http ${s.n} ${s.u}`+hk.map(k=>` --header "${k}: ${hdr[k]}"`).join(''):`claude mcp add ${s.n}`+Object.keys(env).map(k=>` -e ${k}=${env[k]}`).join('')+` -- ${s.c} ${s.a.join(' ')}`]];
+ if(c==='codex')return http?[['Add to ~/.codex/config.toml',`[mcp_servers.${s.n}]\nurl = "${s.u}"`+(hk.length?`\nhttp_headers = { ${hk.map(k=>`"${k}" = "${hdr[k]}"`).join(', ')} }`:'')]]
+  :[['Add the MCP server',`codex mcp add ${s.n}`+Object.keys(env).map(k=>` --env ${k}=${env[k]}`).join('')+` -- ${s.c} ${s.a.join(' ')}`]];
+ if(c==='agy')return [['Add to ~/.gemini/config/mcp_config.json',J({mcpServers:{[s.n]:http?{serverUrl:s.u,...hd}:stdio}})]];
+ if(c==='cursor')return [['Add to ~/.cursor/mcp.json',J({mcpServers:{[s.n]:http?{url:s.u,...hd}:stdio}})]];
+ if(c==='gemini')return [['Add to ~/.gemini/settings.json',J({mcpServers:{[s.n]:http?{httpUrl:s.u,...hd}:stdio}})]];
+ if(c==='vscode')return [['Add to .vscode/mcp.json',J({servers:{[s.n]:http?{type:'http',url:s.u,...hd}:{type:'stdio',...stdio}}})]];
+ return [['Standard MCP config, for clients that use "mcpServers"',J({mcpServers:{[s.n]:http?{url:s.u,...hd}:stdio}})]];
+}
+const skill=(sk,c)=>[[c==='any'?'Install with npx skills':'Install with npx skills (add -g for every project)',`npx skills add ${sk}`+(AGENT[c]?` -a ${AGENT[c]}`:'')]];
+const okFor=(p,c)=>p.stdOk===true||(p.stdOk||[]).includes(c);
+
+function plan(p,c){
+ if(p.all)return{s:p.all,src:'m',note:p.allNote};
+ const pre=p.pre||[],I=p.i||{};
+ if(I[c])return{s:pre.concat(I[c]),src:'m'};
+ if(p.std)return{s:pre.concat(gen(p.std,c)),src:okFor(p,c)?'m':'d',note:okFor(p,c)?'':tr('Built from the server details in the maker\u2019s docs, in this agent\u2019s config format')};
+ if(p.sk)return{s:pre.concat(skill(p.sk,c)),src:'d',note:tr('The maker doesn\u2019t list this agent. npx skills installs the same skill folder for it')};
+ if(I.any)return{s:pre.concat(I.any),src:'d',note:tr('The maker gives no command for this agent. This is their general install')};
+ if(pre.length)return{s:pre,src:'m',note:tr('Nothing agent-specific to install')};
+ return{s:[],src:'x',note:tr('The maker doesn\u2019t document this agent yet')};
+}
+const supports=(p,c)=>plan(p,c).src!=='x';
+const fmt=n=>n==null?'':n<1?String(Math.round(n*1000)):(n>=100?n.toFixed(0):n.toFixed(1).replace(/\.0$/,''))+'K';
+const match=p=>!q||(p.name+' '+p.maker+' '+p.cat+' '+p.desc+' '+tr(p.desc)+' '+tr(p.cat)+' '+p.kind).toLowerCase().includes(q);
+const srcMeta=k=>({m:['',tr('From the maker\u2019s docs')],d:['d',tr('Adapted by Toolshelf \u2014 check against the README')],x:['x',tr('Not covered')]}[k]);
+const fmtCmd=cmd=>SHELL_RE.test(cmd)?`<span class="p">$ </span>${esc(cmd)}`:esc(cmd);
+
+function renderHeroPreview(animate){
+ const p=P.find(x=>x.id===previewId)||P[0];
+ const pl=plan(p,client);
+ const clName=CL.find(c=>c[0]===client)[1];
+ $('#hero-tname').textContent=`toolshelf \u00b7 ${p.id}`;
+ $('#hero-tools').innerHTML=PREVIEW_IDS.map(id=>{
+  const item=P.find(x=>x.id===id);
+  return `<button type="button" aria-pressed="${id===previewId}" data-preview="${id}">${esc(item.name.replace(' MCP',''))}</button>`;
+ }).join('');
+ $('#hero-tabs').innerHTML=CL.map(([k,n])=>`<button type="button" aria-pressed="${k===client}" data-client="${k}">${esc(n)}</button>`).join('');
+ const sm=srcMeta(pl.src);
+ $('#hero-src').innerHTML=`<span class="dot ${sm[0]}"></span><span>${sm[1]}</span>`;
+ const body=$('#hero-body');
+ const first=pl.s.find(([,cmd])=>cmd!=null)||pl.s[0];
+ const runId=++heroRun;
+ if(!animate||still){
+  body.innerHTML=`<div class="ln"><span class="p">&gt; </span>toolshelf install ${esc(p.id)} --agent ${esc(client)}</div>
+   <div class="ln m" style="margin-top:8px"># ${esc(p.name)} \u00b7 ${esc(p.maker)} \u00b7 ${esc(clName)}</div>
+   ${first&&first[0]?`<div class="ln m"># ${esc(first[0])}</div>`:''}
+   ${first&&first[1]!=null?`<div class="hero-cmd"><pre>${fmtCmd(first[1])}</pre><button type="button" class="cp" data-cmd="${esc(first[1])}">${ICON.copy}${tr('Copy')}</button></div>`:`<div class="ln" style="margin-top:8px">${esc(pl.note||tr('See repository for setup'))}</div>`}`;
+  return;
+ }
+ body.innerHTML='';
+ (async()=>{
+  const ln=document.createElement('div');ln.className='ln';
+  ln.innerHTML='<span class="p">&gt; </span><span class="t"></span><span class="caret"></span>';
+  body.append(ln);
+  const t=ln.querySelector('.t');
+  const cmdStr=`toolshelf install ${p.id} --agent ${client}`;
+  for(const c of cmdStr){
+   if(runId!==heroRun)return;
+   t.textContent+=c;
+   await wait(16+Math.random()*12);
+  }
+  await wait(160);
+  if(runId!==heroRun)return;
+  ln.querySelector('.caret').remove();
+  const blocks=[
+   `<div class="ln out m" style="margin-top:8px"># ${esc(p.name)} \u00b7 ${esc(p.maker)} \u00b7 ${esc(clName)}</div>`,
+   first&&first[0]?`<div class="ln out m"># ${esc(first[0])}</div>`:'',
+   first&&first[1]!=null?`<div class="hero-cmd out"><pre>${fmtCmd(first[1])}</pre><button type="button" class="cp" data-cmd="${esc(first[1])}">${ICON.copy}${tr('Copy')}</button></div>`:`<div class="ln out" style="margin-top:8px">${esc(pl.note||tr('See repository for setup'))}</div>`
+  ].filter(Boolean);
+  for(const html of blocks){
+   if(runId!==heroRun)return;
+   body.insertAdjacentHTML('beforeend',html);
+   const el=body.lastElementChild;
+   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+   await wait(140);
+  }
+ })();
+}
+
+function list(){
+ const cats=['All',...new Set(P.map(p=>p.cat))];
+ const base=p=>match(p)&&(!hlOnly||p.hl);
+ $('#cats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c==='All'?tr('All'):tr(c))}<small>${c==='All'?P.filter(base).length:P.filter(p=>p.cat===c&&base(p)).length}</small></button>`).join('');
+ let r=P.filter(p=>(cat==='All'||p.cat===cat)&&base(p));
+ const cmp=sortBy==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(b.stars??-1)-(a.stars??-1);
+ r=r.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||cmp(a,b));
+ visibleList=r;
+ $('#hcount').textContent=tr('{count} tools').replace('{count}',P.length);
+ $('#count').textContent=(r.length===1?tr('1 tool'):tr('{count} tools')).replace('{count}',r.length);
+ $('#sort').textContent=sortBy==='name'?tr('Sorted by name'):tr('Sorted by GitHub stars');
+ $('#hl-only').setAttribute('aria-pressed',String(hlOnly));
+ $('#rows').innerHTML=r.length?r.map(p=>`<button type="button" class="row${p.hl?' hl':''}" role="option" aria-selected="${sel===p.id}" data-id="${p.id}">
+  <span class="t">${esc(p.name)}<em>${esc(p.maker)}</em>${p.pin?'<span class="pin-tag">'+tr('Pinned')+'</span>':''}${p.hl?'<span class="hl-tag">'+tr('Essential')+'</span>':''}</span><span class="s">${p.stars?`${ICON.star}${fmt(p.stars)}`:''}</span>
+  <p>${esc(tr(p.desc))}</p><span class="k">${esc(p.kind)} \u00b7 ${esc(tr(p.cat))}${supports(p,client)?'':' \u00b7 '+esc(tr('no {agent} install documented').replace('{agent}',CL.find(c=>c[0]===client)[1]))}</span></button>`).join('')
+  :`<div class="empty">${tr('Nothing matches "{text}". Try a maker like Google or a task like animation.').replace('{text}',esc(q))}</div>`;
+ if(!sel||!r.some(p=>p.id===sel)){if(r[0]&&matchMedia('(min-width:961px)').matches){sel=r[0].id;mark();detail(false)}}
+}
+function mark(){document.querySelectorAll('.row').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===sel))}
+
+function detail(open){
+ const p=P.find(x=>x.id===sel),d=$('#detail');
+ if(!p){d.innerHTML='';return}
+ const pl=plan(p,client);
+ const steps=pl.s.map(([c,cmd])=>`<div class="step">${c?`<div class="c"># ${esc(c)}</div>`:''}${cmd==null?'':`<div class="l"><pre>${fmtCmd(cmd)}</pre><button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}${tr('Copy')}</button></div>`}</div>`).join('');
+ const sm=srcMeta(pl.src);
+ d.innerHTML=`<button type="button" class="close" id="close">${ICON.x}${tr('Back to list')}</button>
+ <h2>${esc(p.name)}</h2>
+ <div class="facts">${p.pin?'<span class="pin-tag">'+tr('Pinned')+'</span>':''}${p.hl?'<span class="hl-tag">'+tr('Essential')+'</span>':''}<span>${esc(p.maker)}</span><span>${esc(p.kind)}</span>${p.lic?`<span>${esc(p.lic)}</span>`:''}${p.stars?`<span class="fstat">${ICON.star}${tr('{count} on GitHub').replace('{count}',fmt(p.stars))}</span>`:''}<a href="${esc(p.repo)}" target="_blank" rel="noopener">${p.repo.includes('github.com')?tr('Repository'):tr('Docs')}${ICON.ext}</a>${p.site?`<a href="${esc(p.site)}" target="_blank" rel="noopener">${tr('Website')}${ICON.ext}</a>`:''}</div>
+ <p class="lead">${esc(tr(p.desc))}</p>
+ ${p.needs?`<div class="needs"><span><b>${tr('You need')}</b> ${esc(p.needs)}</span></div>`:''}
+ <div class="term">
+  <div class="ttabs" role="group" aria-label="${tr('Install for')}">${CL.map(([k,n])=>`<button type="button" aria-pressed="${k===client}" data-client="${k}">${esc(n)}</button>`).join('')}</div>
+  <div class="steps">${steps||`<div class="step"><div class="txt">${esc(pl.note)}. ${tr('Try "Any agent", or check the repository.')}</div></div>`}</div>
+  <div class="src"><span class="dot ${sm[0]}"></span><span>${sm[1]}${pl.note&&steps?'. '+esc(pl.note):''}</span></div>
+ </div>
+ <div class="use"><h3>${tr('Using it')}</h3><p>${esc(p.use)}</p></div>`;
+ if(open&&matchMedia('(max-width:960px)').matches){d.classList.add('open');document.body.classList.add('lock')}
+ d.scrollTop=0;
+}
+
+function shut(){$('#detail').classList.remove('open');document.body.classList.remove('lock')}
+function setClient(c,animateHero){
+ client=c;store.set('ts-client',c);
+ $('#clients').innerHTML=CL.map(([k,n])=>`<button type="button" aria-pressed="${k===client}" data-client="${k}">${esc(n)}</button>`).join('');
+ list();detail(false);renderHeroPreview(!!animateHero);renderStack();
+}
+
+function guides(){
+ $('#ggrid').innerHTML=G.map((g,i)=>`<article class="guide rv" style="--d:${(i%2)*0.06}s"><h3>${esc(g.c)}</h3><dl>${g.d.map(([t,x,cmd])=>`<div><dt>${esc(t)}</dt>${x?`<dd>${esc(x)}</dd>`:''}${cmd?`<div class="gcode"><pre>${esc(cmd)}</pre><button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}${tr('Copy')}</button></div>`:''}</div>`).join('')}</dl></article>`).join('');
+}
+
+/* ---- the stack: cards built from the real data, typed when each row arrives ---- */
+// Arabic and Persian letters join up, so right-to-left pages appear word by word.
+const pieces=text=>document.dir==='rtl'?text.split(/(?<=\s)/):[...text];
+const typedRows=new Set();
+function charSpans(text){return pieces(text).map(c=>`<span class="tch">${esc(c)}</span>`).join('')}
+function renderStack(){
+ const clName=CL.find(c=>c[0]===client)[1];
+ const demo=P.find(x=>x.id==='supabase-mcp')||P[0];
+ const pl=plan(demo,client);
+ const first=pl.s.find(([,cmd])=>cmd!=null);
+ const sm=srcMeta(pl.src);
+ const cards={
+  pick:{type:charSpans(tr('One switch, and every command is rewritten for {agent}.').replace('{agent}',clName)),
+   vis:`<div class="pickl">${CL.map(([k,n])=>`<span class="${k===client?'on':''}">${esc(n)}</span>`).join('')}</div>`},
+  find:{type:charSpans(tr('Search by name, maker or task.')),
+   vis:`<div class="q">${'<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'}supabase</div><div class="hit"><span><b>${esc(demo.name)}</b> · ${esc(demo.maker)}</span><span>${demo.stars?fmt(demo.stars):''}</span></div>`},
+  copy:{type:(first&&first[0]?`<span style="color:var(--tmute)">${charSpans('# '+first[0])}</span><br>`:'')+(first?`<span class="k">${charSpans('$ ')}</span>${charSpans(first[1])}`:charSpans(pl.note||tr('See the repository for setup'))),
+   vis:`<span class="cpy">${ICON.copy}${tr('Copy')}</span><span><span class="dot ${sm[0]}" style="display:inline-block;margin-right:8px"></span>${esc(demo.name)} · ${esc(clName)}</span>`},
+  check:{type:charSpans(tr('Every command says where it came from.')),
+   vis:`<div class="legend"><span><span class="dot"></span>${tr('From the maker’s docs')}</span><span><span class="dot d"></span>${tr('Adapted by Toolshelf, check the README')}</span></div>`}
+ };
+ document.querySelectorAll('.srow').forEach(r=>{
+  const c=cards[r.dataset.stage];
+  r.querySelector('[data-type]').innerHTML=c.type;
+  r.querySelector('[data-vis]').innerHTML=c.vis;
+  if(typedRows.has(r)||still)r.querySelectorAll('.tch').forEach(x=>x.classList.add('on'));
+ });
+ const kc=document.querySelector('[data-count]');
+ if(kc)kc.textContent=tr('{count} tools across {categories} categories.').replace('{count}',P.length).replace('{categories}',new Set(P.map(p=>p.cat)).size);
+}
+async function typeRow(r){
+ if(typedRows.has(r))return;
+ typedRows.add(r);
+ await wait(900);
+ const chars=[...r.querySelectorAll('.tch')];
+ const step=chars.length>90?6:14;
+ for(const c of chars){if(c.classList.contains('on'))continue;c.classList.add('on');await wait(step)}
+}
+
+function route(){
+ const h=location.hash.slice(1);
+ if(h&&P.some(p=>p.id===h)){
+  if(sel!==h){sel=h;mark();detail(true)}
+  const dir=$('#directory');if(dir)dir.scrollIntoView({behavior:still?'auto':'smooth'});
+ }
+}
+
+function splitChars(node){
+ [...node.childNodes].forEach(n=>{
+  if(n.nodeType===3){
+   const f=document.createDocumentFragment();
+   for(const c of pieces(n.textContent)){const s=document.createElement('span');s.className='ch';s.textContent=c;s.setAttribute('aria-hidden','true');f.append(s)}
+   n.replaceWith(f);
+  }else if(n.nodeName!=='svg')splitChars(n);
+ });
+}
+const h1=$('#h1');
+splitChars(h1);
+async function writeHead(){
+ const chars=[...h1.querySelectorAll('.ch')];
+ if(still){chars.forEach(c=>c.classList.add('on'));document.querySelectorAll('.mark').forEach(m=>m.classList.add('drawn'));return}
+ for(let i=0;i<chars.length;i++){
+  chars[i].classList.add('on','cur');if(i)chars[i-1].classList.remove('cur');
+  await wait(chars[i].textContent===' '?36:20+Math.random()*14);
+ }
+ await wait(160);chars.at(-1).classList.remove('cur');
+ $('#m1').classList.add('drawn');
+ await wait(260);
+ $('#m2').classList.add('drawn');
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='theme-btn'){
+  const cur=document.documentElement.dataset.theme;
+  const dark=cur?cur==='dark':true;
+  applyTheme(dark?'light':'dark');return;
+ }
+ if(t.id==='cat-toggle'){
+  const open=$('#cats').classList.toggle('all');
+  t.setAttribute('aria-expanded',String(open));
+  t.textContent=open?tr('Collapse'):tr('Show all');return;
+ }
+ if(t.dataset.preview){previewId=t.dataset.preview;renderHeroPreview(false);return}
+ if(t.dataset.client){setClient(t.dataset.client,false);return}
+ if(t.dataset.cat!=null){cat=t.dataset.cat;list();return}
+ if(t.dataset.id){sel=t.dataset.id;mark();detail(true);history.replaceState(null,'','#'+sel);return}
+ if(t.id==='hl-only'){hlOnly=!hlOnly;list();return}
+ if(t.id==='sort'){sortBy=sortBy==='stars'?'name':'stars';store.set('ts-sort',sortBy);list();return}
+ if(t.id==='close'){shut();return}
+ if(t.classList.contains('cp')){
+  const done=()=>{t.innerHTML=ICON.ok+tr('Copied');setTimeout(()=>{t.innerHTML=ICON.copy+tr('Copy')},1400)};
+  const fail=()=>{const pre=t.previousElementSibling,r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent=tr('Press Ctrl+C')};
+  try{navigator.clipboard.writeText(t.dataset.cmd).then(done,fail)}catch(err){fail()}
+ }
+});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();list()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();$('#directory').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}
+ if(e.key==='Escape')shut();
+ if((e.key==='ArrowDown'||e.key==='ArrowUp')&&document.activeElement!==$('#q')&&visibleList.length){
+  const idx=visibleList.findIndex(p=>p.id===sel);
+  if(idx!==-1){
+   const next=visibleList[Math.max(0,Math.min(visibleList.length-1,idx+(e.key==='ArrowDown'?1:-1)))];
+   if(next&&next.id!==sel){
+    e.preventDefault();sel=next.id;mark();detail(false);
+    const row=document.querySelector(`.row[data-id="${sel}"]`);
+    if(row)row.scrollIntoView({block:'nearest'});
+   }
+  }
+ }
+});
+addEventListener('hashchange',route);
+
+guides();
+setClient(client,false);
+route();
+
+const once=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;once.unobserve(e.target);e.target.classList.add('in');
+}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>once.observe(el));
+const rowObs=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;rowObs.unobserve(e.target);typeRow(e.target);
+}),{rootMargin:'0px 0px -20% 0px'});
+document.querySelectorAll('.srow').forEach(el=>rowObs.observe(el));
+
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;
+ const id=e.target.id;
+ if(id==='directory')$('#nav-dir').setAttribute('aria-current','page');else $('#nav-dir').removeAttribute('aria-current');
+ if(id==='guides')$('#nav-guides').setAttribute('aria-current','page');else $('#nav-guides').removeAttribute('aria-current');
+}),{rootMargin:'-35% 0px -55% 0px'});
+secObs.observe(document.querySelector('.hero'));
+secObs.observe($('#directory'));
+secObs.observe($('#guides'));
+
+writeHead().then(()=>renderHeroPreview(true));
+}
+</script>
+</body>
+</html>

@@ -9,6 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://danny19862025.github.io/toolshelf/">
+<!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/toolshelf/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/toolshelf/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/toolshelf/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/toolshelf/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/toolshelf/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/toolshelf/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/toolshelf/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/toolshelf/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/toolshelf/">
+  <!-- /hreflang -->
 <style>
 :root{color-scheme:dark;
 --bg:light-dark(#f6f7f8,#131417);
@@ -312,6 +324,7 @@ footer .flinks a:hover{color:var(--ink)}
  .scard .type .tch{opacity:1}
 }
 </style>
+<link rel="stylesheet" href="lang.css">
 </head>
 <body id="top">
 <header>
@@ -322,6 +335,7 @@ footer .flinks a:hover{color:var(--ink)}
    <a href="#directory" id="nav-dir"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Directory</span></a>
    <a href="#guides" id="nav-guides"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg><span>Setup guides</span></a>
    <a href="https://github.com/danny19862025/toolshelf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Repository</span></a>
+   <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">English</span></summary><ul><li><a href="./" lang="en" hreflang="en" aria-current="true">English</a></li><li><a href="fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="es/" lang="es" hreflang="es">Español</a></li><li><a href="fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
    <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch color theme" title="Switch color theme"></button>
   </nav>
  </div>
@@ -346,7 +360,7 @@ footer .flinks a:hover{color:var(--ink)}
    </div>
   </div>
   <div class="term rv" style="--d:.1s" aria-label="Interactive install command preview">
-   <div class="tbar">
+   <div class="tbar" translate="no">
     <i></i><i></i><i></i>
     <span class="tname" id="hero-tname">toolshelf · supabase-mcp</span>
     <div class="ttool" id="hero-tools" role="group" aria-label="Preview tool"></div>
@@ -481,9 +495,12 @@ footer .flinks a:hover{color:var(--ink)}
  </div>
 </footer>
 
+<script src="i18n.js"></script>
 <script>
 {
-const CL=[['claude','Claude Code'],['codex','Codex'],['agy','Antigravity'],['cursor','Cursor'],['gemini','Gemini CLI'],['vscode','VS Code / Copilot'],['any','Any agent']];
+// Without i18n.js, as when only this file is saved, everything stays in English.
+const tr=window.tr||(text=>text);
+const CL=[['claude','Claude Code'],['codex','Codex'],['agy','Antigravity'],['cursor','Cursor'],['gemini','Gemini CLI'],['vscode','VS Code / Copilot'],['any',tr('Any agent')]];
 const AGENT={claude:'claude-code',codex:'codex',agy:'antigravity',cursor:'cursor',gemini:'gemini-cli',vscode:'github-copilot'};
 
 const P=[
@@ -1252,32 +1269,32 @@ const P=[
 
 const G=[
 {c:'Claude Code',d:[
- ['Plugins','Run inside Claude Code. Many plugins are in the official marketplace, which is already added.','/plugin marketplace add owner/repo\n/plugin install name@marketplace'],
- ['MCP server','Scope is local by default. Use --scope user for every project, or --scope project to share it through .mcp.json.','claude mcp add --transport http <name> <url>\nclaude mcp add <name> -- <command> [args...]'],
- ['Skills','A folder with a SKILL.md goes in ~/.claude/skills/ for you, or .claude/skills/ in a project.',null],
- ['Check','claude mcp list shows your servers. /mcp inside a session shows their status.',null]]},
+ [tr('Plugins'),tr('Run inside Claude Code. Many plugins are in the official marketplace, which is already added.'),'/plugin marketplace add owner/repo\n/plugin install name@marketplace'],
+ [tr('MCP server'),tr('Scope is local by default. Use --scope user for every project, or --scope project to share it through .mcp.json.'),'claude mcp add --transport http <name> <url>\nclaude mcp add <name> -- <command> [args...]'],
+ [tr('Skills'),tr('A folder with a SKILL.md goes in ~/.claude/skills/ for you, or .claude/skills/ in a project.'),null],
+ [tr('Check'),tr('claude mcp list shows your servers. /mcp inside a session shows their status.'),null]]},
 {c:'Codex',d:[
- ['MCP server','Saved to ~/.codex/config.toml. A project .codex/config.toml works for trusted projects.','codex mcp add <name> --env KEY=VALUE -- <command>\n\n[mcp_servers.<name>]\ncommand = "npx"\nargs = ["-y", "package"]'],
- ['Skills','Put skill folders in ~/.agents/skills/ for you, or .agents/skills/ in the repo. Inside Codex you can also use the skill installer.','$skill-installer <name or GitHub URL>'],
- ['Plugins','Add a marketplace from the shell, then install from /plugins inside Codex.','codex plugin marketplace add owner/repo']]},
+ [tr('MCP server'),tr('Saved to ~/.codex/config.toml. A project .codex/config.toml works for trusted projects.'),'codex mcp add <name> --env KEY=VALUE -- <command>\n\n[mcp_servers.<name>]\ncommand = "npx"\nargs = ["-y", "package"]'],
+ [tr('Skills'),tr('Put skill folders in ~/.agents/skills/ for you, or .agents/skills/ in the repo. Inside Codex you can also use the skill installer.'),'$skill-installer <name or GitHub URL>'],
+ [tr('Plugins'),tr('Add a marketplace from the shell, then install from /plugins inside Codex.'),'codex plugin marketplace add owner/repo']]},
 {c:'Antigravity',d:[
- ['MCP server','Global config is ~/.gemini/config/mcp_config.json. Per workspace: .agents/mcp_config.json. Remote servers use serverUrl.','agy mcp add <name> <command or url> [args...]\nagy mcp add --type http -H "Authorization: Bearer TOKEN" <name> <url>'],
- ['Skills','Global: ~/.gemini/config/skills/<skill>/ or ~/.agents/skills/<skill>/. Workspace: .agents/skills/<skill>/.',null],
- ['Plugins','','agy plugin install https://github.com/owner/repo']]},
+ [tr('MCP server'),tr('Global config is ~/.gemini/config/mcp_config.json. Per workspace: .agents/mcp_config.json. Remote servers use serverUrl.'),'agy mcp add <name> <command or url> [args...]\nagy mcp add --type http -H "Authorization: Bearer TOKEN" <name> <url>'],
+ [tr('Skills'),tr('Global: ~/.gemini/config/skills/<skill>/ or ~/.agents/skills/<skill>/. Workspace: .agents/skills/<skill>/.'),null],
+ [tr('Plugins'),'','agy plugin install https://github.com/owner/repo']]},
 {c:'Cursor',d:[
- ['MCP server','~/.cursor/mcp.json for all projects, .cursor/mcp.json for one. Or Cursor Settings → MCP → Add new MCP Server.','{\n  "mcpServers": {\n    "<name>": { "command": "npx", "args": ["-y", "package"] }\n  }\n}'],
- ['Plugins','Some tools are in the Cursor Marketplace. In Agent chat:','/add-plugin <name>']]},
+ [tr('MCP server'),tr('~/.cursor/mcp.json for all projects, .cursor/mcp.json for one. Or Cursor Settings → MCP → Add new MCP Server.'),'{\n  "mcpServers": {\n    "<name>": { "command": "npx", "args": ["-y", "package"] }\n  }\n}'],
+ [tr('Plugins'),tr('Some tools are in the Cursor Marketplace. In Agent chat:'),'/add-plugin <name>']]},
 {c:'Gemini CLI',d:[
- ['MCP server','~/.gemini/settings.json for you, .gemini/settings.json for a project. Remote servers use httpUrl.','gemini mcp add -s user <name> <command or url> [args...]'],
- ['Extensions','Bundles of MCP servers and instructions.','gemini extensions install https://github.com/owner/repo']]},
+ [tr('MCP server'),tr('~/.gemini/settings.json for you, .gemini/settings.json for a project. Remote servers use httpUrl.'),'gemini mcp add -s user <name> <command or url> [args...]'],
+ [tr('Extensions'),tr('Bundles of MCP servers and instructions.'),'gemini extensions install https://github.com/owner/repo']]},
 {c:'VS Code / Copilot',d:[
- ['MCP server','.vscode/mcp.json in the workspace. Note the top-level key is "servers", not "mcpServers".','{\n  "servers": {\n    "<name>": { "type": "stdio", "command": "npx", "args": ["-y", "package"] }\n  }\n}'],
- ['From the shell','','code --add-mcp \'{"name":"<name>","command":"npx","args":["-y","package"]}\''],
- ['Copilot CLI plugins','','copilot plugin marketplace add owner/repo\ncopilot plugin install name@marketplace']]},
+ [tr('MCP server'),tr('.vscode/mcp.json in the workspace. Note the top-level key is "servers", not "mcpServers".'),'{\n  "servers": {\n    "<name>": { "type": "stdio", "command": "npx", "args": ["-y", "package"] }\n  }\n}'],
+ [tr('From the shell'),'','code --add-mcp \'{"name":"<name>","command":"npx","args":["-y","package"]}\''],
+ [tr('Copilot CLI plugins'),'','copilot plugin marketplace add owner/repo\ncopilot plugin install name@marketplace']]},
 {c:'Any agent: npx skills',d:[
- ['What it is',"Vercel Labs' open installer for agent skills. It knows Claude Code, Codex, Cursor, Antigravity and about 75 more. Needs Node.js 22.20 or newer.",null],
- ['Install','-a picks one agent (claude-code, codex, cursor, antigravity, github-copilot…). -g installs for every project.','npx skills add owner/repo\nnpx skills add owner/repo --skill name -a claude-code -g'],
- ['Find and manage','','npx skills find\nnpx skills list\nnpx skills update']]}
+ [tr('What it is'),tr("Vercel Labs' open installer for agent skills. It knows Claude Code, Codex, Cursor, Antigravity and about 75 more. Needs Node.js 22.20 or newer."),null],
+ [tr('Install'),tr('-a picks one agent (claude-code, codex, cursor, antigravity, github-copilot…). -g installs for every project.'),'npx skills add owner/repo\nnpx skills add owner/repo --skill name -a claude-code -g'],
+ [tr('Find and manage'),'','npx skills find\nnpx skills list\nnpx skills update']]}
 ];
 
 document.documentElement.classList.add('js');
@@ -1330,16 +1347,16 @@ function plan(p,c){
  if(p.all)return{s:p.all,src:'m',note:p.allNote};
  const pre=p.pre||[],I=p.i||{};
  if(I[c])return{s:pre.concat(I[c]),src:'m'};
- if(p.std)return{s:pre.concat(gen(p.std,c)),src:okFor(p,c)?'m':'d',note:okFor(p,c)?'':'Built from the server details in the maker\u2019s docs, in this agent\u2019s config format'};
- if(p.sk)return{s:pre.concat(skill(p.sk,c)),src:'d',note:'The maker doesn\u2019t list this agent. npx skills installs the same skill folder for it'};
- if(I.any)return{s:pre.concat(I.any),src:'d',note:'The maker gives no command for this agent. This is their general install'};
- if(pre.length)return{s:pre,src:'m',note:'Nothing agent-specific to install'};
- return{s:[],src:'x',note:'The maker doesn\u2019t document this agent yet'};
+ if(p.std)return{s:pre.concat(gen(p.std,c)),src:okFor(p,c)?'m':'d',note:okFor(p,c)?'':tr('Built from the server details in the maker\u2019s docs, in this agent\u2019s config format')};
+ if(p.sk)return{s:pre.concat(skill(p.sk,c)),src:'d',note:tr('The maker doesn\u2019t list this agent. npx skills installs the same skill folder for it')};
+ if(I.any)return{s:pre.concat(I.any),src:'d',note:tr('The maker gives no command for this agent. This is their general install')};
+ if(pre.length)return{s:pre,src:'m',note:tr('Nothing agent-specific to install')};
+ return{s:[],src:'x',note:tr('The maker doesn\u2019t document this agent yet')};
 }
 const supports=(p,c)=>plan(p,c).src!=='x';
 const fmt=n=>n==null?'':n<1?String(Math.round(n*1000)):(n>=100?n.toFixed(0):n.toFixed(1).replace(/\.0$/,''))+'K';
-const match=p=>!q||(p.name+' '+p.maker+' '+p.cat+' '+p.desc+' '+p.kind).toLowerCase().includes(q);
-const srcMeta=k=>({m:['','From the maker\u2019s docs'],d:['d','Adapted by Toolshelf \u2014 check against the README'],x:['x','Not covered']}[k]);
+const match=p=>!q||(p.name+' '+p.maker+' '+p.cat+' '+p.desc+' '+tr(p.desc)+' '+tr(p.cat)+' '+p.kind).toLowerCase().includes(q);
+const srcMeta=k=>({m:['',tr('From the maker\u2019s docs')],d:['d',tr('Adapted by Toolshelf \u2014 check against the README')],x:['x',tr('Not covered')]}[k]);
 const fmtCmd=cmd=>SHELL_RE.test(cmd)?`<span class="p">$ </span>${esc(cmd)}`:esc(cmd);
 
 function renderHeroPreview(animate){
@@ -1359,9 +1376,9 @@ function renderHeroPreview(animate){
  const runId=++heroRun;
  if(!animate||still){
   body.innerHTML=`<div class="ln"><span class="p">&gt; </span>toolshelf install ${esc(p.id)} --agent ${esc(client)}</div>
-   <div class="ln m" style="margin-top:8px"># ${esc(p.name)} by ${esc(p.maker)} \u00b7 ${esc(clName)}</div>
+   <div class="ln m" style="margin-top:8px"># ${esc(p.name)} \u00b7 ${esc(p.maker)} \u00b7 ${esc(clName)}</div>
    ${first&&first[0]?`<div class="ln m"># ${esc(first[0])}</div>`:''}
-   ${first&&first[1]!=null?`<div class="hero-cmd"><pre>${fmtCmd(first[1])}</pre><button type="button" class="cp" data-cmd="${esc(first[1])}">${ICON.copy}Copy</button></div>`:`<div class="ln" style="margin-top:8px">${esc(pl.note||'See repository for setup')}</div>`}`;
+   ${first&&first[1]!=null?`<div class="hero-cmd"><pre>${fmtCmd(first[1])}</pre><button type="button" class="cp" data-cmd="${esc(first[1])}">${ICON.copy}${tr('Copy')}</button></div>`:`<div class="ln" style="margin-top:8px">${esc(pl.note||tr('See repository for setup'))}</div>`}`;
   return;
  }
  body.innerHTML='';
@@ -1380,9 +1397,9 @@ function renderHeroPreview(animate){
   if(runId!==heroRun)return;
   ln.querySelector('.caret').remove();
   const blocks=[
-   `<div class="ln out m" style="margin-top:8px"># ${esc(p.name)} by ${esc(p.maker)} \u00b7 ${esc(clName)}</div>`,
+   `<div class="ln out m" style="margin-top:8px"># ${esc(p.name)} \u00b7 ${esc(p.maker)} \u00b7 ${esc(clName)}</div>`,
    first&&first[0]?`<div class="ln out m"># ${esc(first[0])}</div>`:'',
-   first&&first[1]!=null?`<div class="hero-cmd out"><pre>${fmtCmd(first[1])}</pre><button type="button" class="cp" data-cmd="${esc(first[1])}">${ICON.copy}Copy</button></div>`:`<div class="ln out" style="margin-top:8px">${esc(pl.note||'See repository for setup')}</div>`
+   first&&first[1]!=null?`<div class="hero-cmd out"><pre>${fmtCmd(first[1])}</pre><button type="button" class="cp" data-cmd="${esc(first[1])}">${ICON.copy}${tr('Copy')}</button></div>`:`<div class="ln out" style="margin-top:8px">${esc(pl.note||tr('See repository for setup'))}</div>`
   ].filter(Boolean);
   for(const html of blocks){
    if(runId!==heroRun)return;
@@ -1397,19 +1414,19 @@ function renderHeroPreview(animate){
 function list(){
  const cats=['All',...new Set(P.map(p=>p.cat))];
  const base=p=>match(p)&&(!hlOnly||p.hl);
- $('#cats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}<small>${c==='All'?P.filter(base).length:P.filter(p=>p.cat===c&&base(p)).length}</small></button>`).join('');
+ $('#cats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c==='All'?tr('All'):tr(c))}<small>${c==='All'?P.filter(base).length:P.filter(p=>p.cat===c&&base(p)).length}</small></button>`).join('');
  let r=P.filter(p=>(cat==='All'||p.cat===cat)&&base(p));
  const cmp=sortBy==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(b.stars??-1)-(a.stars??-1);
  r=r.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||cmp(a,b));
  visibleList=r;
- $('#hcount').textContent=`${P.length} tools`;
- $('#count').textContent=`${r.length} ${r.length===1?'tool':'tools'}`;
- $('#sort').textContent=sortBy==='name'?'Sorted by name':'Sorted by GitHub stars';
+ $('#hcount').textContent=tr('{count} tools').replace('{count}',P.length);
+ $('#count').textContent=(r.length===1?tr('1 tool'):tr('{count} tools')).replace('{count}',r.length);
+ $('#sort').textContent=sortBy==='name'?tr('Sorted by name'):tr('Sorted by GitHub stars');
  $('#hl-only').setAttribute('aria-pressed',String(hlOnly));
  $('#rows').innerHTML=r.length?r.map(p=>`<button type="button" class="row${p.hl?' hl':''}" role="option" aria-selected="${sel===p.id}" data-id="${p.id}">
-  <span class="t">${esc(p.name)}<em>${esc(p.maker)}</em>${p.pin?'<span class="pin-tag">Pinned</span>':''}${p.hl?'<span class="hl-tag">Essential</span>':''}</span><span class="s">${p.stars?`${ICON.star}${fmt(p.stars)}`:''}</span>
-  <p>${esc(p.desc)}</p><span class="k">${esc(p.kind)} \u00b7 ${esc(p.cat)}${supports(p,client)?'':' \u00b7 no '+esc(CL.find(c=>c[0]===client)[1])+' install documented'}</span></button>`).join('')
-  :`<div class="empty">Nothing matches \u201c${esc(q)}\u201d. Try a maker like Google or a task like animation.</div>`;
+  <span class="t">${esc(p.name)}<em>${esc(p.maker)}</em>${p.pin?'<span class="pin-tag">'+tr('Pinned')+'</span>':''}${p.hl?'<span class="hl-tag">'+tr('Essential')+'</span>':''}</span><span class="s">${p.stars?`${ICON.star}${fmt(p.stars)}`:''}</span>
+  <p>${esc(tr(p.desc))}</p><span class="k">${esc(p.kind)} \u00b7 ${esc(tr(p.cat))}${supports(p,client)?'':' \u00b7 '+esc(tr('no {agent} install documented').replace('{agent}',CL.find(c=>c[0]===client)[1]))}</span></button>`).join('')
+  :`<div class="empty">${tr('Nothing matches "{text}". Try a maker like Google or a task like animation.').replace('{text}',esc(q))}</div>`;
  if(!sel||!r.some(p=>p.id===sel)){if(r[0]&&matchMedia('(min-width:961px)').matches){sel=r[0].id;mark();detail(false)}}
 }
 function mark(){document.querySelectorAll('.row').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===sel))}
@@ -1418,19 +1435,19 @@ function detail(open){
  const p=P.find(x=>x.id===sel),d=$('#detail');
  if(!p){d.innerHTML='';return}
  const pl=plan(p,client);
- const steps=pl.s.map(([c,cmd])=>`<div class="step">${c?`<div class="c"># ${esc(c)}</div>`:''}${cmd==null?'':`<div class="l"><pre>${fmtCmd(cmd)}</pre><button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}Copy</button></div>`}</div>`).join('');
+ const steps=pl.s.map(([c,cmd])=>`<div class="step">${c?`<div class="c"># ${esc(c)}</div>`:''}${cmd==null?'':`<div class="l"><pre>${fmtCmd(cmd)}</pre><button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}${tr('Copy')}</button></div>`}</div>`).join('');
  const sm=srcMeta(pl.src);
- d.innerHTML=`<button type="button" class="close" id="close">${ICON.x}Back to list</button>
+ d.innerHTML=`<button type="button" class="close" id="close">${ICON.x}${tr('Back to list')}</button>
  <h2>${esc(p.name)}</h2>
- <div class="facts">${p.pin?'<span class="pin-tag">Pinned</span>':''}${p.hl?'<span class="hl-tag">Essential</span>':''}<span>${esc(p.maker)}</span><span>${esc(p.kind)}</span>${p.lic?`<span>${esc(p.lic)}</span>`:''}${p.stars?`<span class="fstat">${ICON.star}${fmt(p.stars)} on GitHub</span>`:''}<a href="${esc(p.repo)}" target="_blank" rel="noopener">${p.repo.includes('github.com')?'Repository':'Docs'}${ICON.ext}</a>${p.site?`<a href="${esc(p.site)}" target="_blank" rel="noopener">Website${ICON.ext}</a>`:''}</div>
- <p class="lead">${esc(p.desc)}</p>
- ${p.needs?`<div class="needs"><span><b>You need</b> ${esc(p.needs)}</span></div>`:''}
+ <div class="facts">${p.pin?'<span class="pin-tag">'+tr('Pinned')+'</span>':''}${p.hl?'<span class="hl-tag">'+tr('Essential')+'</span>':''}<span>${esc(p.maker)}</span><span>${esc(p.kind)}</span>${p.lic?`<span>${esc(p.lic)}</span>`:''}${p.stars?`<span class="fstat">${ICON.star}${tr('{count} on GitHub').replace('{count}',fmt(p.stars))}</span>`:''}<a href="${esc(p.repo)}" target="_blank" rel="noopener">${p.repo.includes('github.com')?tr('Repository'):tr('Docs')}${ICON.ext}</a>${p.site?`<a href="${esc(p.site)}" target="_blank" rel="noopener">${tr('Website')}${ICON.ext}</a>`:''}</div>
+ <p class="lead">${esc(tr(p.desc))}</p>
+ ${p.needs?`<div class="needs"><span><b>${tr('You need')}</b> ${esc(p.needs)}</span></div>`:''}
  <div class="term">
-  <div class="ttabs" role="group" aria-label="Install for">${CL.map(([k,n])=>`<button type="button" aria-pressed="${k===client}" data-client="${k}">${esc(n)}</button>`).join('')}</div>
-  <div class="steps">${steps||`<div class="step"><div class="txt">${esc(pl.note)}. Try <b>Any agent</b>, or check the repository.</div></div>`}</div>
+  <div class="ttabs" role="group" aria-label="${tr('Install for')}">${CL.map(([k,n])=>`<button type="button" aria-pressed="${k===client}" data-client="${k}">${esc(n)}</button>`).join('')}</div>
+  <div class="steps">${steps||`<div class="step"><div class="txt">${esc(pl.note)}. ${tr('Try "Any agent", or check the repository.')}</div></div>`}</div>
   <div class="src"><span class="dot ${sm[0]}"></span><span>${sm[1]}${pl.note&&steps?'. '+esc(pl.note):''}</span></div>
  </div>
- <div class="use"><h3>Using it</h3><p>${esc(p.use)}</p></div>`;
+ <div class="use"><h3>${tr('Using it')}</h3><p>${esc(p.use)}</p></div>`;
  if(open&&matchMedia('(max-width:960px)').matches){d.classList.add('open');document.body.classList.add('lock')}
  d.scrollTop=0;
 }
@@ -1443,12 +1460,14 @@ function setClient(c,animateHero){
 }
 
 function guides(){
- $('#ggrid').innerHTML=G.map((g,i)=>`<article class="guide rv" style="--d:${(i%2)*0.06}s"><h3>${esc(g.c)}</h3><dl>${g.d.map(([t,x,cmd])=>`<div><dt>${esc(t)}</dt>${x?`<dd>${esc(x)}</dd>`:''}${cmd?`<div class="gcode"><pre>${esc(cmd)}</pre><button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}Copy</button></div>`:''}</div>`).join('')}</dl></article>`).join('');
+ $('#ggrid').innerHTML=G.map((g,i)=>`<article class="guide rv" style="--d:${(i%2)*0.06}s"><h3>${esc(g.c)}</h3><dl>${g.d.map(([t,x,cmd])=>`<div><dt>${esc(t)}</dt>${x?`<dd>${esc(x)}</dd>`:''}${cmd?`<div class="gcode"><pre>${esc(cmd)}</pre><button type="button" class="cp" data-cmd="${esc(cmd)}">${ICON.copy}${tr('Copy')}</button></div>`:''}</div>`).join('')}</dl></article>`).join('');
 }
 
 /* ---- the stack: cards built from the real data, typed when each row arrives ---- */
+// Arabic and Persian letters join up, so right-to-left pages appear word by word.
+const pieces=text=>document.dir==='rtl'?text.split(/(?<=\s)/):[...text];
 const typedRows=new Set();
-function charSpans(text){return [...text].map(c=>`<span class="tch">${esc(c)}</span>`).join('')}
+function charSpans(text){return pieces(text).map(c=>`<span class="tch">${esc(c)}</span>`).join('')}
 function renderStack(){
  const clName=CL.find(c=>c[0]===client)[1];
  const demo=P.find(x=>x.id==='supabase-mcp')||P[0];
@@ -1456,14 +1475,14 @@ function renderStack(){
  const first=pl.s.find(([,cmd])=>cmd!=null);
  const sm=srcMeta(pl.src);
  const cards={
-  pick:{type:charSpans(`One switch, and every command is rewritten for ${clName}.`),
+  pick:{type:charSpans(tr('One switch, and every command is rewritten for {agent}.').replace('{agent}',clName)),
    vis:`<div class="pickl">${CL.map(([k,n])=>`<span class="${k===client?'on':''}">${esc(n)}</span>`).join('')}</div>`},
-  find:{type:charSpans('Search by name, maker or task.'),
+  find:{type:charSpans(tr('Search by name, maker or task.')),
    vis:`<div class="q">${'<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'}supabase</div><div class="hit"><span><b>${esc(demo.name)}</b> · ${esc(demo.maker)}</span><span>${demo.stars?fmt(demo.stars):''}</span></div>`},
-  copy:{type:(first&&first[0]?`<span style="color:var(--tmute)">${charSpans('# '+first[0])}</span><br>`:'')+(first?`<span class="k">${charSpans('$ ')}</span>${charSpans(first[1])}`:charSpans(pl.note||'See the repository for setup')),
-   vis:`<span class="cpy">${ICON.copy}Copy</span><span><span class="dot ${sm[0]}" style="display:inline-block;margin-right:8px"></span>${esc(demo.name)} · ${esc(clName)}</span>`},
-  check:{type:charSpans('Every command says where it came from.'),
-   vis:`<div class="legend"><span><span class="dot"></span>From the maker’s docs</span><span><span class="dot d"></span>Adapted by Toolshelf, check the README</span></div>`}
+  copy:{type:(first&&first[0]?`<span style="color:var(--tmute)">${charSpans('# '+first[0])}</span><br>`:'')+(first?`<span class="k">${charSpans('$ ')}</span>${charSpans(first[1])}`:charSpans(pl.note||tr('See the repository for setup'))),
+   vis:`<span class="cpy">${ICON.copy}${tr('Copy')}</span><span><span class="dot ${sm[0]}" style="display:inline-block;margin-right:8px"></span>${esc(demo.name)} · ${esc(clName)}</span>`},
+  check:{type:charSpans(tr('Every command says where it came from.')),
+   vis:`<div class="legend"><span><span class="dot"></span>${tr('From the maker’s docs')}</span><span><span class="dot d"></span>${tr('Adapted by Toolshelf, check the README')}</span></div>`}
  };
  document.querySelectorAll('.srow').forEach(r=>{
   const c=cards[r.dataset.stage];
@@ -1472,7 +1491,7 @@ function renderStack(){
   if(typedRows.has(r)||still)r.querySelectorAll('.tch').forEach(x=>x.classList.add('on'));
  });
  const kc=document.querySelector('[data-count]');
- if(kc)kc.textContent=`${P.length} tools across ${new Set(P.map(p=>p.cat)).size} categories.`;
+ if(kc)kc.textContent=tr('{count} tools across {categories} categories.').replace('{count}',P.length).replace('{categories}',new Set(P.map(p=>p.cat)).size);
 }
 async function typeRow(r){
  if(typedRows.has(r))return;
@@ -1495,7 +1514,7 @@ function splitChars(node){
  [...node.childNodes].forEach(n=>{
   if(n.nodeType===3){
    const f=document.createDocumentFragment();
-   for(const c of n.textContent){const s=document.createElement('span');s.className='ch';s.textContent=c;s.setAttribute('aria-hidden','true');f.append(s)}
+   for(const c of pieces(n.textContent)){const s=document.createElement('span');s.className='ch';s.textContent=c;s.setAttribute('aria-hidden','true');f.append(s)}
    n.replaceWith(f);
   }else if(n.nodeName!=='svg')splitChars(n);
  });
@@ -1525,7 +1544,7 @@ document.addEventListener('click',e=>{
  if(t.id==='cat-toggle'){
   const open=$('#cats').classList.toggle('all');
   t.setAttribute('aria-expanded',String(open));
-  t.textContent=open?'Collapse':'Show all';return;
+  t.textContent=open?tr('Collapse'):tr('Show all');return;
  }
  if(t.dataset.preview){previewId=t.dataset.preview;renderHeroPreview(false);return}
  if(t.dataset.client){setClient(t.dataset.client,false);return}
@@ -1535,8 +1554,8 @@ document.addEventListener('click',e=>{
  if(t.id==='sort'){sortBy=sortBy==='stars'?'name':'stars';store.set('ts-sort',sortBy);list();return}
  if(t.id==='close'){shut();return}
  if(t.classList.contains('cp')){
-  const done=()=>{t.innerHTML=ICON.ok+'Copied';setTimeout(()=>{t.innerHTML=ICON.copy+'Copy'},1400)};
-  const fail=()=>{const pre=t.previousElementSibling,r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent='Press Ctrl+C'};
+  const done=()=>{t.innerHTML=ICON.ok+tr('Copied');setTimeout(()=>{t.innerHTML=ICON.copy+tr('Copy')},1400)};
+  const fail=()=>{const pre=t.previousElementSibling,r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent=tr('Press Ctrl+C')};
   try{navigator.clipboard.writeText(t.dataset.cmd).then(done,fail)}catch(err){fail()}
  }
 });

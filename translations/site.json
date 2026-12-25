@@ -1,0 +1,16 @@
+{
+  "url": "https://danny19862025.github.io/toolshelf/",
+  "root": ".",
+  "pages": [
+    "index.html"
+  ],
+  "scripts": [
+    "index.html"
+  ],
+  "script_keys": {
+    "index.html": [
+      "desc",
+      "cat"
+    ]
+  }
+}

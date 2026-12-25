@@ -1,0 +1,231 @@
+2 | Un répertoire consultable de 91 plugins, skills et serveurs MCP pour agents de code, avec commandes d’installation vérifiées pour Claude Code, Codex, Antigravity, Cursor, Gemini CLI et VS Code.
+3 | 91 outils
+4 | Répertoire
+5 | Guides
+6 | Dépôt
+7 | Changer de thème
+8 | Navigation principale
+9 | <1>Toolshelf</1> · 91 plugins, skills et serveurs MCP pour 7 agents de code
+10 | Fini de fouiller les <1>README<2/></1> pour la commande <3>exacte<4/></3>
+11 | Fini de fouiller les README pour la commande exacte
+12 | Choisissez Claude Code, Codex, Antigravity, Cursor, Gemini CLI ou VS Code. Chaque outil montre la commande prête à copier pour votre agent, vérifiée dans la documentation de l’auteur.
+13 | Parcourir le répertoire
+14 | <1/>De la documentation de l’auteur
+15 | <1/>Configuration adaptée
+16 | <1>Essentiel</1>Dépôts très utilisés
+17 | Appuyez sur <1>/</1> pour chercher
+18 | Agent de l’aperçu
+19 | Aperçu interactif de la commande
+20 | Quatre gestes, sans README
+21 | Comment un outil passe de cette page à votre agent.
+22 | Votre agent
+23 | Choisir<1>.</1>
+24 | Choisissez votre agent une fois. Toutes les commandes de la page sont réécrites pour lui, des configurations MCP aux commandes de marketplace et chemins de skills.
+25 | Claude Code · Codex · Antigravity · Cursor · Gemini CLI · VS Code / Copilot · Tout agent
+26 | Rechercher
+27 | Trouver<1>.</1>
+28 | Cherchez plugins, skills et serveurs MCP par nom, auteur ou tâche, ou filtrez par catégorie. Appuyez sur <1>/</1> n’importe où.
+29 | Commande d’installation
+30 | Copier<1>.</1>
+31 | Chaque outil donne les étapes exactes pour votre agent, un bouton de copie par commande et une note sur les prérequis.
+32 | Les commandes viennent du README ou du guide officiel de chaque projet.
+33 | Code source
+34 | Vérifier<1>.</1>
+35 | Vert : la commande est dans la documentation de l’auteur. Ambre : Toolshelf a adapté une configuration standard ou une commande <1>npx skills</1> pour un agent que l’auteur ne couvre pas.
+36 | Commandes et étoiles vérifiées en décembre 2026.
+37 | <1/>Vérifié dans la documentation
+38 | Chaque commande vient directement du README ou du guide officiel du projet, contrôlée en décembre 2026.
+39 | <1/>Réécrit pour votre agent
+40 | Changez d’agent une fois : configurations MCP, commandes et chemins de skills se mettent à jour.
+41 | <1/>Un fichier HTML, rien à compiler
+42 | Ouvrez index.html dans un navigateur ou ajoutez une entrée au tableau pour agrandir l’étagère.
+43 | Filtrez par agent, catégorie ou mot-clé et copiez des commandes vérifiées
+44 | Chercher un outil
+45 | Catégories
+46 | Tout afficher
+47 | Essentiels seulement
+48 | <1>↑</1><2>↓</2> naviguer
+49 | Outils
+50 | Comment chaque agent charge serveurs MCP, skills et plugins. Chemins et commandes tirés de la documentation de chaque éditeur, décembre 2026.
+51 | Commandes vérifiées dans le README ou la documentation de chaque auteur en décembre 2026. Les étoiles viennent de GitHub à cette date. Point vert : la commande est dans la documentation de l’auteur. Point ambre : Toolshelf a adapté une configuration standard ou une commande <1>npx skills</1> pour un agent que l’auteur ne couvre pas.
+52 | Haut
+54 | Tout agent
+55 | Plugins
+56 | À lancer dans Claude Code. Beaucoup de plugins sont dans la marketplace officielle, déjà ajoutée.
+57 | Serveur MCP
+58 | La portée est locale par défaut. Utilisez --scope user pour tous les projets, ou --scope project pour partager via .mcp.json.
+59 | Skills
+60 | Un dossier avec SKILL.md va dans ~/.claude/skills/ pour vous, ou .claude/skills/ dans un projet.
+61 | Contrôle
+62 | claude mcp list affiche vos serveurs. /mcp dans une session affiche leur état.
+63 | Enregistré dans ~/.codex/config.toml. Un .codex/config.toml de projet marche pour les projets de confiance.
+64 | Mettez les skills dans ~/.agents/skills/ pour vous, ou .agents/skills/ dans le dépôt. Dans Codex, vous pouvez aussi utiliser l’installateur de skills.
+65 | Ajoutez une marketplace depuis le shell, puis installez depuis /plugins dans Codex.
+66 | La configuration globale est ~/.gemini/config/mcp_config.json. Par espace de travail : .agents/mcp_config.json. Les serveurs distants utilisent serverUrl.
+67 | Global : ~/.gemini/config/skills/<skill>/ ou ~/.agents/skills/<skill>/. Espace de travail : .agents/skills/<skill>/.
+68 | ~/.cursor/mcp.json pour tous les projets, .cursor/mcp.json pour un seul. Ou Cursor Settings → MCP → Add new MCP Server.
+69 | Certains outils sont dans Cursor Marketplace. Dans le chat Agent :
+70 | ~/.gemini/settings.json pour vous, .gemini/settings.json pour un projet. Les serveurs distants utilisent httpUrl.
+71 | Extensions
+72 | Des ensembles de serveurs MCP et d’instructions.
+73 | .vscode/mcp.json dans l’espace de travail. Attention : la clé principale est "servers", pas "mcpServers".
+74 | Depuis le shell
+75 | Plugins Copilot CLI
+76 | De quoi s’agit-il
+77 | L’installateur ouvert de skills de Vercel Labs. Il connaît Claude Code, Codex, Cursor, Antigravity et environ 75 autres. Demande Node.js 22.20 ou plus.
+78 | Installer
+79 | -a choisit un agent (claude-code, codex, cursor, antigravity, github-copilot…). -g installe pour tous les projets.
+80 | Trouver et gérer
+81 | Construit à partir des données du serveur chez l’auteur, au format de cet agent
+82 | L’auteur ne cite pas cet agent. npx skills lui installe le même dossier de skill
+83 | L’auteur ne donne pas de commande pour cet agent. Voici son installation générale
+84 | Rien de spécifique à installer pour cet agent
+85 | L’auteur ne documente pas encore cet agent
+86 | De la documentation de l’auteur
+87 | Adapté par Toolshelf — à vérifier dans le README
+88 | Non couvert
+89 | Copier
+90 | Voir le dépôt pour la configuration
+91 | Tout
+92 | {count} outils
+93 | 1 outil
+94 | Trié par nom
+95 | Trié par étoiles GitHub
+96 | Figé
+97 | Essentiel
+98 | aucune installation documentée pour {agent}
+99 | Rien ne correspond à "{text}". Essayez un auteur comme Google ou une tâche comme animation.
+100 | Retour à la liste
+101 | {count} sur GitHub
+102 | Documentation
+103 | Site
+104 | Il vous faut
+105 | Installer pour
+106 | Essayez "Tout agent" ou consultez le dépôt.
+107 | Utilisation
+108 | Un seul choix, et chaque commande est réécrite pour {agent}.
+109 | Cherchez par nom, auteur ou tâche.
+110 | Voir le dépôt pour la configuration
+111 | Chaque commande indique son origine.
+112 | Adapté par Toolshelf, voyez le README
+113 | {count} outils dans {categories} catégories.
+114 | Réduire
+115 | Copié
+116 | Appuyez sur Ctrl+C
+117 | Design d’interface IA
+118 | La skill d’Anthropic qui éloigne l’agent des mises en page génériques vers des interfaces distinctes et soignées.
+119 | Règles de design
+120 | Règles de styles, couleurs, polices et mises en page pour web et mobile, pour des choix réfléchis.
+121 | Les skills de Google pour concevoir des écrans dans Stitch et les transformer en code via son serveur MCP.
+122 | Composants d’interface
+123 | Le système de design React ouvert de Meta : plus de 150 composants, des thèmes et une CLI, pour humains et agents.
+124 | Tests navigateur
+125 | Une CLI de navigateur pour agents : elle ouvre votre site, prend des captures et clique pour vérifier le design.
+126 | Finition du design
+127 | Des commandes comme audit, critique et polish qui corrigent espaces, polices et traces d’IA avant la publication.
+128 | Clonage de sites
+129 | Permet à l’agent de chercher, extraire et parcourir tout site, contenu et marque compris, pour le reconstruire.
+130 | Contre le style IA
+131 | Crée des pages sans les signes typiques de l’IA. 50 thèmes, contrôle dans le navigateur et commandes d’audit.
+132 | Direction artistique, images de référence et contrôle dans le navigateur, pour des pages moins génériques.
+133 | Transforme une interface au look IA en vrai design, étape par étape : espaces, couleurs, icônes, textes, typographie et plus.
+134 | Animation
+135 | Des skills de design engineering qui apprennent à l’agent quand et comment animer une interface.
+136 | Les skills officielles pour bien écrire animations GSAP, timelines et ScrollTrigger. GSAP et ses plugins sont désormais gratuits.
+137 | Des composants prêts et modifiables que l’agent ajoute à votre application. Le serveur MCP parcourt et installe depuis tout registre.
+138 | Bibliothèque d’animation pour React, JavaScript et Vue : gestes, mise en page, transitions. Son kit IA ajoute la skill /motion et un serveur MCP hébergé.
+139 | Cherchez plus de 10 000 composants React et Tailwind et générez une interface dans votre éditeur. S’appelle désormais 21st MCP.
+141 | Donne à l’agent vos maquettes Figma pour qu’il construise à partir du vrai design.
+142 | Composants et effets animés à copier-coller. S’installe comme shadcn/ui.
+143 | Clone le design de n’importe quel site en une commande, dans un projet Next.js prêt.
+144 | Motion design
+145 | Transforme une vidéo de référence en motion design modifiable à votre charte et exporte en MP4.
+146 | Effets de curseur
+147 | 33 figures isométriques au trait qui suivent le pointeur, pour React ou toute page. Sa skill en dessine de nouvelles.
+148 | Maîtrise des coûts
+149 | Maîtrise des coûts pour agents, qui apprend des exécutions passées pour réduire les tokens. De UC Berkeley, Microsoft Research et Microsoft Security.
+150 | Une passerelle IA locale avec un point d’accès compatible OpenAI pour des centaines de fournisseurs. Elle passe au suivant quand un quota est atteint et compresse les prompts.
+151 | Docs et contexte
+152 | Transforme projet, code, docs, PDF et images en graphe de connaissances que l’agent interroge au lieu de fouiller les fichiers.
+153 | Utilisation
+154 | De petites skills combinables pour du vrai travail : questions serrées, tests d’abord, diagnostic, spécifications et tickets.
+155 | Fait penser l’agent comme le senior le plus paresseux de l’équipe, pour éviter la sur-ingénierie. Le meilleur code est celui qu’on n’écrit pas.
+156 | Pourquoi beaucoup de tokens quand peu suffisent. Réponses et sorties plus courtes, l’original restant récupérable.
+157 | Mémoire
+158 | Une mémoire entre sessions. Elle note ce qu’a fait l’agent et ouvre chaque session avec un index compact, dans ~/.claude-mem.
+159 | Documents
+160 | Les skills d’Anthropic pour Word, PDF, PowerPoint et Excel : créer, lire, modifier et remplir.
+161 | Qualité du code
+162 | Chasseur de bugs façon CodeRabbit et détecteur de code bâclé pour 11 plateformes. Analyse le dépôt ou le diff, lance typecheck, lint, build et tests, corrige et recommence jusqu’au vert.
+163 | Skill IA et CLI sans dépendance pour 11 plateformes. Traque les traces d’IA, explore 10 galeries de design, extrait CSS, polices et couleurs réels et reconstruit jusqu’à validation.
+164 | Règles de performance React et Next.js, plus de 100 conseils d’accessibilité et d’UX, guides de rédaction et skills de déploiement.
+165 | L’installateur ouvert de skills. Il cherche sur skills.sh et installe dans Claude Code, Codex, Cursor, Antigravity et plus de 75 agents.
+166 | Des skills pour créer des vidéos en React avec Remotion : création, rendu, sous-titres et bonnes pratiques.
+167 | Un cadre global pour Claude Code et Codex. Il ajoute essaims d’agents, mémoire, hooks et serveur MCP.
+168 | Gestion de projet
+169 | Transforme un PRD en tâches et guide l’agent une à une, en serveur MCP ou en CLI.
+170 | Développement guidé par la spécification : l’agent écrit spécification, plan et tâches avant de construire, avec des modèles.
+171 | Développement agile avec IA. Des agents spécialisés mènent les gros travaux : analyse, PRD, architecture, tickets ; les petits vont droit au code.
+172 | Donne à l’agent des outils d’IDE : symboles, références et édition par symbole, via des serveurs pour plus de 40 langages.
+173 | Un serveur MCP de référence pour découper un problème en étapes, les réviser et bifurquer. Les étoiles valent pour tout le dépôt servers.
+174 | Un serveur MCP de référence qui garde personnes, projets et faits dans un graphe local entre les discussions. Les étoiles valent pour tout le dépôt servers.
+175 | Web et recherche
+176 | Un framework de scraping Python : récupération rapide, navigateurs furtifs et robots. Son serveur MCP laisse l’agent naviguer et extraire.
+177 | Backend et données
+178 | Permet à l’agent d’interroger et gérer vos projets Supabase : tables, migrations, journaux, edge functions et docs.
+179 | Travaillez avec Neon Postgres en langage courant : projets, branches, SQL, migrations, requêtes lentes.
+180 | Permet à l’agent d’utiliser l’API Stripe et sa documentation. Remboursements et actions risquées demandent votre accord.
+181 | Outils de dev
+182 | Cherchez erreurs, traces et journaux, triez les problèmes et lisez la documentation Sentry depuis votre agent.
+183 | Le serveur MCP distant de Vercel : docs, projets, déploiements, journaux et Web Analytics.
+184 | Les serveurs MCP distants de Cloudflare. Celui de l’API couvre presque toute la plateforme ; d’autres servent la doc (docs.mcp.cloudflare.com/mcp) et un navigateur (browser.mcp.cloudflare.com/mcp).
+185 | Trouvez, créez et mettez à jour tickets, projets et documents Linear depuis votre agent.
+186 | Cherchez dans Notion, transformez des notes en documents et gérez projets et tâches.
+187 | Recherche web, lecture de pages et recherche en plusieurs étapes pour agents, via le serveur hébergé d’Exa.
+188 | Une doc gratuite pour tout dépôt GitHub public : lisez son wiki ou posez des questions.
+189 | Regroupe un dépôt entier en un fichier adapté à l’IA. Son serveur MCP laisse l’agent le faire lui-même, en local ou à distance.
+190 | Jeux et médias
+191 | Transforme Claude Code en studio de jeux : 49 agents et 75 skills, de l’idée au prototype et au moteur.
+192 | Pilotez Unreal Editor depuis votre agent : acteurs, Blueprints, matériaux, Niagara, Sequencer, widgets, tests et plus, en 30 ensembles d’outils et plus.
+193 | Les modèles ouverts de NVIDIA qui transforment la voix en animation faciale 3D : lèvres, mâchoire, langue, yeux, émotion. Avec SDK et plugins Maya et Unreal Engine 5.
+194 | Un modèle local pour générer chansons et bandes-son. Sur Mac, AMD, Intel et CUDA, avec interface web, API REST et plugin VST3.
+195 | Modélisation 3D et scènes dans Blender par prompt. Non réalisé par Blender.
+196 | Automatisation
+197 | Permet à l’agent de créer, valider, tester et déboguer des workflows n8n, avec la doc de chaque nœud.
+198 | Commandes de terminal, gestion de processus, recherche et modifications précises pour les agents qui n’en ont pas, comme les applis de chat.
+199 | Un lanceur de commandes natif et rapide pour Windows 10/11, un condenseur web et un serveur MCP en un seul .exe Rust. Supprime l’attente du shell avec 59 commandes internes, des lots parallèles et des résumés compacts.
+200 | Rapports de tokens et de coûts à partir des journaux locaux : par jour, mois et session. Pour Claude Code, Codex, Gemini CLI et d’autres.
+201 | Une passerelle locale de modèles : un point d’accès sur 127.0.0.1:3456 avec routage, repli, clés et journaux.
+202 | Une bibliothèque de skills et une méthode : idée, plan, tests d’abord, relecture, puis fin de branche.
+203 | Une doc de bibliothèques à jour, pour un code adapté à votre version.
+204 | Automatisation du navigateur par instantanés d’accessibilité, pour que l’agent pilote et teste votre application.
+205 | Donne à l’agent Chrome DevTools : performances, réseau, console et captures d’une page réelle.
+206 | Relie l’agent à GitHub : tickets, pull requests, recherche de code et Actions.
+207 | Le serveur MCP hébergé de Figma. Il lit cadres, variables et liaisons Code Connect.
+208 | Quatre principes tirés des pièges des LLM selon Andrej Karpathy : réfléchir avant, simplicité, changements ciblés, exécution par objectifs.
+209 | Des rôles de start-up en commandes : /office-hours conteste les idées, /review trouve les bugs, /qa teste dans un navigateur, plus un garde-fou contre les commandes destructrices et /gstack-ship.
+210 | 26 skills d’ingénierie et 10 commandes (/spec, /plan, /build, /test, /review, /webperf, /a11y, /ship) avec des exigences de niveau senior.
+211 | Sécurité
+212 | Un audit de sécurité en plusieurs phases : tout le dépôt, branches comparées à main, modèles de menace et vérification indépendante.
+213 | Rédaction et croissance
+214 | Retire les signes d’IA d’un texte anglais selon 26 motifs de Signs of AI writing de Wikipédia et respecte votre ton.
+215 | Des skills pour fondateurs techniques et marketing : audits SEO, SEO programmatique, rédaction, conversion, prix, analyse et lancement.
+216 | Sciences et ML
+217 | 177 skills scientifiques : biologie, chimie, médecine, physique, ingénierie, sciences de la Terre, données et plus de 100 bases.
+218 | Les skills officielles d’Obsidian pour Obsidian Flavored Markdown, Bases, JSON Canvas et Obsidian CLI.
+219 | Plus de 3 810 guides SKILL.md : web, backend, sécurité, DevOps, workflows, et AAS Core pour chercher en local et simuler des plans.
+220 | Plus de 410 skills et plugins par rôle : ingénierie, architecture, DevOps, sécurité, produit, marketing, finance et conformité.
+221 | Une planification durable en Markdown (task_plan.md, findings.md, progress.md) pour reprendre après /clear.
+222 | Une CLI Playwright économe en tokens, avec skills pour automatiser, inspecter, capturer et générer du code sans saturer le contexte.
+223 | Les skills officielles de Hugging Face : Hub CLI, jeux de données, entraînement, évaluations, Spaces et jobs.
+224 | Les skills de sécurité de Trail of Bits : revue différentielle, réglages risqués, règles Semgrep, chaîne d’approvisionnement et audits Rust/C++.
+225 | Des skills choisies pour Vite, Vue, Nuxt, Vitest, Pinia et TypeScript, plus création de PR, dépendances, sécurité et simplification.
+226 | Mobile
+227 | Les skills officielles Expo et React Native : Expo Router, interface native, gestes Reanimated, SDK, structure et EAS.
+228 | Les skills officielles pour Cloudflare Workers, Durable Objects, D1, R2, KV, Wrangler, Cloudflare CLI, Sandboxes et Agents SDK.
+229 | Les skills officielles Supabase et performances Postgres : schémas, index, connexions, Row-Level Security (RLS) et Auth SSR.
+230 | Les skills React Native de Callstack : FPS et démarrage, React Navigation 7, mises à niveau, bibliothèques natives, tests et migration.
+231 | Les skills internes de l’équipe Sentry : revue de code, chasse aux bugs, relecture critique, rédaction de PR, sécurité GitHub Actions et AGENTS.md.
+232 | Le modèle conseiller d’Anthropic en skill : le modèle confie les choix difficiles (architecture, sécurité, performance, débogage) à un modèle plus fort, puis reprend avec son avis.
+233 | Le workflow GSD porté sur Antigravity : spécifier, discuter, planifier, exécuter par vagues, vérifier. Chaque rôle est un sous-agent au contexte neuf.
+234 | Un graphe de code partagé sur Google Cloud Spanner (ou Spanner Omni en local) : source exacte, chemins d’appel et portée en un appel MCP.
