@@ -1,11 +1,11 @@
-2 | Ein durchsuchbares Verzeichnis mit 91 Plugins, Skills und MCP-Servern für KI-Coding-Agenten, mit geprüften Installationsbefehlen für Claude Code, Codex, Antigravity, Cursor, Gemini CLI und VS Code.
-3 | 91 Tools
+2 | Ein durchsuchbares Verzeichnis mit 93 Plugins, Skills und MCP-Servern für KI-Coding-Agenten, mit geprüften Installationsbefehlen für Claude Code, Codex, Antigravity, Cursor, Gemini CLI und VS Code.
+3 | 93 Tools
 4 | Verzeichnis
 5 | Anleitungen
 6 | Repository
 7 | Farbtheme wechseln
 8 | Hauptnavigation
-9 | <1>Toolshelf</1> · 91 Plugins, Skills und MCP-Server für 7 Coding-Agenten
+9 | <1>Toolshelf</1> · 93 Plugins, Skills und MCP-Server für 7 Coding-Agenten
 10 | Nie mehr <1>READMEs<2/></1> durchwühlen für den <3>exakten<4/></3> Installationsbefehl
 11 | Nie mehr READMEs durchwühlen für den exakten Installationsbefehl
 12 | Wähl Claude Code, Codex, Antigravity, Cursor, Gemini CLI oder VS Code. Jedes Tool zeigt den fertigen Befehl für deinen Agenten, geprüft an der Doku des Herstellers.
@@ -229,3 +229,5 @@
 232 | Anthropics Beratermuster als Skill: Das Arbeitsmodell gibt schwere Fragen zu Architektur, Sicherheit, Leistung und Fehlersuche an ein stärkeres Modell und macht mit dessen Rat weiter.
 233 | Der GSD-Ablauf für Antigravity: spezifizieren, besprechen, planen, in Wellen umsetzen, prüfen. Jede Rolle läuft als Subagent mit frischem Kontext.
 234 | Gemeinsamer Codegraph auf Google Cloud Spanner (oder lokal mit Spanner Omni): Quelltext, Aufrufpfade und Auswirkungen in einem MCP-Aufruf.
+235 | Macht aus einem Videolink oder einer Videodatei einen wiederverwendbaren Skill. Dein Agent sieht das Bild und hört den Ton und speichert einen Arbeitsablauf oder einen Videostil als SKILL.md, die er wieder nutzen kann.
+236 | Schließt ein App-Release ab, nachdem du eine neue Version gepusht hast: baut die .exe für Windows und das .tar.gz für Linux, aktualisiert den Microsoft-Store-Branch und das MSIX, danach Website und README. Geschrieben für die Apps von danny19862025, also passe die Notizen an, bevor du ihn für deine nutzt.

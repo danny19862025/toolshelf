@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toolshelf</title>
-<meta name="description" content="Ein durchsuchbares Verzeichnis mit 91 Plugins, Skills und MCP-Servern für KI-Coding-Agenten, mit geprüften Installationsbefehlen für Claude Code, Codex, Antigravity, Cursor, Gemini CLI und VS Code.">
+<meta name="description" content="Ein durchsuchbares Verzeichnis mit 93 Plugins, Skills und MCP-Servern für KI-Coding-Agenten, mit geprüften Installationsbefehlen für Claude Code, Codex, Antigravity, Cursor, Gemini CLI und VS Code.">
 <meta name="claude:search" content="A searchable directory of plugins, skills and MCP servers for AI coding agents. Pick the agent you use, such as Claude Code, Codex, Antigravity, Cursor, Gemini CLI or VS Code, and every entry shows the exact install commands with copy buttons. Includes per-client setup guides. Like a package index or app store for agent add-ons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -330,7 +330,7 @@ footer .flinks a:hover{color:var(--ink)}
 <header>
  <div class="wrap">
   <a class="brand" href="#top">Toolshelf</a>
-  <span class="hmeta" id="hcount">91 Tools</span>
+  <span class="hmeta" id="hcount">93 Tools</span>
   <nav aria-label="Hauptnavigation">
    <a href="#directory" id="nav-dir"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Verzeichnis</span></a>
    <a href="#guides" id="nav-guides"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg><span>Anleitungen</span></a>
@@ -345,7 +345,7 @@ footer .flinks a:hover{color:var(--ink)}
  <div class="hero-band">
  <div class="wrap hero">
   <div>
-   <p class="kicker"><b>Toolshelf</b> · 91 Plugins, Skills und MCP-Server für 7 Coding-Agenten</p>
+   <p class="kicker"><b>Toolshelf</b> · 93 Plugins, Skills und MCP-Server für 7 Coding-Agenten</p>
    <h1 id="h1" aria-label="Nie mehr READMEs durchwühlen für den exakten Installationsbefehl">Nie mehr <span class="mark strike" id="m1">READMEs<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 6 C 20 3, 40 8, 60 5 S 90 4, 99 6"/></svg></span> durchwühlen für den <span class="mark under" id="m2">exakten<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 25 9, 55 2, 98 5"/></svg></span> Installationsbefehl</h1>
    <p class="lede rv">Wähl Claude Code, Codex, Antigravity, Cursor, Gemini CLI oder VS Code. Jedes Tool zeigt den fertigen Befehl für deinen Agenten, geprüft an der Doku des Herstellers.</p>
    <div class="acts rv" style="--d:.08s">
@@ -608,6 +608,8 @@ footer .flinks a:hover{color:var(--ink)}
  "Code quality": "Codequalität",
  "A CodeRabbit-style bug finder and anti-vibe-code scanner for 11 AI platforms. Scans your repo or diff, runs your real typecheck, lint, build and tests, fixes what it finds and re-runs until green.": "Fehlersuche im Stil von CodeRabbit und Scanner gegen schludrigen KI-Code für 11 Plattformen. Prüft Repo oder Diff, führt Typecheck, Lint, Build und Tests aus, behebt und wiederholt bis alles grün ist.",
  "Cross-platform AI skill and zero-dependency CLI across 11 coding platforms. Audits code for AI slop, deep-searches 10 curated design galleries, extracts live CSS/font/color DNA and rebuilds until audit passes.": "KI-Skill und CLI ohne Abhängigkeiten für 11 Plattformen. Prüft Code auf KI-Spuren, durchsucht 10 Designgalerien, liest echtes CSS, Schriften und Farben aus und baut um, bis die Prüfung besteht.",
+ "Turns a video link or file into a reusable skill. Your agent watches the picture and listens to the sound, then saves a task workflow or a video style as a SKILL.md it can use again.": "Macht aus einem Videolink oder einer Videodatei einen wiederverwendbaren Skill. Dein Agent sieht das Bild und hört den Ton und speichert einen Arbeitsablauf oder einen Videostil als SKILL.md, die er wieder nutzen kann.",
+ "Finishes an app release after you push a new version: builds the Windows .exe and Linux .tar.gz, updates the Microsoft Store branch and MSIX, then the website and README. Written for danny19862025’s own apps, so change its notes before you use it on yours.": "Schließt ein App-Release ab, nachdem du eine neue Version gepusht hast: baut die .exe für Windows und das .tar.gz für Linux, aktualisiert den Microsoft-Store-Branch und das MSIX, danach Website und README. Geschrieben für die Apps von danny19862025, also passe die Notizen an, bevor du ihn für deine nutzt.",
  "React and Next.js performance rules, 100+ web design guidelines for accessibility and UX, writing guidelines and deploy skills.": "Leistungsregeln für React und Next.js, über 100 Leitlinien zu Barrierefreiheit und UX, Schreibregeln und Deploy-Skills.",
  "The open installer for agent skills. It searches skills.sh and installs skills into Claude Code, Codex, Cursor, Antigravity and 75+ more agents.": "Der offene Skill-Installer. Durchsucht skills.sh und installiert in Claude Code, Codex, Cursor, Antigravity und über 75 weitere Agenten.",
  "Skills for making videos in React with Remotion: create, render, captions and best practices.": "Skills für Videos in React mit Remotion: erstellen, rendern, Untertitel und bewährte Wege.",
@@ -951,6 +953,23 @@ const P=[
  gemini:[['Install for Gemini CLI','node bin/design-scout.mjs install --gemini']],
  vscode:[['Install for GitHub Copilot / VS Code','node bin/design-scout.mjs install --copilot']],
  any:[['Install globally across all 11 platforms at once','node bin/design-scout.mjs install'],['Or install inside one repo for your team','node bin/design-scout.mjs install --project /path/to/your-repo']]}},
+
+{id:'video-to-skill',pin:true,name:'Video-to-Skill',maker:'danny19862025',lic:'MIT',kind:'Skill',cat:'Workflow',repo:'https://github.com/danny19862025/video-to-skill',
+ desc:'Turns a video link or file into a reusable skill. Your agent watches the picture and listens to the sound, then saves a task workflow or a video style as a SKILL.md it can use again.',
+ needs:'An agent that can view video or images. Optional: ffmpeg and Python 3 to pull frames from local files, yt-dlp to download public links.',
+ use:'Send a link: “Watch <video-link> using the video-to-skill skill and save it as a reusable skill.”',
+ pre:[['Clone the repo','git clone https://github.com/danny19862025/video-to-skill.git\ncd video-to-skill']],
+ i:{claude:[['Install for Claude Code','./install.sh claude']],
+ agy:[['Install for Antigravity','./install.sh antigravity']],
+ codex:[['Install for OpenAI Codex','./install.sh codex']],
+ cursor:[['From your project folder, install the Cursor rule','/path/to/video-to-skill/install.sh cursor']],
+ any:[['From your project folder, install into .agents/skills','/path/to/video-to-skill/install.sh workspace']]}},
+
+{id:'release-update',name:'Release Update',maker:'danny19862025',lic:'MIT',kind:'Skill',cat:'Workflow',repo:'https://github.com/danny19862025/release-update',
+ desc:'Finishes an app release after you push a new version: builds the Windows .exe and Linux .tar.gz, updates the Microsoft Store branch and MSIX, then the website and README. Written for danny19862025’s own apps, so change its notes before you use it on yours.',
+ needs:'Git, jq, Python 3 and the GitHub CLI (gh), signed in. Put your own GitHub name and apps in SKILL.md, references/ and scripts/release_check.py.',
+ use:'Commit and push your new version, then run /release-update in that project. It asks once before anything goes live.',
+ i:{claude:[['Clone it into your skills folder','git clone https://github.com/danny19862025/release-update.git ~/.claude/skills/release-update']]}},
 
 {id:'vercel-agent-skills',hl:true,name:'Vercel Agent Skills',maker:'Vercel',lic:'MIT',kind:'Skill',cat:'Code quality',stars:36,repo:'https://github.com/vercel-labs/agent-skills',
  desc:'React and Next.js performance rules, 100+ web design guidelines for accessibility and UX, writing guidelines and deploy skills.',
@@ -1497,7 +1516,7 @@ const ICON={
  sun:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
  moon:'<svg class="i" viewBox="0 0 24 24"><path d="M20 15.2A8 8 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2z"/></svg>'
 };
-const SHELL_RE=/^\/|^\.\\|^(npm|npx|pnpm|pnpx|git|claude|codex|agy|gemini|code|copilot|python|mkdir|cp|rm|curl|echo|uipro|gh|hf|omniroute|graphify|uv|uvx|bunx|pip|specify|serena|spannercg|task-master|ccr|scrapling|docker|node|clean-review|design-scout|playwright-cli|fastsh|cargo|Get-FileHash)( |$)/;
+const SHELL_RE=/^\/|^\.[\\/]|^(npm|npx|pnpm|pnpx|git|claude|codex|agy|gemini|code|copilot|python|mkdir|cp|rm|curl|echo|uipro|gh|hf|omniroute|graphify|uv|uvx|bunx|pip|specify|serena|spannercg|task-master|ccr|scrapling|docker|node|clean-review|design-scout|playwright-cli|fastsh|cargo|Get-FileHash)( |$)/;
 const PREVIEW_IDS=['supabase-mcp','unslop','playwright-mcp'];
 
 let client=store.get('ts-client','claude'),cat='All',sortBy=store.get('ts-sort','stars'),hlOnly=false,sel=null,q='',previewId=PREVIEW_IDS[0],visibleList=[],heroRun=0;

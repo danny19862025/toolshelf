@@ -1,11 +1,11 @@
-2 | Um diretório pesquisável de 91 plugins, skills e servidores MCP para agentes de programação com IA, com comandos de instalação verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI e VS Code.
-3 | 91 ferramentas
+2 | Um diretório pesquisável de 93 plugins, skills e servidores MCP para agentes de programação com IA, com comandos de instalação verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI e VS Code.
+3 | 93 ferramentas
 4 | Diretório
 5 | Guias
 6 | Repositório
 7 | Trocar tema de cor
 8 | Navegação principal
-9 | <1>Toolshelf</1> · 91 plugins, skills e servidores MCP para 7 agentes de programação
+9 | <1>Toolshelf</1> · 93 plugins, skills e servidores MCP para 7 agentes de programação
 10 | Chega de revirar <1>READMEs<2/></1> atrás do comando de instalação <3>exato<4/></3>
 11 | Chega de revirar READMEs atrás do comando de instalação exato
 12 | Escolha Claude Code, Codex, Antigravity, Cursor, Gemini CLI ou VS Code. Cada ferramenta mostra o comando pronto para copiar no seu agente, conferido na documentação do autor.
@@ -229,3 +229,5 @@
 232 | O padrão conselheiro da Anthropic como skill: o modelo passa decisões difíceis de arquitetura, segurança, desempenho e depuração a um modelo mais forte e segue com o conselho.
 233 | O fluxo GSD para o Antigravity: especificar, discutir, planejar, executar em ondas, verificar. Cada papel é um subagente com contexto limpo.
 234 | Grafo de código compartilhado no Google Cloud Spanner (ou Spanner Omni local): código literal, caminhos de chamada e alcance em uma chamada MCP.
+235 | Transforma um link ou arquivo de vídeo em uma skill reutilizável. Seu agente vê a imagem e ouve o som, depois salva um fluxo de trabalho ou um estilo de vídeo em um SKILL.md que pode usar de novo.
+236 | Conclui o lançamento de um app depois que você envia uma nova versão: gera o .exe do Windows e o .tar.gz do Linux, atualiza o branch da Microsoft Store e o MSIX e, depois, o site e o README. Foi escrita para os apps de danny19862025, então altere as notas antes de usá-la nos seus.

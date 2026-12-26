@@ -1,11 +1,11 @@
-2 | Un répertoire consultable de 91 plugins, skills et serveurs MCP pour agents de code, avec commandes d’installation vérifiées pour Claude Code, Codex, Antigravity, Cursor, Gemini CLI et VS Code.
-3 | 91 outils
+2 | Un répertoire consultable de 93 plugins, skills et serveurs MCP pour agents de code, avec commandes d’installation vérifiées pour Claude Code, Codex, Antigravity, Cursor, Gemini CLI et VS Code.
+3 | 93 outils
 4 | Répertoire
 5 | Guides
 6 | Dépôt
 7 | Changer de thème
 8 | Navigation principale
-9 | <1>Toolshelf</1> · 91 plugins, skills et serveurs MCP pour 7 agents de code
+9 | <1>Toolshelf</1> · 93 plugins, skills et serveurs MCP pour 7 agents de code
 10 | Fini de fouiller les <1>README<2/></1> pour la commande <3>exacte<4/></3>
 11 | Fini de fouiller les README pour la commande exacte
 12 | Choisissez Claude Code, Codex, Antigravity, Cursor, Gemini CLI ou VS Code. Chaque outil montre la commande prête à copier pour votre agent, vérifiée dans la documentation de l’auteur.
@@ -229,3 +229,5 @@
 232 | Le modèle conseiller d’Anthropic en skill : le modèle confie les choix difficiles (architecture, sécurité, performance, débogage) à un modèle plus fort, puis reprend avec son avis.
 233 | Le workflow GSD porté sur Antigravity : spécifier, discuter, planifier, exécuter par vagues, vérifier. Chaque rôle est un sous-agent au contexte neuf.
 234 | Un graphe de code partagé sur Google Cloud Spanner (ou Spanner Omni en local) : source exacte, chemins d’appel et portée en un appel MCP.
+235 | Transforme un lien ou un fichier vidéo en skill réutilisable. Votre agent regarde l’image et écoute le son, puis enregistre une méthode de travail ou un style vidéo dans un SKILL.md qu’il peut réutiliser.
+236 | Termine la publication d’une application après l’envoi d’une nouvelle version : crée le .exe Windows et le .tar.gz Linux, met à jour la branche Microsoft Store et le MSIX, puis le site et le README. Écrit pour les applications de danny19862025 : adaptez ses notes avant de l’utiliser pour les vôtres.

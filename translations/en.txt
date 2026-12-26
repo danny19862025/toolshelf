@@ -1,12 +1,12 @@
 = | Toolshelf
-2 | A searchable directory of 91 plugins, skills and MCP servers for AI coding agents, with verified install commands for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and VS Code.
-3 | 91 tools
+2 | A searchable directory of 93 plugins, skills and MCP servers for AI coding agents, with verified install commands for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and VS Code.
+3 | 93 tools
 4 | Directory
 5 | Setup guides
 6 | Repository
 7 | Switch color theme
 8 | Primary
-9 | <1>Toolshelf</1> · 91 plugins, skills and MCP servers for 7 coding agents
+9 | <1>Toolshelf</1> · 93 plugins, skills and MCP servers for 7 coding agents
 10 | Stop hunting <1>READMEs<2/></1> for the <3>exact<4/></3> install command
 11 | Stop hunting READMEs for the exact install command
 12 | Choose Claude Code, Codex, Antigravity, Cursor, Gemini CLI, or VS Code. Every tool shows the copy-ready install command for the agent you use, checked against the maker's docs.
@@ -232,3 +232,5 @@
 232 | Anthropic’s advisor pattern as a skill: the working model hands hard calls on architecture, security, performance and debugging to a stronger model, then carries on with its advice.
 233 | A port of the GSD spec-driven workflow to Antigravity: spec, discuss, plan, execute in waves, verify. Planner, executor, verifier and debugger each run as subagents on a clean context.
 234 | Shared code graph on Google Cloud Spanner (or local Spanner Omni) giving coding agents verbatim source, call paths and blast radius in one MCP call.
+235 | Turns a video link or file into a reusable skill. Your agent watches the picture and listens to the sound, then saves a task workflow or a video style as a SKILL.md it can use again.
+236 | Finishes an app release after you push a new version: builds the Windows .exe and Linux .tar.gz, updates the Microsoft Store branch and MSIX, then the website and README. Written for danny19862025’s own apps, so change its notes before you use it on yours.

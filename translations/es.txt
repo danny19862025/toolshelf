@@ -1,11 +1,11 @@
-2 | Un directorio con buscador de 91 plugins, skills y servidores MCP para agentes de programación con IA, con comandos de instalación verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI y VS Code.
-3 | 91 herramientas
+2 | Un directorio con buscador de 93 plugins, skills y servidores MCP para agentes de programación con IA, con comandos de instalación verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI y VS Code.
+3 | 93 herramientas
 4 | Directorio
 5 | Guías
 6 | Repositorio
 7 | Cambiar tema de color
 8 | Navegación principal
-9 | <1>Toolshelf</1> · 91 plugins, skills y servidores MCP para 7 agentes de programación
+9 | <1>Toolshelf</1> · 93 plugins, skills y servidores MCP para 7 agentes de programación
 10 | Deja de rebuscar en <1>README<2/></1> el comando de instalación <3>exacto<4/></3>
 11 | Deja de rebuscar en README el comando de instalación exacto
 12 | Elige Claude Code, Codex, Antigravity, Cursor, Gemini CLI o VS Code. Cada herramienta muestra el comando listo para copiar para tu agente, comprobado con la documentación de su autor.
@@ -229,3 +229,5 @@
 232 | El patrón asesor de Anthropic como skill: el modelo consulta a otro más fuerte lo difícil de arquitectura, seguridad, rendimiento y depuración, y sigue con su consejo.
 233 | Adaptación del flujo GSD a Antigravity: especificar, debatir, planificar, ejecutar por tandas y verificar. Cada papel es un subagente con contexto limpio.
 234 | Grafo de código compartido en Google Cloud Spanner (o Spanner Omni local): código literal, rutas de llamada y alcance en una llamada MCP.
+235 | Convierte un enlace o archivo de vídeo en una skill reutilizable. Tu agente ve la imagen y escucha el sonido, y guarda un flujo de trabajo o un estilo de vídeo en un SKILL.md que puede volver a usar.
+236 | Termina la publicación de una app cuando subes una versión nueva: compila el .exe de Windows y el .tar.gz de Linux, actualiza la rama de Microsoft Store y el MSIX, y después la web y el README. Está escrita para las apps de danny19862025, así que cambia sus notas antes de usarla con las tuyas.

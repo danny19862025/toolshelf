@@ -1,11 +1,11 @@
-2 | 可搜索的目录，收录 91 个面向 AI 编程智能体的插件、技能和 MCP 服务器，提供经验证的安装命令，支持 Claude Code、Codex、Antigravity、Cursor、Gemini CLI 和 VS Code。
-3 | 91 个工具
+2 | 可搜索的目录，收录 93 个面向 AI 编程智能体的插件、技能和 MCP 服务器，提供经验证的安装命令，支持 Claude Code、Codex、Antigravity、Cursor、Gemini CLI 和 VS Code。
+3 | 93 个工具
 4 | 目录
 5 | 设置指南
 6 | 仓库
 7 | 切换颜色主题
 8 | 主导航
-9 | <1>Toolshelf</1> · 面向 7 种编程智能体的 91 个插件、技能和 MCP 服务器
+9 | <1>Toolshelf</1> · 面向 7 种编程智能体的 93 个插件、技能和 MCP 服务器
 10 | 别再翻 <1>README<2/></1> 找<3>准确的<4/></3>安装命令了
 11 | 别再翻 README 找准确的安装命令了
 12 | 选择 Claude Code、Codex、Antigravity、Cursor、Gemini CLI 或 VS Code。每个工具都显示适合你所用智能体、可直接复制的安装命令，并已对照作者文档核实。
@@ -229,3 +229,5 @@
 232 | 把 Anthropic 的顾问模式做成技能：工作模型把架构、安全、性能和调试方面的难题交给更强的模型，再按其建议继续。
 233 | GSD 规格驱动工作流的 Antigravity 移植版：规格、讨论、计划、分批执行、验证。规划、执行、验证和调试各由上下文干净的子智能体运行。
 234 | 基于 Google Cloud Spanner（或本地 Spanner Omni）的共享代码图谱，一次 MCP 调用即可为编程智能体提供原始源码、调用路径和影响范围。
+235 | 把视频链接或视频文件变成可重复使用的技能。智能体会观看画面、聆听声音，然后把任务流程或视频风格保存为 SKILL.md，以便再次使用。
+236 | 在你推送新版本后完成应用发布：构建 Windows 的 .exe 和 Linux 的 .tar.gz，更新 Microsoft Store 分支和 MSIX，然后更新网站和 README。它是为 danny19862025 自己的应用编写的，用于你的应用之前请先修改其中的说明。
