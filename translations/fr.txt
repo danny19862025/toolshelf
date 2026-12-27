@@ -231,3 +231,7 @@
 234 | Un graphe de code partagé sur Google Cloud Spanner (ou Spanner Omni en local) : source exacte, chemins d’appel et portée en un appel MCP.
 235 | Transforme un lien ou un fichier vidéo en skill réutilisable. Votre agent regarde l’image et écoute le son, puis enregistre une méthode de travail ou un style vidéo dans un SKILL.md qu’il peut réutiliser.
 236 | Termine la publication d’une application après l’envoi d’une nouvelle version : crée le .exe Windows et le .tar.gz Linux, met à jour la branche Microsoft Store et le MSIX, puis le site et le README. Écrit pour les applications de danny19862025 : adaptez ses notes avant de l’utiliser pour les vôtres.
+237 | Un répertoire consultable de 94 plugins, skills et serveurs MCP pour agents de code, avec commandes d’installation vérifiées pour Claude Code, Codex, Antigravity, Cursor, Gemini CLI et VS Code.
+238 | 94 outils
+239 | <1>Toolshelf</1> · 94 plugins, skills et serveurs MCP pour 7 agents de code
+240 | Permet à votre agent IA de voir les bugs lui-même au lieu que vous preniez des captures d’écran : inspecte automatiquement les apps web (captures bureau et mobile, débordement DOM, images cassées, erreurs console et réseau) et capture les fenêtres actives ou nommées ainsi que les erreurs du presse-papiers nettoyées.

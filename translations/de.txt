@@ -231,3 +231,7 @@
 234 | Gemeinsamer Codegraph auf Google Cloud Spanner (oder lokal mit Spanner Omni): Quelltext, Aufrufpfade und Auswirkungen in einem MCP-Aufruf.
 235 | Macht aus einem Videolink oder einer Videodatei einen wiederverwendbaren Skill. Dein Agent sieht das Bild und hört den Ton und speichert einen Arbeitsablauf oder einen Videostil als SKILL.md, die er wieder nutzen kann.
 236 | Schließt ein App-Release ab, nachdem du eine neue Version gepusht hast: baut die .exe für Windows und das .tar.gz für Linux, aktualisiert den Microsoft-Store-Branch und das MSIX, danach Website und README. Geschrieben für die Apps von danny19862025, also passe die Notizen an, bevor du ihn für deine nutzt.
+237 | Ein durchsuchbares Verzeichnis mit 94 Plugins, Skills und MCP-Servern für KI-Coding-Agenten, mit geprüften Installationsbefehlen für Claude Code, Codex, Antigravity, Cursor, Gemini CLI und VS Code.
+238 | 94 Tools
+239 | <1>Toolshelf</1> · 94 Plugins, Skills und MCP-Server für 7 Coding-Agenten
+240 | Lässt deinen KI-Agenten Fehler selbst sehen, statt dass du Screenshots machst: prüft Web-Apps automatisch (Desktop- und Mobil-Screenshots, DOM-Überlauf, defekte Bilder, Konsolen- und Netzwerkfehler) und erfasst aktive oder benannte Desktop-Fenster samt bereinigter Zwischenablage-Fehler.

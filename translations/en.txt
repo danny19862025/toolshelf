@@ -234,3 +234,7 @@
 234 | Shared code graph on Google Cloud Spanner (or local Spanner Omni) giving coding agents verbatim source, call paths and blast radius in one MCP call.
 235 | Turns a video link or file into a reusable skill. Your agent watches the picture and listens to the sound, then saves a task workflow or a video style as a SKILL.md it can use again.
 236 | Finishes an app release after you push a new version: builds the Windows .exe and Linux .tar.gz, updates the Microsoft Store branch and MSIX, then the website and README. Written for danny19862025’s own apps, so change its notes before you use it on yours.
+237 | A searchable directory of 94 plugins, skills and MCP servers for AI coding agents, with verified install commands for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and VS Code.
+238 | 94 tools
+239 | <1>Toolshelf</1> · 94 plugins, skills and MCP servers for 7 coding agents
+240 | Lets your AI agent see bugs itself instead of you taking screenshots: auto-inspects web apps (desktop and mobile screenshots, DOM overflow, broken images, console and network errors) and captures active or named desktop windows plus redacted clipboard errors.
