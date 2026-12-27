@@ -235,3 +235,8 @@
 238 | 94 Tools
 239 | <1>Toolshelf</1> · 94 Plugins, Skills und MCP-Server für 7 Coding-Agenten
 240 | Lässt deinen KI-Agenten Fehler selbst sehen, statt dass du Screenshots machst: prüft Web-Apps automatisch (Desktop- und Mobil-Screenshots, DOM-Überlauf, defekte Bilder, Konsolen- und Netzwerkfehler) und erfasst aktive oder benannte Desktop-Fenster samt bereinigter Zwischenablage-Fehler.
+241 | Ein durchsuchbares Verzeichnis mit 96 Plugins, Skills und MCP-Servern für KI-Coding-Agenten, mit geprüften Installationsbefehlen für Claude Code, Codex, Antigravity, Cursor, Gemini CLI und VS Code.
+242 | 96 Tools
+243 | <1>Toolshelf</1> · 96 Plugins, Skills und MCP-Server für 7 Coding-Agenten
+244 | Nur-Lese-CLI und Skill, mit denen KI-Agenten ohne API-Gebühren auf YouTube, GitHub, Reddit, X, Bilibili, XiaoHongShu, V2EX, LinkedIn, Podcasts und Websuche zugreifen können.
+245 | Dreizehn Skills für die Verwaltung eines Instagram-Kontos: Reels auf Basis von 26 bewerteten Hook-Formeln mit getimten Beat-Sheets, Virale-Ausreißer-Recherche, ein 125-Zeichen-Caption-Linter für den Feed-Umbruch, Karussells, Stories, Profilbewertung, Wochenpläne und ein lokaler KI-Humanizer.

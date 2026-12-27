@@ -238,3 +238,8 @@
 238 | 94 tools
 239 | <1>Toolshelf</1> · 94 plugins, skills and MCP servers for 7 coding agents
 240 | Lets your AI agent see bugs itself instead of you taking screenshots: auto-inspects web apps (desktop and mobile screenshots, DOM overflow, broken images, console and network errors) and captures active or named desktop windows plus redacted clipboard errors.
+241 | A searchable directory of 96 plugins, skills and MCP servers for AI coding agents, with verified install commands for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and VS Code.
+242 | 96 tools
+243 | <1>Toolshelf</1> · 96 plugins, skills and MCP servers for 7 coding agents
+244 | Read-only CLI and skill giving AI agents access to YouTube, GitHub, Reddit, X, Bilibili, XiaoHongShu, V2EX, LinkedIn, podcasts and web search with zero API fees.
+245 | Thirteen skills for running an Instagram account: Reels off 26 scored hook formulas with timed beat sheets, viral outlier research, a 125-char feed-truncation caption linter, carousels, stories, profile scoring, weekly plans and a local AI humanizer.

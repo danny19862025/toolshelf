@@ -235,3 +235,8 @@
 238 | 94 ferramentas
 239 | <1>Toolshelf</1> · 94 plugins, skills e servidores MCP para 7 agentes de programação
 240 | Permite que seu agente de IA veja os bugs sozinho em vez de você tirar capturas de tela: inspeciona apps web automaticamente (capturas desktop e mobile, estouro de DOM, imagens quebradas, erros de console e rede) e captura janelas ativas ou nomeadas junto com erros da área de transferência sem segredos.
+241 | Um diretório pesquisável de 96 plugins, skills e servidores MCP para agentes de programação com IA, com comandos de instalação verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI e VS Code.
+242 | 96 ferramentas
+243 | <1>Toolshelf</1> · 96 plugins, skills e servidores MCP para 7 agentes de programação
+244 | CLI e skill somente leitura que dão a agentes de IA acesso a YouTube, GitHub, Reddit, X, Bilibili, XiaoHongShu, V2EX, LinkedIn, podcasts e busca na web sem taxas de API.
+245 | Treze skills para gerenciar uma conta no Instagram: Reels com 26 fórmulas de gancho pontuadas e roteiros cronometrados, pesquisa de conteúdos virais, verificador de legendas para o corte de 125 caracteres no feed, carrosséis, stories, pontuação de perfil, planos semanais e um humanizador local de IA.

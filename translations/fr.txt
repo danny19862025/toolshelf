@@ -235,3 +235,8 @@
 238 | 94 outils
 239 | <1>Toolshelf</1> · 94 plugins, skills et serveurs MCP pour 7 agents de code
 240 | Permet à votre agent IA de voir les bugs lui-même au lieu que vous preniez des captures d’écran : inspecte automatiquement les apps web (captures bureau et mobile, débordement DOM, images cassées, erreurs console et réseau) et capture les fenêtres actives ou nommées ainsi que les erreurs du presse-papiers nettoyées.
+241 | Un répertoire consultable de 96 plugins, skills et serveurs MCP pour agents de code, avec commandes d’installation vérifiées pour Claude Code, Codex, Antigravity, Cursor, Gemini CLI et VS Code.
+242 | 96 outils
+243 | <1>Toolshelf</1> · 96 plugins, skills et serveurs MCP pour 7 agents de code
+244 | CLI et skill en lecture seule donnant aux agents IA accès à YouTube, GitHub, Reddit, X, Bilibili, XiaoHongShu, V2EX, LinkedIn, aux podcasts et à la recherche web sans frais d’API.
+245 | Treize skills pour gérer un compte Instagram : Reels basés sur 26 formules d’accroche notées avec découpage minuté, recherche de contenus viraux, vérificateur de légendes pour la coupure à 125 caractères du fil, carrousels, stories, audit de profil, plans hebdomadaires et humaniseur IA local.
