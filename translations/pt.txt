@@ -230,13 +230,12 @@
 233 | O fluxo GSD para o Antigravity: especificar, discutir, planejar, executar em ondas, verificar. Cada papel é um subagente com contexto limpo.
 234 | Grafo de código compartilhado no Google Cloud Spanner (ou Spanner Omni local): código literal, caminhos de chamada e alcance em uma chamada MCP.
 235 | Transforma um link ou arquivo de vídeo em uma skill reutilizável. Seu agente vê a imagem e ouve o som, depois salva um fluxo de trabalho ou um estilo de vídeo em um SKILL.md que pode usar de novo.
-236 | Conclui o lançamento de um app depois que você envia uma nova versão: gera o .exe do Windows e o .tar.gz do Linux, atualiza o branch da Microsoft Store e o MSIX e, depois, o site e o README. Foi escrita para os apps de danny19862025, então altere as notas antes de usá-la nos seus.
 237 | Um diretório pesquisável de 94 plugins, skills e servidores MCP para agentes de programação com IA, com comandos de instalação verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI e VS Code.
 238 | 94 ferramentas
 239 | <1>Toolshelf</1> · 94 plugins, skills e servidores MCP para 7 agentes de programação
 240 | Permite que seu agente de IA veja os bugs sozinho em vez de você tirar capturas de tela: inspeciona apps web automaticamente (capturas desktop e mobile, estouro de DOM, imagens quebradas, erros de console e rede) e captura janelas ativas ou nomeadas junto com erros da área de transferência sem segredos.
-241 | Um diretório pesquisável de 96 plugins, skills e servidores MCP para agentes de programação com IA, com comandos de instalação verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI e VS Code.
-242 | 96 ferramentas
-243 | <1>Toolshelf</1> · 96 plugins, skills e servidores MCP para 7 agentes de programação
+241 | Um diretório pesquisável de 95 plugins, skills e servidores MCP para agentes de programação com IA, com comandos de instalação verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI e VS Code.
+242 | 95 ferramentas
+243 | <1>Toolshelf</1> · 95 plugins, skills e servidores MCP para 7 agentes de programação
 244 | CLI e skill somente leitura que dão a agentes de IA acesso a YouTube, GitHub, Reddit, X, Bilibili, XiaoHongShu, V2EX, LinkedIn, podcasts e busca na web sem taxas de API.
 245 | Treze skills para gerenciar uma conta no Instagram: Reels com 26 fórmulas de gancho pontuadas e roteiros cronometrados, pesquisa de conteúdos virais, verificador de legendas para o corte de 125 caracteres no feed, carrosséis, stories, pontuação de perfil, planos semanais e um humanizador local de IA.
