@@ -504,6 +504,12 @@ const CL=[['claude','Claude Code'],['codex','Codex'],['agy','Antigravity'],['cur
 const AGENT={claude:'claude-code',codex:'codex',agy:'antigravity',cursor:'cursor',gemini:'gemini-cli',vscode:'github-copilot'};
 
 const P=[
+{id:'citerepair-geo',name:'CiteRepair GEO',maker:'CiteRepair',lic:'MIT',kind:'Skill',cat:'Writing and growth',repo:'https://citerepair.com/geo-skill',
+ desc:'Free GEO skill from CiteRepair, the AI search visibility checker: checks whether AI search crawlers can read your site, writes llms.txt and JSON-LD that match your pages, and adds direct answers to buyer questions.',
+ use:'Open the folder with your website code and type /citerepair in Claude Code or $citerepair in Codex; it asks for missing facts before editing.',
+ i:{claude:[['Install the skill','curl -fsSL --create-dirs -o ~/.claude/skills/citerepair/SKILL.md https://citerepair.com/skills/citerepair/SKILL.md']],
+ codex:[['Install the skill','curl -fsSL --create-dirs -o ~/.agents/skills/citerepair/SKILL.md https://citerepair.com/skills/citerepair/SKILL.md']]}},
+
 {id:'frontend-design',hl:true,name:'frontend-design',maker:'Anthropic',kind:'Skill',cat:'AI UI design',stars:199.9,repo:'https://github.com/anthropics/skills/tree/main/skills/frontend-design',
  desc:"Anthropic's skill that steers the agent away from generic layouts toward distinct, polished frontends.",
  use:'It loads on its own when you ask the agent to build a page, component or app screen.',
