@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toolshelf</title>
-<meta name="description" content="Um diretório pesquisável de 95 plugins, skills e servidores MCP para agentes de programação com IA, com comandos de instalação verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI e VS Code.">
+<meta name="description" content="Um diretório pesquisável de 96 plugins, skills e servidores MCP para agentes de programação com IA, com comandos de instalação verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI e VS Code.">
 <meta name="claude:search" content="A searchable directory of plugins, skills and MCP servers for AI coding agents. Pick the agent you use, such as Claude Code, Codex, Antigravity, Cursor, Gemini CLI or VS Code, and every entry shows the exact install commands with copy buttons. Includes per-client setup guides. Like a package index or app store for agent add-ons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -330,7 +330,7 @@ footer .flinks a:hover{color:var(--ink)}
 <header>
  <div class="wrap">
   <a class="brand" href="#top">Toolshelf</a>
-  <span class="hmeta" id="hcount">95 ferramentas</span>
+  <span class="hmeta" id="hcount">96 ferramentas</span>
   <nav aria-label="Navegação principal">
    <a href="#directory" id="nav-dir"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Diretório</span></a>
    <a href="#guides" id="nav-guides"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg><span>Guias</span></a>
@@ -345,7 +345,7 @@ footer .flinks a:hover{color:var(--ink)}
  <div class="hero-band">
  <div class="wrap hero">
   <div>
-   <p class="kicker"><b>Toolshelf</b> · 95 plugins, skills e servidores MCP para 7 agentes de programação</p>
+   <p class="kicker"><b>Toolshelf</b> · 96 plugins, skills e servidores MCP para 7 agentes de programação</p>
    <h1 id="h1" aria-label="Chega de revirar READMEs atrás do comando de instalação exato">Chega de revirar <span class="mark strike" id="m1">READMEs<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 6 C 20 3, 40 8, 60 5 S 90 4, 99 6"/></svg></span> atrás do comando de instalação <span class="mark under" id="m2">exato<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 25 9, 55 2, 98 5"/></svg></span></h1>
    <p class="lede rv">Escolha Claude Code, Codex, Antigravity, Cursor, Gemini CLI ou VS Code. Cada ferramenta mostra o comando pronto para copiar no seu agente, conferido na documentação do autor.</p>
    <div class="acts rv" style="--d:.08s">
@@ -634,6 +634,7 @@ footer .flinks a:hover{color:var(--ink)}
  "Find, create and update Linear issues, projects and documents from your agent.": "Encontre, crie e atualize issues, projetos e documentos do Linear pelo agente.",
  "Search your Notion workspace, turn notes into documents and manage projects and tasks.": "Busque no Notion, transforme notas em documentos e gerencie projetos e tarefas.",
  "Web search, page fetching and multi-step research for agents, through Exa’s hosted server.": "Busca na web, leitura de páginas e pesquisa em várias etapas para agentes, pelo servidor hospedado da Exa.",
+ "Find alternatives to Big Tech apps and compare ownership, prices and licenses across up to four products using dated sources.": "Encontre alternativas aos aplicativos das grandes empresas de tecnologia e compare proprietários, preços e licenças de até quatro produtos com base em fontes datadas.",
  "Free docs for any public GitHub repo: read its wiki or ask questions about how it works.": "Docs grátis para qualquer repo público do GitHub: leia a wiki ou pergunte como funciona.",
  "Packs a whole repo into one AI-friendly file. Its MCP server lets the agent pack local or remote repos itself.": "Empacota um repo inteiro em um arquivo amigável à IA. O servidor MCP deixa o agente fazer isso, local ou remoto.",
  "Games and media": "Jogos e mídia",
@@ -1132,6 +1133,16 @@ const P=[
  std:{n:'exa',u:'https://mcp.exa.ai/mcp'},stdOk:['agy','cursor','gemini','vscode','any'],
  i:{claude:[['Install from the official Anthropic marketplace','claude plugin install exa@claude-plugins-official']],
  codex:[['Add the MCP server','codex mcp add exa --url https://mcp.exa.ai/mcp']]}},
+
+{id:'altworthy-mcp',name:'Altworthy MCP',maker:'Altworthy',kind:'MCP server',cat:'Web and search',repo:'https://github.com/robertkeus/altworthy-mcp',
+ desc:'Find alternatives to Big Tech apps and compare ownership, prices and licenses across up to four products using dated sources.',
+ needs:'No account or key for lookups. The daily limit is 1,000 products returned per person or address. Submissions, corrections and status checks require OAuth.',
+ use:'“Find three free alternatives to Gmail. Who owns each one? Show me the sources and dates.”',
+ std:{n:'altworthy',u:'https://altworthy.com/mcp'},stdOk:['vscode'],
+ i:{claude:[['Add the MCP server','claude mcp add --transport http altworthy https://altworthy.com/mcp']],
+ codex:[['Add the MCP server','codex mcp add altworthy --url https://altworthy.com/mcp']],
+ gemini:[['Install the Gemini CLI extension','gemini extensions install https://github.com/robertkeus/altworthy-mcp']],
+ any:[['Standard MCP config, for clients that use "mcpServers"',"{\n  \"mcpServers\": {\n    \"altworthy\": {\n      \"type\": \"http\",\n      \"url\": \"https://altworthy.com/mcp\"\n    }\n  }\n}"]]}},
 
 {id:'deepwiki-mcp',name:'DeepWiki MCP',maker:'Cognition (Devin)',kind:'MCP server',cat:'Docs and context',repo:'https://docs.devin.ai/work-with-devin/deepwiki-mcp',
  desc:'Free docs for any public GitHub repo: read its wiki or ask questions about how it works.',

@@ -242,3 +242,7 @@
 243 | <1>Toolshelf</1> · 95 plugins, skills and MCP servers for 7 coding agents
 244 | Read-only CLI and skill giving AI agents access to YouTube, GitHub, Reddit, X, Bilibili, XiaoHongShu, V2EX, LinkedIn, podcasts and web search with zero API fees.
 245 | Thirteen skills for running an Instagram account: Reels off 26 scored hook formulas with timed beat sheets, viral outlier research, a 125-char feed-truncation caption linter, carousels, stories, profile scoring, weekly plans and a local AI humanizer.
+246 | A searchable directory of 96 plugins, skills and MCP servers for AI coding agents, with verified install commands for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and VS Code.
+247 | 96 tools
+248 | <1>Toolshelf</1> · 96 plugins, skills and MCP servers for 7 coding agents
+249 | Find alternatives to Big Tech apps and compare ownership, prices and licenses across up to four products using dated sources.
