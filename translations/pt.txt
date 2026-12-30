@@ -239,3 +239,7 @@
 243 | <1>Toolshelf</1> · 95 plugins, skills e servidores MCP para 7 agentes de programação
 244 | CLI e skill somente leitura que dão a agentes de IA acesso a YouTube, GitHub, Reddit, X, Bilibili, XiaoHongShu, V2EX, LinkedIn, podcasts e busca na web sem taxas de API.
 245 | Treze skills para gerenciar uma conta no Instagram: Reels com 26 fórmulas de gancho pontuadas e roteiros cronometrados, pesquisa de conteúdos virais, verificador de legendas para o corte de 125 caracteres no feed, carrosséis, stories, pontuação de perfil, planos semanais e um humanizador local de IA.
+246 | Um diretório pesquisável de 96 plugins, skills e servidores MCP para agentes de programação com IA, com comandos de instalação verificados para Claude Code, Codex, Antigravity, Cursor, Gemini CLI e VS Code.
+247 | 96 ferramentas
+248 | <1>Toolshelf</1> · 96 plugins, skills e servidores MCP para 7 agentes de programação
+249 | Encontre alternativas aos aplicativos das grandes empresas de tecnologia e compare proprietários, preços e licenças de até quatro produtos com base em fontes datadas.
